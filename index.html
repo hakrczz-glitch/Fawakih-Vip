@@ -3,129 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f071d">
-<title>fawakihAI | التوقعات الذكية المباشرة</title>
+<meta name="theme-color" content="#070510">
+<title>fawakihAI VIP | نظام التحليل الذكي المباشر</title>
 <style>
 :root{
-  --bg-dark:#0f071d;
-  --bg-mid:#1a0d33;
-  --card-bg:#160b2b;
-  --card-inner:#1f113b;
+  --bg-deep:#06040e;
+  --bg-card:rgba(16,10,32,.86);
+  --bg-inner:rgba(24,15,48,.92);
   --gold:#f5a623;
   --gold-bright:#fbbf24;
-  --gold-border:rgba(245,166,35,.55);
+  --gold-border:rgba(245,166,35,.48);
   --gold-soft:rgba(245,166,35,.14);
-  --green:#10b981;
-  --green-soft:rgba(16,185,129,.15);
-  --rose:#fb7185;
-  --rose-soft:rgba(251,113,133,.15);
-  --text:#ffffff;
-  --muted:#c4b5fd;
-  --subtext:#9ca3af;
+  --neon-green:#10b981;
+  --neon-green-soft:rgba(16,185,129,.16);
+  --neon-cyan:#22d3ee;
+  --neon-purple:#a855f7;
+  --neon-purple-soft:rgba(168,85,247,.18);
+  --neon-red:#f43f5e;
+  --neon-red-soft:rgba(244,63,94,.16);
+  --text:#f8fafc;
+  --muted:#cbd5e1;
+  --subtext:#94a3b8;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100vh}
-body{
-  background:radial-gradient(circle at 50% 0%,#28134d 0%,var(--bg-mid) 45%,var(--bg-dark) 100%);
-  color:var(--text);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-  line-height:1.5;
-}
+html,body{margin:0;padding:0;min-height:100vh;background:var(--bg-deep);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:hidden}
 button{font:inherit;cursor:pointer;border:0}
 
-.container{
-  width:min(100%,480px);
+/* خلفية الهاكرز المضيئة المتحركة */
+#hackerCanvas{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+.bg-vignette{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 12%,rgba(168,85,247,.12),transparent 52%),
+    radial-gradient(circle at 50% 95%,rgba(16,185,129,.08),transparent 55%),
+    linear-gradient(180deg,rgba(6,4,14,.35) 0%,rgba(6,4,14,.78) 100%);
+}
+
+/* الحاوية الرئيسية */
+.app-shell{
+  position:relative;
+  z-index:2;
+  width:min(100%,490px);
   margin:0 auto;
-  padding:16px 14px 36px;
+  padding:14px 13px 36px;
   display:flex;
   flex-direction:column;
-  gap:14px;
+  gap:13px;
 }
 
-/* البطاقة الذهبية الرئيسية المطابقة للتصميم */
-.vip-card{
-  background:linear-gradient(180deg,rgba(29,16,56,.96) 0%,rgba(20,10,40,.98) 100%);
+/* البطاقات الزجاجية بإطار ذهبي */
+.glass-card{
+  background:var(--bg-card);
   border:1.5px solid var(--gold-border);
-  border-radius:24px;
-  padding:18px 16px;
-  box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  border-radius:22px;
+  padding:15px 14px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);
 }
 
-/* ترويسة الشعار */
-.hero-header{
-  text-align:center;
-  padding:20px 16px 18px;
-  position:relative;
+/* 1. الترويسة وحالة السيرفر */
+.top-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px 14px;
 }
-.logo-frame{
-  width:72px;
-  height:72px;
-  margin:0 auto 12px;
-  border-radius:18px;
+.brand-group{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.logo-ring{
+  width:52px;
+  height:52px;
+  border-radius:16px;
   border:2px solid var(--gold);
-  background:#120824;
+  background:#120924;
   overflow:hidden;
   display:grid;
   place-items:center;
-  box-shadow:0 0 24px rgba(245,166,35,.32);
+  flex-shrink:0;
+  box-shadow:0 0 18px rgba(245,166,35,.32);
 }
-.logo-frame img{
+.logo-ring img{
   width:100%;
   height:100%;
   object-fit:cover;
   display:block;
 }
-.brand-name{
+.brand-title{
   margin:0;
-  font-size:24px;
+  font-size:20px;
   font-weight:900;
   letter-spacing:.3px;
-  color:#fff;
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
-.brand-desc{
-  margin:4px 0 12px;
-  font-size:12.5px;
+.vip-tag{
+  font-size:10px;
+  font-weight:900;
+  padding:2px 7px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+  color:#140926;
+}
+.brand-sub{
+  font-size:11.5px;
   color:var(--muted);
+  margin-top:2px;
 }
-.live-pill{
+
+/* شارة حالة السيرفر */
+.server-pill{
   display:inline-flex;
   align-items:center;
   gap:7px;
-  padding:6px 14px;
+  padding:7px 11px;
   border-radius:999px;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:800;
-  background:var(--green-soft);
+  background:var(--neon-green-soft);
   border:1px solid rgba(16,185,129,.45);
   color:#6ee7b7;
+  white-space:nowrap;
 }
-.live-pill.offline{
-  background:var(--rose-soft);
-  border-color:rgba(251,113,133,.45);
+.server-pill.warn{
+  background:var(--gold-soft);
+  border-color:rgba(245,166,35,.5);
+  color:#fde68a;
+}
+.server-pill.error{
+  background:var(--neon-red-soft);
+  border-color:rgba(244,63,94,.5);
   color:#fda4af;
 }
-.pulse-dot{
+.status-led{
   width:8px;
   height:8px;
   border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 10px var(--green);
-  animation:pulse 1.6s infinite;
+  background:var(--neon-green);
+  box-shadow:0 0 10px var(--neon-green);
+  animation:ledPulse 1.4s infinite;
 }
-.live-pill.offline .pulse-dot{
-  background:var(--rose);
-  box-shadow:0 0 10px var(--rose);
-  animation:none;
-}
-@keyframes pulse{
+.server-pill.warn .status-led{background:var(--gold-bright);box-shadow:0 0 10px var(--gold-bright)}
+.server-pill.error .status-led{background:var(--neon-red);box-shadow:0 0 10px var(--neon-red);animation:none}
+@keyframes ledPulse{
   0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.45;transform:scale(.85)}
+  50%{opacity:.4;transform:scale(.82)}
 }
 
-/* شريط التنبيهات العام */
-.notice-banner{
+/* إعلان الإدارة العام إن وُجد */
+.admin-notice{
   display:none;
-  padding:12px 14px;
+  padding:11px 14px;
   border-radius:16px;
   background:var(--gold-soft);
   border:1px solid var(--gold-border);
@@ -134,142 +177,147 @@ button{font:inherit;cursor:pointer;border:0}
   font-weight:800;
   text-align:center;
 }
-.notice-banner.show{display:block}
+.admin-notice.show{display:block}
 
-/* بطاقة الجولة والعداد */
-.round-header{
+/* 2. بطاقة الجولة والعداد وحالة اللعب التلقائية */
+.round-meta{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
-.round-badge{
+.round-chip{
   background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.1);
   padding:6px 12px;
   border-radius:12px;
   font-size:13px;
+  font-weight:800;
   color:var(--muted);
-  font-weight:700;
 }
-.round-badge strong{
+.round-chip strong{
   color:var(--gold-bright);
   font-size:16px;
   font-family:monospace;
   margin-right:4px;
 }
-.round-time-label{
-  font-size:12px;
-  color:var(--subtext);
+.stream-status-text{
+  font-size:11.5px;
+  color:var(--neon-cyan);
+  font-weight:700;
 }
+.stream-status-text.err{color:#fda4af}
 
-/* شريط حالة الجولة (بدأت / أوشكت / انتهت) */
-.phase-box{
+/* صندوق الحالة الذكي (بدأت الجولة / جاري التحليل / العب الآن / انتهت الجولة) */
+.action-banner{
   border-radius:16px;
-  padding:11px 12px;
+  padding:12px;
   text-align:center;
-  margin-bottom:14px;
-  background:var(--green-soft);
-  border:1px solid rgba(16,185,129,.4);
+  margin-bottom:12px;
+  border:1px solid rgba(16,185,129,.45);
+  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,78,59,.28));
   transition:all .25s ease;
 }
-.phase-title{
-  font-size:14.5px;
+.action-banner .ab-title{
+  font-size:15px;
   font-weight:900;
   color:#6ee7b7;
 }
-.phase-sub{
-  font-size:11.5px;
-  color:#d1fae5;
-  margin-top:2px;
-  opacity:.9;
+.action-banner .ab-sub{
+  font-size:12px;
+  color:#e2e8f0;
+  margin-top:3px;
 }
-.phase-box.warning{
-  background:var(--gold-soft);
-  border-color:rgba(245,166,35,.5);
+.action-banner.analyzing{
+  border-color:rgba(34,211,238,.55);
+  background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(88,28,135,.28));
 }
-.phase-box.warning .phase-title{color:var(--gold-bright)}
-.phase-box.warning .phase-sub{color:#fef3c7}
+.action-banner.analyzing .ab-title{color:#67e8f9}
 
-.phase-box.ended{
-  background:var(--rose-soft);
-  border-color:rgba(251,113,133,.5);
+.action-banner.closing{
+  border-color:rgba(245,166,35,.55);
+  background:linear-gradient(135deg,rgba(245,166,35,.2),rgba(120,53,15,.28));
 }
-.phase-box.ended .phase-title{color:#fda4af}
-.phase-box.ended .phase-sub{color:#ffe4e6}
+.action-banner.closing .ab-title{color:var(--gold-bright)}
 
-/* العداد الرقمي */
-.countdown-area{
+.action-banner.ended{
+  border-color:rgba(244,63,94,.55);
+  background:linear-gradient(135deg,rgba(244,63,94,.2),rgba(136,19,55,.28));
+}
+.action-banner.ended .ab-title{color:#fda4af}
+
+/* العداد */
+.timer-section{
   text-align:center;
-  padding:4px 0 10px;
+  padding:2px 0 8px;
 }
-.countdown-digits{
-  font-size:48px;
+.timer-digits{
+  font-size:46px;
   font-weight:900;
   font-variant-numeric:tabular-nums;
   direction:ltr;
-  letter-spacing:1px;
+  letter-spacing:1.5px;
   color:#fff;
-  text-shadow:0 4px 20px rgba(245,166,35,.25);
+  text-shadow:0 0 22px rgba(245,166,35,.32);
   line-height:1.05;
 }
-.countdown-caption{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:4px;
+.timer-hint{
+  font-size:11.5px;
+  color:var(--subtext);
+  margin-top:3px;
 }
-.bar-bg{
+.progress-rail{
   width:100%;
   max-width:260px;
   height:6px;
-  margin:10px auto 0;
+  margin:9px auto 0;
   border-radius:999px;
-  background:rgba(255,255,255,.08);
+  background:rgba(255,255,255,.09);
   overflow:hidden;
 }
-.bar-fill{
+.progress-bar{
   height:100%;
   width:100%;
   border-radius:999px;
-  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  background:linear-gradient(90deg,var(--gold),var(--neon-green));
   transition:width .3s linear;
 }
 
-/* شريط إعلان الفاكهة الفائزة فور انتهاء الجولة */
-.winner-flash{
+/* إعلان نتيجة الجولة المنتهية */
+.result-toast{
   display:none;
-  margin-top:12px;
+  margin-top:11px;
   padding:10px 12px;
   border-radius:14px;
-  background:linear-gradient(90deg,rgba(245,166,35,.2),rgba(16,185,129,.2));
+  background:linear-gradient(90deg,rgba(245,166,35,.22),rgba(16,185,129,.22));
   border:1px solid var(--gold);
   text-align:center;
-  font-size:14px;
+  font-size:13.5px;
   font-weight:900;
   color:#fff;
-  animation:popIn .3s ease;
+  animation:slideUp .3s ease;
 }
-.winner-flash.show{display:block}
-@keyframes popIn{
+.result-toast.show{display:block}
+@keyframes slideUp{
   from{opacity:0;transform:translateY(6px)}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* بطاقة التوقعات */
-.card-title-row{
+/* 3. عجلة الفواكه التفاعلية الفعلية (3x3) */
+.section-header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:14px;
+  margin-bottom:12px;
 }
-.card-title{
+.section-title{
   margin:0;
-  font-size:16px;
+  font-size:15.5px;
   font-weight:900;
   color:#fff;
 }
-.gold-pill{
+.section-badge{
   font-size:11px;
   font-weight:800;
   padding:4px 10px;
@@ -279,218 +327,304 @@ button{font:inherit;cursor:pointer;border:0}
   color:var(--gold-bright);
 }
 
-.pred-section{
-  background:var(--card-inner);
-  border:1px solid rgba(255,255,255,.08);
-  border-radius:18px;
-  padding:12px 10px;
+.wheel-wrapper{
+  position:relative;
+  border-radius:20px;
+  padding:10px;
+  background:#110822;
+  border:1.5px solid rgba(245,166,35,.35);
+  overflow:hidden;
 }
-.pred-section + .pred-section{
-  margin-top:12px;
-  border-color:rgba(245,166,35,.32);
+.wheel-bg-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.16;
+  pointer-events:none;
+  filter:saturate(1.25) contrast(1.05);
 }
-.pred-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 4px 10px;
-  font-size:13px;
-  font-weight:800;
-  color:var(--muted);
-}
-.pred-section + .pred-section .pred-head{color:var(--gold-bright)}
-.pred-head span:last-child{
-  font-size:11px;
-  color:var(--subtext);
-  font-weight:700;
-}
-
-.fruits-grid{
+.wheel-grid{
+  position:relative;
+  z-index:1;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:8px;
 }
-.fruits-grid.two-cols{
-  grid-template-columns:repeat(2,1fr);
-}
-.fruit-item{
-  background:rgba(15,7,29,.75);
-  border:1px solid rgba(255,255,255,.09);
-  border-radius:14px;
-  padding:10px 6px;
+.wheel-slot{
+  position:relative;
+  border-radius:16px;
+  padding:10px 6px 9px;
+  background:rgba(15,8,30,.82);
+  border:1.5px solid rgba(255,255,255,.09);
   text-align:center;
+  transition:all .25s ease;
+  opacity:.52;
 }
-.pred-section + .pred-section .fruit-item{
-  border-color:rgba(245,166,35,.3);
-}
-.fruit-emoji{
-  font-size:34px;
-  line-height:1.15;
-  display:block;
-}
-.fruit-title{
-  display:block;
-  font-size:13.5px;
+.wheel-slot .w-multi{
+  position:absolute;
+  top:6px;
+  left:7px;
+  font-size:10px;
   font-weight:900;
-  margin-top:5px;
+  color:var(--subtext);
+}
+.wheel-slot .w-emoji{
+  display:block;
+  font-size:32px;
+  line-height:1.15;
+  margin-top:4px;
+}
+.wheel-slot .w-name{
+  display:block;
+  font-size:12.5px;
+  font-weight:900;
+  margin-top:4px;
   color:#fff;
 }
-.fruit-rate{
+.wheel-slot .w-tag{
   display:inline-block;
   margin-top:5px;
   padding:2px 8px;
   border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-  background:rgba(196,181,253,.14);
-  color:var(--muted);
+  font-size:10px;
+  font-weight:900;
+  background:rgba(255,255,255,.07);
+  color:var(--subtext);
 }
-.pred-section + .pred-section .fruit-rate{
-  background:var(--gold-soft);
+
+/* تمييز الفواكه الصغيرة المختارة (حط هنا) */
+.wheel-slot.pick-small{
+  opacity:1;
+  background:linear-gradient(180deg,rgba(88,28,135,.55),rgba(19,10,38,.92));
+  border-color:#c084fc;
+  box-shadow:0 0 18px rgba(168,85,247,.38);
+  transform:translateY(-1px);
+}
+.wheel-slot.pick-small .w-multi{color:#e9d5ff}
+.wheel-slot.pick-small .w-tag{
+  background:var(--neon-purple);
+  color:#fff;
+}
+
+/* تمييز الفواكه الكبيرة المختارة (حط هنا) */
+.wheel-slot.pick-big{
+  opacity:1;
+  background:linear-gradient(180deg,rgba(146,64,14,.55),rgba(22,11,40,.92));
+  border-color:var(--gold-bright);
+  box-shadow:0 0 20px rgba(245,166,35,.45);
+  transform:translateY(-1px);
+}
+.wheel-slot.pick-big .w-multi{color:var(--gold-bright)}
+.wheel-slot.pick-big .w-tag{
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+  color:#140926;
+}
+
+/* حركة دوران السحب */
+.wheel-slot.spin-cursor{
+  opacity:1 !important;
+  border-color:var(--neon-cyan) !important;
+  box-shadow:0 0 22px rgba(34,211,238,.65) !important;
+  transform:scale(1.03);
+}
+
+/* الفاكهة الفائزة */
+.wheel-slot.winner-slot{
+  opacity:1 !important;
+  background:linear-gradient(180deg,rgba(6,95,70,.8),rgba(15,8,30,.95)) !important;
+  border-color:var(--neon-green) !important;
+  box-shadow:0 0 24px rgba(16,185,129,.7) !important;
+  transform:scale(1.04);
+}
+.wheel-slot.winner-slot .w-tag{
+  background:var(--neon-green) !important;
+  color:#041f15 !important;
+}
+
+/* قلب العجلة في المنتصف */
+.wheel-center{
+  border-radius:16px;
+  padding:8px 6px;
+  background:radial-gradient(circle,rgba(245,166,35,.22),rgba(15,8,30,.95));
+  border:1.5px solid var(--gold-border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.wheel-center .wc-lbl{
+  font-size:10.5px;
+  font-weight:800;
   color:var(--gold-bright);
 }
-
-/* شريط آخر 5 نتائج + سجل الجولات */
-.recent-strip{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding:10px 12px;
-  border-radius:14px;
-  background:var(--card-inner);
-  border:1px solid rgba(255,255,255,.07);
-  margin-bottom:12px;
+.wheel-center .wc-val{
+  font-size:20px;
+  font-weight:900;
+  font-family:monospace;
+  color:#fff;
+  margin:2px 0;
 }
-.recent-strip span{
-  font-size:12.5px;
-  font-weight:800;
+.wheel-center .wc-sub{
+  font-size:10px;
   color:var(--muted);
 }
-.recent-emojis{
-  display:flex;
-  gap:6px;
-}
-.recent-chip{
-  width:32px;
-  height:32px;
-  border-radius:10px;
-  background:rgba(15,7,29,.85);
-  border:1px solid rgba(245,166,35,.28);
-  display:grid;
-  place-items:center;
-  font-size:18px;
-}
 
-.accuracy-bar{
+/* ملخص التوصية النصية السريعة تحت العجلة */
+.quick-picks{
+  margin-top:11px;
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
-  margin-bottom:12px;
 }
-.acc-box{
-  background:var(--card-inner);
-  border:1px solid rgba(255,255,255,.07);
+.qp-box{
+  background:var(--bg-inner);
+  border:1px solid rgba(255,255,255,.08);
   border-radius:14px;
-  padding:10px;
+  padding:9px 10px;
   text-align:center;
 }
-.acc-label{font-size:11.5px;color:var(--muted);font-weight:700}
-.acc-num{font-size:21px;font-weight:900;color:var(--gold-bright);margin:2px 0}
-.acc-sub{font-size:11px;color:var(--subtext)}
-
-.rounds-list{
-  display:flex;
-  flex-direction:column;
-  gap:8px;
+.qp-box.gold{border-color:rgba(245,166,35,.32)}
+.qp-head{
+  font-size:11px;
+  font-weight:800;
+  color:#d8b4fe;
+  margin-bottom:4px;
 }
-.round-row{
+.qp-box.gold .qp-head{color:var(--gold-bright)}
+.qp-items{
+  font-size:13px;
+  font-weight:900;
+  color:#fff;
+}
+
+/* 4. بطاقة النتائج السابقة والدقة */
+.last5-row{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:10px 12px;
+  padding:9px 11px;
   border-radius:14px;
-  background:var(--card-inner);
-  border:1px solid rgba(255,255,255,.07);
-  font-size:13.5px;
+  background:var(--bg-inner);
+  border:1px solid rgba(255,255,255,.08);
+  margin-bottom:11px;
 }
-.r-num{
-  font-family:monospace;
-  font-size:13px;
+.last5-row span{
+  font-size:12px;
+  font-weight:800;
   color:var(--muted);
-  font-weight:800;
 }
-.r-fruit{
-  font-weight:900;
-  color:#fff;
+.last5-chips{
+  display:flex;
+  gap:5px;
 }
-.r-tag{
-  padding:4px 10px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
+.l5-chip{
+  width:31px;
+  height:31px;
+  border-radius:10px;
+  background:rgba(10,5,20,.9);
+  border:1px solid rgba(245,166,35,.28);
+  display:grid;
+  place-items:center;
+  font-size:17px;
 }
-.r-tag.win{background:var(--green-soft);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
-.r-tag.miss{background:var(--rose-soft);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
-.r-tag.prev{background:rgba(255,255,255,.06);color:var(--subtext)}
 
-/* الزر الذهبي المطابق للصورة */
-.gold-btn{
+.stats-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:11px;
+}
+.stat-tile{
+  background:var(--bg-inner);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:9px;
+  text-align:center;
+}
+.stat-tile .st-lbl{font-size:11px;color:var(--muted);font-weight:700}
+.stat-tile .st-val{font-size:20px;font-weight:900;color:var(--gold-bright);margin:2px 0}
+.stat-tile .st-sub{font-size:10.5px;color:var(--subtext)}
+
+.history-stack{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.h-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 11px;
+  border-radius:13px;
+  background:var(--bg-inner);
+  border:1px solid rgba(255,255,255,.07);
+  font-size:13px;
+}
+.h-id{font-family:monospace;font-size:12.5px;color:var(--muted);font-weight:800}
+.h-name{font-weight:900;color:#fff}
+.h-pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.h-pill.ok{background:var(--neon-green-soft);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+.h-pill.no{background:var(--neon-red-soft);color:#fda4af;border:1px solid rgba(244,63,94,.35)}
+.h-pill.old{background:rgba(255,255,255,.06);color:var(--subtext)}
+
+.gold-action-btn{
   width:100%;
-  margin-top:12px;
-  padding:13px 16px;
+  margin-top:11px;
+  padding:12px 14px;
   border-radius:14px;
   background:linear-gradient(135deg,var(--gold),var(--gold-bright));
-  color:#170a2c;
-  font-size:14px;
+  color:#150929;
+  font-size:13.5px;
   font-weight:900;
-  box-shadow:0 6px 18px rgba(245,166,35,.3);
-  transition:transform .15s ease;
+  box-shadow:0 6px 18px rgba(245,166,35,.28);
 }
-.gold-btn:active{transform:scale(.98)}
 
 /* التذييل */
-.footer{
+.footer-note{
   text-align:center;
-  font-size:11.5px;
+  font-size:11px;
   color:var(--subtext);
   line-height:1.7;
-  padding:4px 8px 0;
+  padding-top:2px;
 }
-.footer strong{color:var(--gold-bright)}
+.footer-note strong{color:var(--gold-bright)}
 
 /* نافذة السجل الكامل */
-.modal{
+.modal-backdrop{
   position:fixed;
   inset:0;
-  background:rgba(8,3,18,.86);
+  z-index:40;
+  background:rgba(5,3,12,.86);
   display:none;
   align-items:center;
   justify-content:center;
   padding:16px;
-  z-index:50;
   backdrop-filter:blur(6px);
 }
-.modal.show{display:flex}
-.modal-card{
+.modal-backdrop.show{display:flex}
+.modal-box{
   width:min(100%,450px);
   max-height:82vh;
   overflow:auto;
-  background:var(--card-bg);
+  background:#140b29;
   border:1.5px solid var(--gold-border);
   border-radius:22px;
   padding:16px;
 }
-.modal-head{
+.modal-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
   margin-bottom:12px;
 }
-.modal-head h3{margin:0;font-size:16px;color:#fff}
-.close-modal{
-  background:rgba(255,255,255,.08);
+.modal-top h3{margin:0;font-size:15.5px}
+.modal-close{
+  background:rgba(255,255,255,.09);
   color:#fff;
   padding:6px 12px;
   border-radius:10px;
@@ -500,132 +634,268 @@ button{font:inherit;cursor:pointer;border:0}
 </style>
 </head>
 <body>
-<main class="container">
 
-  <!-- 1. بطاقة الشعار والعنوان -->
-  <section class="vip-card hero-header">
-    <div class="logo-frame">
-      <img src="logo.jpg" alt="fawakihAI" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <svg style="display:none" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-      </svg>
+<canvas id="hackerCanvas"></canvas>
+<div class="bg-vignette"></div>
+
+<main class="app-shell">
+
+  <!-- 1. ترويسة المنصة وحالة اتصال السيرفر -->
+  <header class="glass-card top-header">
+    <div class="brand-group">
+      <div class="logo-ring">
+        <img src="logo.jpg" alt="fawakihAI" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg style="display:none" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">fawakihAI <span class="vip-tag">VIP</span></h1>
+        <div class="brand-sub">نظام التحليل الذكي المباشر</div>
+      </div>
     </div>
-    <h1 class="brand-name">fawakihAI</h1>
-    <p class="brand-desc">أداة تحليل مستقلة بالذكاء الاصطناعي والخوارزميات</p>
-    <div class="live-pill offline" id="connPill">
-      <span class="pulse-dot"></span>
-      <span id="connLabel">جاري الاتصال المباشر...</span>
+
+    <div class="server-pill warn" id="serverPill">
+      <span class="status-led"></span>
+      <span id="serverStatusLabel">جاري الاتصال...</span>
+    </div>
+  </header>
+
+  <div class="admin-notice" id="adminNotice"></div>
+
+  <!-- 2. بطاقة الجولة الحالية والعداد وحالة اللعب التلقائية -->
+  <section class="glass-card">
+    <div class="round-meta">
+      <div class="round-chip">الجولة الحالية <strong id="roundNumber">#----</strong></div>
+      <div class="stream-status-text" id="streamFeedLabel">جاري جلب البيانات...</div>
+    </div>
+
+    <div class="action-banner analyzing" id="actionBanner">
+      <div class="ab-title" id="actionTitle">🔄 جاري فحص الجولة والتحليل التلقائي...</div>
+      <div class="ab-sub" id="actionSub">يتم جلب بيانات السيرفر وتجهيز التوصية تلقائياً</div>
+    </div>
+
+    <div class="timer-section">
+      <div class="timer-digits" id="timerDisplay">00:--</div>
+      <div class="timer-hint">الوقت المتبقي في الجولة</div>
+      <div class="progress-rail"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div class="result-toast" id="resultToast"></div>
+  </section>
+
+  <!-- 3. عجلة الفواكه الفعلية التفاعلية (وين تحط بالضبط) -->
+  <section class="glass-card">
+    <div class="section-header">
+      <h2 class="section-title">عجلة الفواكه الذكية (وين تحط)</h2>
+      <span class="section-badge" id="wheelModeBadge">تحليل تلقائي</span>
+    </div>
+
+    <div class="wheel-wrapper">
+      <img class="wheel-bg-img" src="board.jpg" alt="" onerror="this.style.display='none'">
+      <div class="wheel-grid" id="wheelGrid">
+        <div class="wheel-slot" data-fid="4" data-order="0">
+          <span class="w-multi">45x</span>
+          <span class="w-emoji">🍒</span>
+          <span class="w-name">كرز</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+        <div class="wheel-slot" data-fid="1" data-order="1">
+          <span class="w-multi">5x</span>
+          <span class="w-emoji">🍊</span>
+          <span class="w-name">برتقال</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+        <div class="wheel-slot" data-fid="6" data-order="2">
+          <span class="w-multi">25x</span>
+          <span class="w-emoji">🍉</span>
+          <span class="w-name">بطيخ</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+
+        <div class="wheel-slot" data-fid="8" data-order="7">
+          <span class="w-multi">10x</span>
+          <span class="w-emoji">🍓</span>
+          <span class="w-name">فراولة</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+        <div class="wheel-center">
+          <span class="wc-lbl">الوقت</span>
+          <span class="wc-val" id="centerMiniTimer">--</span>
+          <span class="wc-sub" id="centerMiniState">مباشر</span>
+        </div>
+        <div class="wheel-slot" data-fid="2" data-order="3">
+          <span class="w-multi">5x</span>
+          <span class="w-emoji">🍋</span>
+          <span class="w-name">ليمون</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+
+        <div class="wheel-slot" data-fid="7" data-order="6">
+          <span class="w-multi">15x</span>
+          <span class="w-emoji">🥭</span>
+          <span class="w-name">مانجو</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+        <div class="wheel-slot" data-fid="3" data-order="5">
+          <span class="w-multi">5x</span>
+          <span class="w-emoji">🍇</span>
+          <span class="w-name">عنب</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+        <div class="wheel-slot" data-fid="5" data-order="4">
+          <span class="w-multi">5x</span>
+          <span class="w-emoji">🍎</span>
+          <span class="w-name">تفاح</span>
+          <span class="w-tag">انتظر</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quick-picks">
+      <div class="qp-box">
+        <div class="qp-head">🍃 حط على الصغار (5x)</div>
+        <div class="qp-items" id="smallSummaryText">—</div>
+      </div>
+      <div class="qp-box gold">
+        <div class="qp-head">👑 حط على الكبار (10x-45x)</div>
+        <div class="qp-items" id="bigSummaryText">—</div>
+      </div>
     </div>
   </section>
 
-  <!-- إعلان اختياري يظهر فقط إذا أرسلته من الإدارة -->
-  <div class="notice-banner" id="noticeBanner"></div>
-
-  <!-- 2. بطاقة الجولة الحالية والعداد وحالة البداية والنهاية -->
-  <section class="vip-card">
-    <div class="round-header">
-      <div class="round-badge">رقم الجولة <strong id="roundNumber">#----</strong></div>
-      <div class="round-time-label" id="syncClock">--:--:--</div>
+  <!-- 4. بطاقة النتائج السابقة ونسبة الدقة -->
+  <section class="glass-card">
+    <div class="section-header">
+      <h2 class="section-title">نتائج الجولات السابقة</h2>
+      <span class="section-badge" id="lastSyncTime">--:--:--</span>
     </div>
 
-    <div class="phase-box" id="phaseBox">
-      <div class="phase-title" id="phaseTitle">بانتظار بدء الجولة...</div>
-      <div class="phase-sub" id="phaseSub">يتم جلب توقيت الجولة مباشرة</div>
+    <div class="last5-row">
+      <span>آخر 5 جولات:</span>
+      <div class="last5-chips" id="last5Chips">
+        <div class="l5-chip">—</div>
+        <div class="l5-chip">—</div>
+        <div class="l5-chip">—</div>
+        <div class="l5-chip">—</div>
+        <div class="l5-chip">—</div>
+      </div>
     </div>
 
-    <div class="countdown-area">
-      <div class="countdown-digits" id="timerDisplay">00:--</div>
-      <div class="countdown-caption">الوقت المتبقي في الجولة</div>
-      <div class="bar-bg"><div class="bar-fill" id="progressFill"></div></div>
+    <div class="stats-pair">
+      <div class="stat-tile">
+        <div class="st-lbl">دقة الفواكه الكبيرة</div>
+        <div class="st-val" id="bigAccVal">—%</div>
+        <div class="st-sub" id="bigAccSub">0 من 0</div>
+      </div>
+      <div class="stat-tile">
+        <div class="st-lbl">دقة الفواكه الصغيرة</div>
+        <div class="st-val" id="smallAccVal">—%</div>
+        <div class="st-sub" id="smallAccSub">0 من 0</div>
+      </div>
     </div>
 
-    <div class="winner-flash" id="winnerFlash"></div>
+    <div class="history-stack" id="recentHistoryList">
+      <div class="h-item"><span class="h-id">بانتظار وصول نتائج الجولات...</span></div>
+    </div>
+
+    <button class="gold-action-btn" id="openFullHistory">عرض سجل الجولات الكامل</button>
   </section>
 
-  <!-- 3. بطاقة التوقعات الذكية للجولة -->
-  <section class="vip-card">
-    <div class="card-title-row">
-      <h2 class="card-title">توقعات الجولة الحالية</h2>
-      <span class="gold-pill" id="lockStatus">مثبّت للجولة</span>
-    </div>
-
-    <div class="pred-section">
-      <div class="pred-head">
-        <span>🍃 الفواكه الصغيرة (3 خيارات)</span>
-        <span>مضاعف 5x</span>
-      </div>
-      <div class="fruits-grid" id="smallGrid"></div>
-    </div>
-
-    <div class="pred-section">
-      <div class="pred-head">
-        <span>👑 الفواكه الكبيرة (خياران)</span>
-        <span>10x – 45x</span>
-      </div>
-      <div class="fruits-grid two-cols" id="bigGrid"></div>
-    </div>
-  </section>
-
-  <!-- 4. بطاقة النتائج السابقة ونسبة النجاح -->
-  <section class="vip-card">
-    <div class="card-title-row">
-      <h2 class="card-title">نتائج الجولات السابقة</h2>
-      <span class="gold-pill">مباشر</span>
-    </div>
-
-    <div class="recent-strip">
-      <span>آخر 5 نتائج:</span>
-      <div class="recent-emojis" id="lastFiveBox">
-        <div class="recent-chip">—</div>
-        <div class="recent-chip">—</div>
-        <div class="recent-chip">—</div>
-        <div class="recent-chip">—</div>
-        <div class="recent-chip">—</div>
-      </div>
-    </div>
-
-    <div class="accuracy-bar">
-      <div class="acc-box">
-        <div class="acc-label">نجاح الكبيرة</div>
-        <div class="acc-num" id="bigRate">—%</div>
-        <div class="acc-sub" id="bigCount">0 من 0</div>
-      </div>
-      <div class="acc-box">
-        <div class="acc-label">نجاح الصغيرة</div>
-        <div class="acc-num" id="smallRate">—%</div>
-        <div class="acc-sub" id="smallCount">0 من 0</div>
-      </div>
-    </div>
-
-    <div class="rounds-list" id="recentRoundsList">
-      <div class="round-row"><span class="r-num">بانتظار وصول نتائج الجولات...</span></div>
-    </div>
-
-    <button class="gold-btn" id="openHistoryBtn">عرض سجل الجولات الكامل</button>
-  </section>
-
-  <footer class="footer">
+  <footer class="footer-note">
     <strong>fawakihAI</strong> • أداة تحليل مستقلة غير تابعة رسمياً لشركة يلا<br>
     تعمل بالذكاء الاصطناعي وخوارزميات خاصة بدون تلاعب بتطبيقات ثانية
   </footer>
 
 </main>
 
-<!-- نافذة سجل الجولات الكامل -->
-<div class="modal" id="historyModal">
-  <div class="modal-card">
-    <div class="modal-head">
+<!-- نافذة السجل الكامل -->
+<div class="modal-backdrop" id="historyModal">
+  <div class="modal-box">
+    <div class="modal-top">
       <h3>سجل الجولات السابقة</h3>
-      <button class="close-modal" id="closeHistoryBtn">إغلاق</button>
+      <button class="modal-close" id="closeFullHistory">إغلاق</button>
     </div>
-    <div class="rounds-list" id="fullRoundsList"></div>
+    <div class="history-stack" id="allHistoryList"></div>
   </div>
 </div>
 
 <script>
 'use strict';
 
-const STREAM_ENDPOINT = 'https://yalla-life-default-rtdb.firebaseio.com/fawakih_live.json';
+/* ================= 1. خلفية الهاكرز المضيئة التفاعلية ================= */
+const canvas = document.getElementById('hackerCanvas');
+const ctx = canvas.getContext('2d');
+let cw = 0, ch = 0, columns = 0, drops = [];
+let netState = 'CONNECTING'; // ONLINE | ANALYZING | ERROR | PAUSED
+const GLYPHS = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cw = window.innerWidth;
+  ch = window.innerHeight;
+  canvas.width = cw * dpr;
+  canvas.height = ch * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const colWidth = 18;
+  columns = Math.ceil(cw / colWidth);
+  drops = Array.from({ length: columns }, () => Math.random() * -40);
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+let scanY = 0;
+function renderHackerBg() {
+  ctx.fillStyle = 'rgba(6, 4, 14, 0.14)';
+  ctx.fillRect(0, 0, cw, ch);
+
+  let mainColor = 'rgba(16, 185, 129, 0.34)';
+  let headColor = 'rgba(251, 191, 36, 0.72)';
+  let speed = 0.42;
+
+  if (netState === 'ANALYZING') {
+    mainColor = 'rgba(34, 211, 238, 0.42)';
+    headColor = 'rgba(192, 132, 252, 0.85)';
+    speed = 0.75;
+  } else if (netState === 'ERROR') {
+    mainColor = 'rgba(244, 63, 94, 0.36)';
+    headColor = 'rgba(253, 164, 175, 0.8)';
+    speed = 0.25;
+  } else if (netState === 'PAUSED') {
+    mainColor = 'rgba(245, 166, 35, 0.30)';
+    headColor = 'rgba(253, 230, 138, 0.75)';
+    speed = 0.2;
+  }
+
+  ctx.font = '13px monospace';
+  for (let i = 0; i < columns; i++) {
+    const char = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    const x = i * 18;
+    const y = drops[i] * 18;
+
+    ctx.fillStyle = Math.random() > 0.86 ? headColor : mainColor;
+    ctx.fillText(char, x, y);
+
+    if (y > ch && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i] += speed;
+  }
+
+  // خط مسح راداري أفقي ناعم
+  scanY = (scanY + (netState === 'ANALYZING' ? 2.4 : 1.1)) % ch;
+  const grad = ctx.createLinearGradient(0, scanY - 18, 0, scanY + 2);
+  grad.addColorStop(0, 'rgba(245, 166, 35, 0)');
+  grad.addColorStop(1, netState === 'ERROR' ? 'rgba(244, 63, 94, 0.14)' : 'rgba(16, 185, 129, 0.12)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, scanY - 18, cw, 20);
+
+  requestAnimationFrame(renderHackerBg);
+}
+requestAnimationFrame(renderHackerBg);
+
+/* ================= 2. محرك التحليل التلقائي والبيانات الحية ================= */
+const STREAM_URL = 'https://yalla-life-default-rtdb.firebaseio.com/fawakih_live.json';
 
 const FRUITS = {
   1: { name: 'برتقال', emoji: '🍊', group: 'SMALL', multi: '5x' },
@@ -647,32 +917,39 @@ const WEIGHTS = [
 
 const SMALL_IDS = [1, 2, 3, 5];
 const BIG_IDS   = [4, 6, 7, 8];
+const WHEEL_CLOCKWISE = [4, 1, 6, 2, 5, 3, 7, 8];
 const $ = id => document.getElementById(id);
 
 let liveData = null;
 let roundsHistory = [];
 let currentPrediction = null;
 let lockedRoundId = null;
-let lastSeenRoundId = null;
-let initializedHistory = false;
+let lastRoundId = null;
+let historyBooted = false;
 
 let remainingSec = 0;
-let roundDurationSec = 30;
+let maxRoundSec = 30;
 let lastServerSec = null;
-let lastTickMs = Date.now();
+let lastTickTime = Date.now();
 
 let adaptiveWeights = {};
-let smallScore = { hits: 0, total: 0 };
-let bigScore   = { hits: 0, total: 0 };
-let prevBigKey = '';
-let lastResetSignal = 0;
-let flashTimeout = null;
+let smallStats = { hits: 0, total: 0 };
+let bigStats   = { hits: 0, total: 0 };
+let prevBigPair = '';
+let lastResetTs = 0;
+
+let isAnalyzingNow = false;
+let analyzeTimer = null;
+let winningFruitId = null;
+let winHighlightTimer = null;
+let spinStepIdx = 0;
+let lastSpinStepMs = 0;
 
 function getFruit(id) {
   return FRUITS[Number(id)] || null;
 }
 
-function parseItems(items) {
+function normalizeItems(items) {
   if (!Array.isArray(items)) return [];
   return items
     .map(item => ({
@@ -683,263 +960,346 @@ function parseItems(items) {
     .sort((a, b) => Number(a.round) - Number(b.round));
 }
 
-function buildFeatureScores(ids) {
+function computeLayerScores(ids) {
   const scores = Object.fromEntries([...SMALL_IDS, ...BIG_IDS].map(id => [id, {}]));
-  const totalCount = ids.length;
+  const n = ids.length;
   const freq = {};
   for (const id of ids) freq[id] = (freq[id] || 0) + 1;
 
-  const recent12 = ids.slice(-12);
+  const recent = ids.slice(-12);
   const recentFreq = {};
-  for (const id of recent12) recentFreq[id] = (recentFreq[id] || 0) + 1;
+  for (const id of recent) recentFreq[id] = (recentFreq[id] || 0) + 1;
 
-  const lastId = ids[totalCount - 1];
+  const last = ids[n - 1];
   const hour = new Date().getHours();
-  const hourSeries = JSON.parse(localStorage.getItem('fawakih_hr_' + hour) || '[]');
+  const hourIds = JSON.parse(localStorage.getItem('fawakih_hr_' + hour) || '[]');
   const last4 = ids.slice(-4);
 
   for (const id of [...SMALL_IDS, ...BIG_IDS]) {
     const f = FRUITS[id];
     const lastIdx = ids.lastIndexOf(id);
-    const gap = lastIdx < 0 ? totalCount : totalCount - 1 - lastIdx;
+    const gap = lastIdx < 0 ? n : n - 1 - lastIdx;
 
-    const trans1 = lastId ? ids.slice(0, -1).reduce((acc, v, i) => (v === lastId && ids[i + 1] === id ? acc + 1 : acc), 0) : 0;
-    const trans2 = lastId ? ids.slice(0, -2).reduce((acc, v, i) => (v === lastId && ids[i + 2] === id ? acc + 1 : acc), 0) : 0;
-    const coOcc  = ids.reduce((acc, v, i) => (v === id && ids[i + 1] === lastId ? acc + 1 : acc), 0);
+    const trans1 = last ? ids.slice(0, -1).reduce((a, v, i) => (v === last && ids[i + 1] === id ? a + 1 : a), 0) : 0;
+    const trans2 = last ? ids.slice(0, -2).reduce((a, v, i) => (v === last && ids[i + 2] === id ? a + 1 : a), 0) : 0;
+    const coOcc  = ids.reduce((a, v, i) => (v === id && ids[i + 1] === last ? a + 1 : a), 0);
 
-    const sameGrp = lastId && FRUITS[lastId].group === f.group ? 1 : 0;
-    const altGrp  = last4.length >= 3 && last4.every((v, i) => i === 0 || FRUITS[v].group !== FRUITS[last4[i - 1]].group) ? 1 : 0;
+    const sameGroup = last && FRUITS[last].group === f.group ? 1 : 0;
+    const altGroup  = last4.length >= 3 && last4.every((v, i) => i === 0 || FRUITS[v].group !== FRUITS[last4[i - 1]].group) ? 1 : 0;
 
     scores[id] = {
-      frequency: (freq[id] || 0) / (totalCount || 1),
-      recency: (recentFreq[id] || 0) / (recent12.length || 1),
-      markov1: trans1 / (ids.slice(0, -1).filter(v => v === lastId).length || 1),
-      markov2: trans2 / (ids.slice(0, -2).filter(v => v === lastId).length || 1),
+      frequency: (freq[id] || 0) / (n || 1),
+      recency: (recentFreq[id] || 0) / (recent.length || 1),
+      markov1: trans1 / (ids.slice(0, -1).filter(v => v === last).length || 1),
+      markov2: trans2 / (ids.slice(0, -2).filter(v => v === last).length || 1),
       coverage: 1 / ((freq[id] || 0) + 1),
       gap: Math.min(gap, 30) / 30,
-      cooccurrence: coOcc / (totalCount || 1),
-      volatility: Math.abs((freq[id] || 0) / (totalCount || 1) - 0.125),
-      streak: lastId === id ? 1 : 0,
-      bayesian: ((freq[id] || 0) + 1) / (totalCount + 8),
-      repeatTendency: lastId === id ? 0.8 : 0.2,
+      cooccurrence: coOcc / (n || 1),
+      volatility: Math.abs((freq[id] || 0) / (n || 1) - 0.125),
+      streak: last === id ? 1 : 0,
+      bayesian: ((freq[id] || 0) + 1) / (n + 8),
+      repeatTendency: last === id ? 0.8 : 0.2,
       loopCycle: ((gap % 8) + 1) / 8,
       selfWeighting: Number(adaptiveWeights[id] || 0.5),
-      hourMomentum: (hourSeries.filter(v => v === id).length + 1) / (hourSeries.length + 8) + sameGrp * 0.025 + altGrp * 0.025
+      hourMomentum: (hourIds.filter(v => v === id).length + 1) / (hourIds.length + 8) + sameGroup * 0.025 + altGroup * 0.025
     };
   }
   return scores;
 }
 
-function generatePrediction() {
+function buildAutoPrediction() {
   const ids = roundsHistory.map(x => x.id);
-  const featureMatrix = buildFeatureScores(ids);
-  const rawTotals = {};
+  const scores = computeLayerScores(ids);
+  const totals = {};
 
   for (const id of [...SMALL_IDS, ...BIG_IDS]) {
-    let sum = 0;
-    let wSum = 0;
-    for (const [key, baseW] of WEIGHTS) {
-      const w = (key === 'selfWeighting' || key === 'hourMomentum') ? 1 / 14 : baseW;
-      const mult = adaptiveWeights[key] ?? 1;
-      sum += (featureMatrix[id][key] || 0) * w * mult;
-      wSum += w * mult;
+    let sum = 0, wSum = 0;
+    for (const [name, w] of WEIGHTS) {
+      const adj = (name === 'selfWeighting' || name === 'hourMomentum') ? 1 / 14 : w;
+      const mult = adaptiveWeights[name] ?? 1;
+      sum += (scores[id][name] || 0) * adj * mult;
+      wSum += adj * mult;
     }
-    const baseScore = sum / (wSum || 1);
-    rawTotals[id] = Math.max(0.01, 1 - baseScore);
+    const base = sum / (wSum || 1);
+    totals[id] = Math.max(0.01, 1 - base);
   }
 
-  const smallPick = [...SMALL_IDS].sort((a, b) => rawTotals[b] - rawTotals[a]).slice(0, 3);
-  const rotIdx = Number(localStorage.getItem('fawakih_rot') || 0) % 4;
-  const mustInclude = SMALL_IDS[rotIdx];
-  if (!smallPick.includes(mustInclude)) smallPick[2] = mustInclude;
-  localStorage.setItem('fawakih_rot', String((rotIdx + 1) % 4));
+  const small = [...SMALL_IDS].sort((a, b) => totals[b] - totals[a]).slice(0, 3);
+  const rot = Number(localStorage.getItem('fawakih_rot') || 0) % 4;
+  const required = SMALL_IDS[rot];
+  if (!small.includes(required)) small[2] = required;
+  localStorage.setItem('fawakih_rot', String((rot + 1) % 4));
 
-  const bigPick = [...BIG_IDS].sort((a, b) => rawTotals[b] - rawTotals[a]).slice(0, 2);
-  if (bigPick.join(',') === prevBigKey) {
-    const altBig = [...BIG_IDS].filter(x => !bigPick.includes(x)).sort((a, b) => rawTotals[b] - rawTotals[a])[0];
-    if (altBig) bigPick[1] = altBig;
+  const big = [...BIG_IDS].sort((a, b) => totals[b] - totals[a]).slice(0, 2);
+  if (big.join(',') === prevBigPair) {
+    const alt = [...BIG_IDS].filter(x => !big.includes(x)).sort((a, b) => totals[b] - totals[a])[0];
+    if (alt) big[1] = alt;
   }
-  prevBigKey = bigPick.join(',');
+  prevBigPair = big.join(',');
 
-  const smTotal = smallPick.reduce((a, id) => a + rawTotals[id], 0) || 1;
-  const bgTotal = bigPick.reduce((a, id) => a + rawTotals[id], 0) || 1;
-  const confidence = {};
-
-  for (const id of SMALL_IDS) confidence[id] = Math.round(Math.max(18, Math.min(94, (rawTotals[id] / smTotal) * 100)));
-  for (const id of BIG_IDS)   confidence[id] = Math.round(Math.max(18, Math.min(94, (rawTotals[id] / bgTotal) * 100)));
-
-  return { small: smallPick, big: bigPick, confidence };
+  return { small, big };
 }
 
-function drawPredictions() {
-  if (!currentPrediction) currentPrediction = generatePrediction();
+function updateWheelUI(isDrawing) {
+  if (!currentPrediction) currentPrediction = buildAutoPrediction();
 
-  const renderGroup = (ids, containerId) => {
-    $(containerId).innerHTML = ids.map(id => {
-      const f = FRUITS[id];
-      return `
-        <div class="fruit-item">
-          <span class="fruit-emoji">${f.emoji}</span>
-          <span class="fruit-title">${f.name}</span>
-          <span class="fruit-rate">${currentPrediction.confidence[id]}% · ${f.multi}</span>
-        </div>`;
-    }).join('');
-  };
+  const slots = document.querySelectorAll('.wheel-slot');
+  const activeSpinFid = isDrawing ? WHEEL_CLOCKWISE[spinStepIdx % WHEEL_CLOCKWISE.length] : null;
 
-  renderGroup(currentPrediction.small, 'smallGrid');
-  renderGroup(currentPrediction.big, 'bigGrid');
+  slots.forEach(slot => {
+    const fid = Number(slot.dataset.fid);
+    const tag = slot.querySelector('.w-tag');
+    slot.classList.remove('pick-small', 'pick-big', 'spin-cursor', 'winner-slot');
+
+    if (winningFruitId && fid === winningFruitId) {
+      slot.classList.add('winner-slot');
+      tag.textContent = '🏆 الفائز';
+      return;
+    }
+
+    if (isDrawing) {
+      if (fid === activeSpinFid) {
+        slot.classList.add('spin-cursor');
+        tag.textContent = 'سحب...';
+      } else {
+        tag.textContent = 'انتظر';
+      }
+      return;
+    }
+
+    if (isAnalyzingNow) {
+      tag.textContent = 'فحص...';
+      return;
+    }
+
+    if (currentPrediction.small.includes(fid)) {
+      slot.classList.add('pick-small');
+      tag.textContent = 'حط هنا';
+    } else if (currentPrediction.big.includes(fid)) {
+      slot.classList.add('pick-big');
+      tag.textContent = 'حط هنا';
+    } else {
+      tag.textContent = 'تخطي';
+    }
+  });
+
+  $('smallSummaryText').textContent = currentPrediction.small
+    .map(id => `${FRUITS[id].emoji} ${FRUITS[id].name}`)
+    .join(' • ');
+
+  $('bigSummaryText').textContent = currentPrediction.big
+    .map(id => `${FRUITS[id].emoji} ${FRUITS[id].name}`)
+    .join(' • ');
 }
 
-function refreshAccuracyUI() {
-  $('smallRate').textContent = smallScore.total ? Math.round((100 * smallScore.hits) / smallScore.total) + '%' : '—%';
-  $('smallCount').textContent = `${smallScore.hits} من ${smallScore.total}`;
-  $('bigRate').textContent = bigScore.total ? Math.round((100 * bigScore.hits) / bigScore.total) + '%' : '—%';
-  $('bigCount').textContent = `${bigScore.hits} من ${bigScore.total}`;
+function updateAccuracyDisplay() {
+  $('smallAccVal').textContent = smallStats.total ? Math.round((100 * smallStats.hits) / smallStats.total) + '%' : '—%';
+  $('smallAccSub').textContent = `${smallStats.hits} من ${smallStats.total}`;
+  $('bigAccVal').textContent = bigStats.total ? Math.round((100 * bigStats.hits) / bigStats.total) + '%' : '—%';
+  $('bigAccSub').textContent = `${bigStats.hits} من ${bigStats.total}`;
 }
 
-function refreshHistoryUI() {
-  const recent5 = roundsHistory.slice(-5).reverse();
+function updateHistoryDisplay() {
+  const recent = roundsHistory.slice(-5).reverse();
 
-  $('recentRoundsList').innerHTML = recent5.length
-    ? recent5.map(r => {
+  $('recentHistoryList').innerHTML = recent.length
+    ? recent.map(r => {
         const f = getFruit(r.id);
-        const badge = r.evaluated
-          ? `<span class="r-tag ${r.match ? 'win' : 'miss'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
-          : `<span class="r-tag prev">نتيجة سابقة</span>`;
+        const pill = r.evaluated
+          ? `<span class="h-pill ${r.match ? 'ok' : 'no'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
+          : `<span class="h-pill old">نتيجة سابقة</span>`;
         return `
-          <div class="round-row">
-            <span class="r-num">#${r.round}</span>
-            <span class="r-fruit">${f.emoji} ${f.name}</span>
-            ${badge}
+          <div class="h-item">
+            <span class="h-id">#${r.round}</span>
+            <span class="h-name">${f.emoji} ${f.name}</span>
+            ${pill}
           </div>`;
       }).join('')
-    : '<div class="round-row"><span class="r-num">بانتظار وصول نتائج الجولات...</span></div>';
+    : '<div class="h-item"><span class="h-id">بانتظار وصول نتائج الجولات...</span></div>';
 
-  $('fullRoundsList').innerHTML = roundsHistory.slice().reverse().map(r => {
+  $('allHistoryList').innerHTML = roundsHistory.slice().reverse().map(r => {
     const f = getFruit(r.id);
-    const badge = r.evaluated
-      ? `<span class="r-tag ${r.match ? 'win' : 'miss'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
-      : `<span class="r-tag prev">نتيجة سابقة</span>`;
+    const pill = r.evaluated
+      ? `<span class="h-pill ${r.match ? 'ok' : 'no'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
+      : `<span class="h-pill old">سابق</span>`;
     return `
-      <div class="round-row">
-        <span class="r-num">#${r.round}</span>
-        <span class="r-fruit">${f.emoji} ${f.name}</span>
-        ${badge}
+      <div class="h-item">
+        <span class="h-id">#${r.round}</span>
+        <span class="h-name">${f.emoji} ${f.name}</span>
+        ${pill}
       </div>`;
-  }).join('') || '<div class="round-row"><span class="r-num">لا يوجد سجل محفوظ بعد.</span></div>';
+  }).join('') || '<div class="h-item"><span class="h-id">لا يوجد سجل محفوظ.</span></div>';
 }
 
-function showWinnerNotice(roundNo, fruitObj) {
-  const el = $('winnerFlash');
-  el.textContent = `🏆 انتهت الجولة #${roundNo} — الفاكهة الفائزة: ${fruitObj.emoji} ${fruitObj.name} (${fruitObj.multi})`;
-  el.classList.add('show');
-  if (flashTimeout) clearTimeout(flashTimeout);
-  flashTimeout = setTimeout(() => {
-    el.classList.remove('show');
-  }, 4500);
+function triggerWinnerToast(roundNo, fruitObj, fruitId) {
+  winningFruitId = fruitId;
+  if (winHighlightTimer) clearTimeout(winHighlightTimer);
+  winHighlightTimer = setTimeout(() => {
+    winningFruitId = null;
+  }, 4200);
+
+  const toast = $('resultToast');
+  toast.textContent = `🏆 انتهت الجولة #${roundNo} — الفاكهة الفائزة: ${fruitObj.emoji} ${fruitObj.name} (${fruitObj.multi})`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4800);
 }
 
-function processIncomingResults(items) {
-  const parsed = parseItems(items);
-  if (!parsed.length) return;
+function handleNewResults(items) {
+  const normalized = normalizeItems(items);
+  if (!normalized.length) return;
 
-  if (!initializedHistory && roundsHistory.length === 0) {
-    for (const item of parsed) {
-      roundsHistory.push({ ...item, key: `${item.round}:${item.id}`, match: false, evaluated: false });
+  if (!historyBooted && roundsHistory.length === 0) {
+    for (const res of normalized) {
+      roundsHistory.push({ ...res, key: `${res.round}:${res.id}`, match: false, evaluated: false });
     }
-    initializedHistory = true;
-    localStorage.setItem('fawakih_hist_v2', JSON.stringify(roundsHistory.slice(-80)));
-    refreshHistoryUI();
+    historyBooted = true;
+    localStorage.setItem('fawakih_hist_v3', JSON.stringify(roundsHistory.slice(-90)));
+    updateHistoryDisplay();
     return;
   }
 
-  let updated = false;
-  let latestWin = null;
+  let changed = false;
+  let newestResult = null;
 
-  for (const item of parsed) {
-    const key = `${item.round}:${item.id}`;
+  for (const res of normalized) {
+    const key = `${res.round}:${res.id}`;
     if (roundsHistory.some(x => x.key === key)) continue;
 
-    const f = getFruit(item.id);
+    const f = getFruit(res.id);
     if (!f) continue;
 
     let match = false;
     let evaluated = false;
 
-    if (currentPrediction && String(lockedRoundId) === String(item.round)) {
+    if (currentPrediction && String(lockedRoundId) === String(res.round)) {
       evaluated = true;
       const bucket = f.group === 'SMALL' ? 'small' : 'big';
-      match = currentPrediction[bucket].includes(item.id);
+      match = currentPrediction[bucket].includes(res.id);
 
       if (bucket === 'small') {
-        smallScore.total++;
-        if (match) smallScore.hits++;
+        smallStats.total++;
+        if (match) smallStats.hits++;
       } else {
-        bigScore.total++;
-        if (match) bigScore.hits++;
+        bigStats.total++;
+        if (match) bigStats.hits++;
       }
 
       const chosen = [...currentPrediction.small, ...currentPrediction.big];
       for (const [wName] of WEIGHTS) {
         const cur = Number(adaptiveWeights[wName] ?? 1);
-        adaptiveWeights[wName] = Math.max(0.65, Math.min(1.35, cur + (chosen.includes(item.id) ? 0.008 : -0.002)));
+        adaptiveWeights[wName] = Math.max(0.65, Math.min(1.35, cur + (chosen.includes(res.id) ? 0.008 : -0.002)));
       }
-      localStorage.setItem('fawakih_weights_v2', JSON.stringify(adaptiveWeights));
+      localStorage.setItem('fawakih_weights_v3', JSON.stringify(adaptiveWeights));
     }
 
-    roundsHistory.push({ ...item, key, match, evaluated });
-    latestWin = { round: item.round, fruit: f };
-    updated = true;
+    roundsHistory.push({ ...res, key, match, evaluated });
+    newestResult = { round: res.round, fruit: f, id: res.id };
+    changed = true;
 
     const hr = new Date().getHours();
     const hrKey = 'fawakih_hr_' + hr;
     const arr = JSON.parse(localStorage.getItem(hrKey) || '[]');
-    arr.push(item.id);
-    localStorage.setItem(hrKey, JSON.stringify(arr.slice(-80)));
+    arr.push(res.id);
+    localStorage.setItem(hrKey, JSON.stringify(arr.slice(-90)));
   }
 
-  if (updated) {
-    roundsHistory = roundsHistory.slice(-80);
-    localStorage.setItem('fawakih_hist_v2', JSON.stringify(roundsHistory));
-    localStorage.setItem('fawakih_acc_v2', JSON.stringify({ smallScore, bigScore }));
-    refreshAccuracyUI();
-    refreshHistoryUI();
-    if (latestWin) showWinnerNotice(latestWin.round, latestWin.fruit);
+  if (changed) {
+    roundsHistory = roundsHistory.slice(-90);
+    localStorage.setItem('fawakih_hist_v3', JSON.stringify(roundsHistory));
+    localStorage.setItem('fawakih_acc_v3', JSON.stringify({ smallStats, bigStats }));
+    updateAccuracyDisplay();
+    updateHistoryDisplay();
+    if (newestResult) {
+      triggerWinnerToast(newestResult.round, newestResult.fruit, newestResult.id);
+    }
   }
 }
 
-function updatePhaseBanner(isDrawing, isPaused) {
-  const box = $('phaseBox');
-  const title = $('phaseTitle');
-  const sub = $('phaseSub');
-  box.classList.remove('warning', 'ended');
+function startAutoAnalysisForRound(roundStr) {
+  currentPrediction = buildAutoPrediction();
+  lockedRoundId = roundStr;
+
+  if (remainingSec > 6) {
+    isAnalyzingNow = true;
+    netState = 'ANALYZING';
+    if (analyzeTimer) clearTimeout(analyzeTimer);
+    analyzeTimer = setTimeout(() => {
+      isAnalyzingNow = false;
+      if (liveData && liveData.connected && liveData.status !== 'PAUSED') {
+        netState = 'ONLINE';
+      }
+      updateWheelUI(false);
+    }, 1300);
+  } else {
+    isAnalyzingNow = false;
+  }
+  updateWheelUI(false);
+}
+
+function updatePhaseState(isDrawing, isPaused, isConnected, roundStr) {
+  const banner = $('actionBanner');
+  const title  = $('actionTitle');
+  const sub    = $('actionSub');
+  const badge  = $('wheelModeBadge');
+  const cState = $('centerMiniState');
+
+  banner.classList.remove('analyzing', 'closing', 'ended');
+
+  if (!isConnected) {
+    banner.classList.add('ended');
+    title.textContent = '⚠️ انقطع الاتصال بالسيرفر المباشر';
+    sub.textContent   = 'جاري إعادة الاتصال واستعادة بيانات الجولات تلقائياً...';
+    badge.textContent = 'غير متصل';
+    cState.textContent = 'انقطاع';
+    return;
+  }
 
   if (isPaused) {
-    box.classList.add('warning');
-    title.textContent = '⏸️ البث متوقف مؤقتاً';
-    sub.textContent = 'سيتم استئناف عرض الجولات بعد قليل';
-    $('lockStatus').textContent = 'متوقف';
+    banner.classList.add('closing');
+    title.textContent = '⏸️ البث متوقف مؤقتاً للصيانة';
+    sub.textContent   = 'سيعود التحليل المباشر تلقائياً بعد قليل';
+    badge.textContent = 'متوقف';
+    cState.textContent = 'متوقف';
     return;
   }
 
   if (isDrawing || remainingSec <= 0) {
-    box.classList.add('ended');
+    banner.classList.add('ended');
     title.textContent = '🎰 انتهت الجولة — جاري السحب الآن...';
-    sub.textContent = 'انتظر لحظات لإعلان النتيجة وبدء الجولة الجديدة';
-    $('lockStatus').textContent = 'جاري السحب';
-  } else if (remainingSec <= 6) {
-    box.classList.add('warning');
-    title.textContent = '⏳ أوشكت الجولة على الانتهاء';
-    sub.textContent = 'تم إغلاق التوقع لهذه الجولة، استعد للنتيجة';
-    $('lockStatus').textContent = 'مغلق للسحب';
-  } else {
-    title.textContent = '🟢 بدأت الجولة الآن — متاح للتوقع';
-    sub.textContent = 'التوقعات مثبتة لهذه الجولة حتى انتهاء العداد';
-    $('lockStatus').textContent = 'مثبّت للجولة';
+    sub.textContent   = 'انتظر لحظات لإعلان النتيجة وبدء تحليل الجولة القادمة';
+    badge.textContent = 'جاري السحب';
+    cState.textContent = 'سحب';
+    return;
   }
+
+  if (isAnalyzingNow) {
+    banner.classList.add('analyzing');
+    title.textContent = `🔄 بدأت الجولة #${roundStr} — جاري التحليل...`;
+    sub.textContent   = 'يقوم النظام بفحص آخر الجولات وتحديد الخانات الآن';
+    badge.textContent = 'يحلل الآن';
+    cState.textContent = 'تحليل';
+    return;
+  }
+
+  if (remainingSec <= 5) {
+    banner.classList.add('closing');
+    title.textContent = '⏳ أوشكت الجولة على الانتهاء — توقف عن الوضع';
+    sub.textContent   = 'تم قفل توصية هذه الجولة، استعد للسحب';
+    badge.textContent = 'مغلق للسحب';
+    cState.textContent = 'انتظر';
+    return;
+  }
+
+  // الحالة الأساسية: اكتمل التحليل — العب الآن
+  const smList = currentPrediction ? currentPrediction.small.map(id => FRUITS[id].name).join('، ') : '';
+  const bgList = currentPrediction ? currentPrediction.big.map(id => FRUITS[id].name).join(' و ') : '';
+  title.textContent = `✅ اكتمل التحليل — العب الآن (جولة #${roundStr})`;
+  sub.textContent   = `حط على: ${smList} + ${bgList}`;
+  badge.textContent = 'العب الآن';
+  cState.textContent = 'العب الآن';
 }
 
-function handleStreamPayload(data) {
+function handleServerData(data) {
   if (!data || typeof data !== 'object') return;
   liveData = data;
 
@@ -948,131 +1308,174 @@ function handleStreamPayload(data) {
   const srvSec = Math.max(0, Number(data.startSecondNum) || 0);
   const isDrawing = Boolean(data.isopenDraw);
   const isPaused = data.status === 'PAUSED';
+  const isConnected = Boolean(data.connected) && !isPaused;
 
-  if (srvSec > roundDurationSec) roundDurationSec = srvSec;
+  if (srvSec > maxRoundSec) maxRoundSec = srvSec;
 
-  if (roundStr !== String(lastSeenRoundId) || lastServerSec === null || (!isDrawing && Math.abs(srvSec - remainingSec) > 1.5)) {
+  if (roundStr !== String(lastRoundId) || lastServerSec === null || (!isDrawing && Math.abs(srvSec - remainingSec) > 1.5)) {
     remainingSec = srvSec;
-    lastTickMs = now;
+    lastTickTime = now;
   }
   lastServerSec = srvSec;
-  lastSeenRoundId = roundStr;
+  lastRoundId = roundStr;
 
   $('roundNumber').textContent = roundStr ? `#${roundStr}` : '#----';
-  $('syncClock').textContent = data.updatedTime || new Date().toLocaleTimeString('ar', { hour12: false });
+  $('lastSyncTime').textContent = data.updatedTime || new Date().toLocaleTimeString('ar', { hour12: false });
 
-  const pill = $('connPill');
-  pill.classList.toggle('offline', !data.connected || isPaused);
-  $('connLabel').textContent = isPaused ? 'متوقف مؤقتاً' : (data.connected ? 'متصل مباشر' : 'بانتظار بدء البث');
+  // تحديث شارة حالة السيرفر
+  const pill = $('serverPill');
+  const feedLbl = $('streamFeedLabel');
+  pill.classList.remove('warn', 'error');
+  feedLbl.classList.remove('err');
 
-  const banner = $('noticeBanner');
-  if (data.banner_msg) {
-    banner.textContent = data.banner_msg;
-    banner.classList.add('show');
+  if (isPaused) {
+    pill.classList.add('warn');
+    $('serverStatusLabel').textContent = 'البث متوقف مؤقتاً';
+    feedLbl.textContent = 'تم إيقاف البث مؤقتاً';
+    netState = 'PAUSED';
+  } else if (isConnected) {
+    $('serverStatusLabel').textContent = 'متصل بالسيرفر';
+    feedLbl.textContent = 'سحب البيانات مباشر ومستقر';
+    if (!isAnalyzingNow) netState = 'ONLINE';
   } else {
-    banner.classList.remove('show');
+    pill.classList.add('error');
+    $('serverStatusLabel').textContent = 'بانتظار السيرفر';
+    feedLbl.textContent = 'لا يوجد بث نشط حالياً';
+    feedLbl.classList.add('err');
+    netState = 'ERROR';
   }
 
-  if (data.force_reset_ts && data.force_reset_ts !== lastResetSignal) {
-    if (lastResetSignal !== 0) clearLocalCache();
-    lastResetSignal = data.force_reset_ts;
+  // إعلان الإدارة العام
+  const notice = $('adminNotice');
+  if (data.banner_msg) {
+    notice.textContent = data.banner_msg;
+    notice.classList.add('show');
+  } else {
+    notice.classList.remove('show');
   }
 
-  updatePhaseBanner(isDrawing, isPaused);
-  processIncomingResults(data.FruitItem || []);
+  if (data.force_reset_ts && data.force_reset_ts !== lastResetTs) {
+    if (lastResetTs !== 0) clearLocalStats();
+    lastResetTs = data.force_reset_ts;
+  }
+
+  handleNewResults(data.FruitItem || []);
 
   const prev5 = Array.isArray(data.previousFruits) ? data.previousFruits.slice(-5) : [];
   if (prev5.length) {
-    $('lastFiveBox').innerHTML = prev5
-      .map(x => `<div class="recent-chip">${getFruit(x.fruitId)?.emoji || '—'}</div>`)
+    $('last5Chips').innerHTML = prev5
+      .map(x => `<div class="l5-chip">${getFruit(x.fruitId)?.emoji || '—'}</div>`)
       .join('');
   }
 
-  if (roundStr && !isDrawing && !isPaused && String(lockedRoundId) !== roundStr) {
-    currentPrediction = generatePrediction();
-    lockedRoundId = roundStr;
-    drawPredictions();
+  // تشغيل التحليل التلقائي فور بدء أي جولة جديدة
+  if (roundStr && !isDrawing && isConnected && String(lockedRoundId) !== roundStr) {
+    startAutoAnalysisForRound(roundStr);
   }
+
+  updatePhaseState(isDrawing, isPaused, isConnected, roundStr);
+  updateWheelUI(isDrawing);
 }
 
-async function fetchStream() {
+async function pollServer() {
   try {
-    const res = await fetch(`${STREAM_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`${STREAM_URL}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
-    if (json) handleStreamPayload(json);
-  } catch (e) {
-    $('connPill').classList.add('offline');
-    $('connLabel').textContent = 'جاري إعادة الاتصال...';
+    if (json) handleServerData(json);
+  } catch (err) {
+    const pill = $('serverPill');
+    pill.classList.remove('warn');
+    pill.classList.add('error');
+    $('serverStatusLabel').textContent = 'خطأ اتصال بالسيرفر';
+    $('streamFeedLabel').textContent = 'تعذر الوصول للسيرفر — إعادة المحاولة...';
+    $('streamFeedLabel').classList.add('err');
+    netState = 'ERROR';
+    updatePhaseState(false, false, false, '');
   }
 }
 
-function animateTimer() {
+function mainLoop() {
   const now = Date.now();
   const isDrawing = liveData ? Boolean(liveData.isopenDraw) : false;
   const isPaused  = liveData ? liveData.status === 'PAUSED' : false;
+  const isConn    = liveData ? (Boolean(liveData.connected) && !isPaused) : false;
 
-  if (!isDrawing && !isPaused && now - lastTickMs >= 1000) {
-    const step = Math.floor((now - lastTickMs) / 1000);
-    remainingSec = Math.max(0, remainingSec - step);
-    lastTickMs += step * 1000;
+  if (!isDrawing && !isPaused && now - lastTickTime >= 1000) {
+    const elapsed = Math.floor((now - lastTickTime) / 1000);
+    remainingSec = Math.max(0, remainingSec - stepClamp(elapsed));
+    lastTickTime += elapsed * 1000;
   }
 
   const mm = String(Math.floor(remainingSec / 60)).padStart(2, '0');
   const ss = String(remainingSec % 60).padStart(2, '0');
   $('timerDisplay').textContent = `${mm}:${ss}`;
+  $('centerMiniTimer').textContent = isDrawing ? '🎰' : `${remainingSec}s`;
 
-  const pct = Math.max(0, Math.min(100, (remainingSec / (roundDurationSec || 30)) * 100));
-  $('progressFill').style.width = pct + '%';
+  const pct = Math.max(0, Math.min(100, (remainingSec / (maxRoundSec || 30)) * 100));
+  $('progressBar').style.width = pct + '%';
 
-  if (liveData) updatePhaseBanner(isDrawing, isPaused);
-  requestAnimationFrame(animateTimer);
+  // دوران إضاءة العجلة أثناء السحب
+  if (isDrawing && now - lastSpinStepMs > 130) {
+    spinStepIdx = (spinStepIdx + 1) % WHEEL_CLOCKWISE.length;
+    lastSpinStepMs = now;
+    updateWheelUI(true);
+  }
+
+  if (liveData) {
+    updatePhaseState(isDrawing, isPaused, isConn, String(liveData.currentNo ?? ''));
+  }
+  requestAnimationFrame(mainLoop);
 }
 
-function clearLocalCache() {
+function stepClamp(v) {
+  return v > 0 ? v : 1;
+}
+
+function clearLocalStats() {
   roundsHistory = [];
-  smallScore = { hits: 0, total: 0 };
-  bigScore = { hits: 0, total: 0 };
+  smallStats = { hits: 0, total: 0 };
+  bigStats = { hits: 0, total: 0 };
   adaptiveWeights = {};
   lockedRoundId = null;
-  localStorage.removeItem('fawakih_hist_v2');
-  localStorage.removeItem('fawakih_acc_v2');
-  localStorage.removeItem('fawakih_weights_v2');
-  refreshAccuracyUI();
-  refreshHistoryUI();
-  currentPrediction = generatePrediction();
-  drawPredictions();
+  localStorage.removeItem('fawakih_hist_v3');
+  localStorage.removeItem('fawakih_acc_v3');
+  localStorage.removeItem('fawakih_weights_v3');
+  updateAccuracyDisplay();
+  updateHistoryDisplay();
+  currentPrediction = buildAutoPrediction();
+  updateWheelUI(false);
 }
 
-function restoreLocalCache() {
+function loadLocalStats() {
   try {
-    roundsHistory = JSON.parse(localStorage.getItem('fawakih_hist_v2') || '[]');
-    if (roundsHistory.length) initializedHistory = true;
-    const acc = JSON.parse(localStorage.getItem('fawakih_acc_v2') || '{}');
-    if (acc.smallScore) smallScore = acc.smallScore;
-    if (acc.bigScore) bigScore = acc.bigScore;
-    adaptiveWeights = JSON.parse(localStorage.getItem('fawakih_weights_v2') || '{}');
+    roundsHistory = JSON.parse(localStorage.getItem('fawakih_hist_v3') || '[]');
+    if (roundsHistory.length) historyBooted = true;
+    const acc = JSON.parse(localStorage.getItem('fawakih_acc_v3') || '{}');
+    if (acc.smallStats) smallStats = acc.smallStats;
+    if (acc.bigStats) bigStats = acc.bigStats;
+    adaptiveWeights = JSON.parse(localStorage.getItem('fawakih_weights_v3') || '{}');
   } catch (e) {}
 }
 
-$('openHistoryBtn').addEventListener('click', () => {
-  refreshHistoryUI();
+$('openFullHistory').addEventListener('click', () => {
+  updateHistoryDisplay();
   $('historyModal').classList.add('show');
 });
-$('closeHistoryBtn').addEventListener('click', () => $('historyModal').classList.remove('show'));
+$('closeFullHistory').addEventListener('click', () => $('historyModal').classList.remove('show'));
 $('historyModal').addEventListener('click', e => {
   if (e.target === $('historyModal')) $('historyModal').classList.remove('show');
 });
 
-restoreLocalCache();
-refreshAccuracyUI();
-currentPrediction = generatePrediction();
-drawPredictions();
-refreshHistoryUI();
+loadLocalStats();
+updateAccuracyDisplay();
+currentPrediction = buildAutoPrediction();
+updateWheelUI(false);
+updateHistoryDisplay();
 
-fetchStream();
-setInterval(fetchStream, 500);
-requestAnimationFrame(animateTimer);
+pollServer();
+setInterval(pollServer, 500);
+requestAnimationFrame(mainLoop);
 </script>
 </body>
 </html>
