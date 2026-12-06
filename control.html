@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXUS AI1 • غرفة التحكم السرية</title>
+<style>
+:root{--bg:#07061a;--panel:#120f30;--purple:#a72cff;--green:#22e779;--cyan:#4bd8f4;--gold:#ffc83d;--red:#ff397f;--muted:#b9b3d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#271056 0%,var(--bg) 55%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:14px}
+.wrap{width:min(100%,680px);margin:auto;display:flex;flex-direction:column;gap:14px}
+.card{background:var(--panel);border:1px solid #5b319c;border-radius:20px;padding:16px;box-shadow:0 8px 24px #00000066}
+h1,h2,h3{margin:0 0 10px}h1{font-size:22px}h2{font-size:17px;color:var(--cyan)}
+.muted{color:var(--muted);font-size:13px}
+input{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid #5b319c;background:#09081f;color:#fff;font:inherit;direction:ltr}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:11px 16px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#520c8c,#8e1cd0)}
+button.green{background:#097a49;color:#fff}button.red{background:#8f1448}button.sec{background:#26164a;border:1px solid #6a3eb0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat-box{background:#0b0a22;border:1px solid #3c2266;border-radius:14px;padding:10px}
+.stat-box b{display:block;font-size:18px;margin-top:4px;font-family:monospace}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #361e5c}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.log{background:#050412;border:1px solid #321d54;border-radius:12px;padding:10px;font-family:monospace;font-size:11.5px;color:var(--green);direction:ltr;max-height:180px;overflow:auto;white-space:pre-wrap}
+@media(max-width:520px){.grid-3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+  <div><h1>🛡️ غرفة التحكم المحمية</h1><div class="muted">NEXUS AI1 • إدارة التوكنات والسيرفر لحظة بلحظة</div></div>
+  <span id="srvBadge" style="padding:6px 12px;border-radius:20px;background:#26164a;font-size:12px;font-weight:800">غير متصل</span>
+ </div>
+
+ <div class="card" id="loginCard">
+  <h2>🔐 تسجيل دخول المالك</h2>
+  <p class="muted">أدخل <b>Firebase Database Secret</b> لفتح التحكم الكامل (يُحفظ في متصفح هاتفك فقط ولا يظهر في GitHub):</p>
+  <input type="password" id="secretInp" placeholder="ألصق Firebase Database Secret هنا...">
+  <button class="green" id="loginBtn" style="width:100%;margin-top:6px">فتح غرفة التحكم</button>
+ </div>
+
+ <div id="adminPanel" style="display:none;flex-direction:column;gap:14px">
+  <div class="card">
+   <h2>📊 حالة الحساب والجولة الحية</h2>
+   <div class="grid-3">
+    <div class="stat-box"><span class="muted">الرصيد الحالي</span><b id="balTxt" style="color:var(--gold)">0</b></div>
+    <div class="stat-box"><span class="muted">مكاسب اليوم</span><b id="winTxt" style="color:var(--green)">0</b></div>
+    <div class="stat-box"><span class="muted">الجولة والعداد</span><b id="rndTxt" style="color:var(--cyan)">----</b></div>
+   </div>
+   <div class="row" style="margin-top:8px"><span class="muted">الحساب النشط:</span><b id="actNameTxt">—</b></div>
+   <div class="row"><span class="muted">رهانات الجولة الحالية:</span><b id="betsTxt">لا يوجد</b></div>
+   <div class="row" style="border:0"><span class="muted">أعلى 3 فائزين:</span><b id="rankTxt">—</b></div>
+  </div>
+
+  <div class="card">
+   <h2>⚡ أوامر التحكم الفورية بالموقع</h2>
+   <div class="btn-row">
+    <button class="red" id="pauseBtn">⛔ إيقاف البث مؤقتاً</button>
+    <button class="sec" id="resetBtn">🔄 تصفير ذاكرة المشتركين</button>
+   </div>
+   <div style="margin-top:12px">
+    <input id="bannerInp" placeholder="اكتب إعلاناً يظهر أعلى رابط المشتركين (اتركه فارغاً للإخفاء)" dir="auto">
+    <button id="bannerBtn" style="width:100%">📢 نشر / تحديث الإعلان</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <h2>🔑 إدارة وتبديل التوكنات (بدون تعديل GitHub)</h2>
+   <p class="muted">أضف أي توكن جديد هنا؛ سيلتقطه السيرفر تلقائياً خلال ثوانٍ ويبدأ السحب به:</p>
+   <input id="tNameInp" placeholder="اسم الحساب (مثلاً: حساب 1)" dir="auto">
+   <input id="tUidInp" placeholder="USER_ID">
+   <input id="tTokInp" placeholder="TOKEN الجديد">
+   <button class="green" id="addTokBtn" style="width:100%">حفظ وتفعيل التوكن فوراً</button>
+   <div id="tokList" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+   <h2>📡 سجلات السيرفر المباشرة (GitHub Actions)</h2>
+   <div class="log" id="logsBox">جاري تحميل السجلات...</div>
+   <button class="red" id="logoutBtn" style="width:100%;margin-top:12px">🔒 قفل الخزنة ومسح المفتاح من هذا الهاتف</button>
+  </div>
+ </div>
+</div>
+
+<script>
+'use strict';
+const DB_BASE = 'https://yalla-life-default-rtdb.firebaseio.com';
+const $ = id => document.getElementById(id);
+let secret = localStorage.getItem('nexus_vault_secret') || '';
+let vaultData = { control: {}, tokens_pool: [] };
+
+function setAuthUI() {
+  $('loginCard').style.display = secret ? 'none' : 'block';
+  $('adminPanel').style.display = secret ? 'flex' : 'none';
+}
+
+$('loginBtn').addEventListener('click', () => {
+  const val = $('secretInp').value.trim();
+  if (!val) return;
+  secret = val;
+  localStorage.setItem('nexus_vault_secret', secret);
+  $('secretInp').value = '';
+  setAuthUI();
+  syncAdmin();
+});
+
+$('logoutBtn').addEventListener('click', () => {
+  secret = '';
+  localStorage.removeItem('nexus_vault_secret');
+  setAuthUI();
+});
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function syncAdmin() {
+  if (!secret) return;
+  try {
+    const [vRes, lRes] = await Promise.all([
+      fetch(`${DB_BASE}/nexus_vault.json?auth=${encodeURIComponent(secret)}&t=${Date.now()}`),
+      fetch(`${DB_BASE}/fawakih_live.json?t=${Date.now()}`)
+    ]);
+    if (!vRes.ok) {
+      alert('المفتاح السري غير صحيح!');
+      $('logoutBtn').click();
+      return;
+    }
+    const v = await vRes.json() || {};
+    const live = await lRes.json() || {};
+    vaultData = v;
+
+    const tel = v.telemetry || {};
+    const acc = tel.account || {};
+    const ctrl = v.control || {};
+
+    $('srvBadge').textContent = ctrl.paused ? '⛔ متوقف' : (live.connected ? '🟢 متصل' : '🔴 بانتظار الدورة');
+    $('balTxt').textContent = acc.balance ?? 0;
+    $('winTxt').textContent = acc.dayWinSum ?? 0;
+    $('rndTxt').textContent = `#${live.currentNo || '----'} (${live.startSecondNum ?? 0}s)`;
+    $('actNameTxt').textContent = `${tel.activeAccountName || '—'} (${tel.activeUid || '—'})`;
+
+    const bets = Array.isArray(acc.currentBets) ? acc.currentBets : [];
+    $('betsTxt').textContent = bets.length ? bets.map(b => `${b.name}: ${b.coin}`).join(' | ') : 'لا يوجد';
+
+    const ranks = Array.isArray(live.rankData) ? live.rankData : [];
+    $('rankTxt').textContent = ranks.length ? ranks.map(r => `${r.name} (+${r.amount})`).join(' | ') : '—';
+
+    $('pauseBtn').textContent = ctrl.paused ? '▶️ استئناف البث المباشر' : '⛔ إيقاف البث مؤقتاً';
+
+    const pool = Array.isArray(v.tokens_pool) ? v.tokens_pool : [];
+    const actTok = (v.active || {}).token || '';
+    $('tokList').innerHTML = pool.map((t, i) => `
+      <div class="row">
+        <div>
+          <b>${esc(t.name || 'حساب')}</b> <span class="muted">(${esc(t.userid)})</span>
+          <div class="muted" style="font-family:monospace;font-size:11px">${esc((t.token||'').slice(0,8))}...</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="${t.token === actTok ? 'green' : 'sec'}" data-act="${i}">${t.token === actTok ? 'نشط ✓' : 'تفعيل'}</button>
+          <button class="red" data-del="${i}">✕</button>
+        </div>
+      </div>`).join('') || '<div class="muted">لا توجد توكنات محفوظة.</div>';
+
+    $('tokList').querySelectorAll('[data-act]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const item = pool[Number(btn.dataset.act)];
+        if (!item) return;
+        await fetch(`${DB_BASE}/nexus_vault/active.json?auth=${encodeURIComponent(secret)}`, {
+          method: 'PUT', body: JSON.stringify(item)
+        });
+        syncAdmin();
+      });
+    });
+
+    $('tokList').querySelectorAll('[data-del]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const next = [...pool];
+        next.splice(Number(btn.dataset.del), 1);
+        await fetch(`${DB_BASE}/nexus_vault/tokens_pool.json?auth=${encodeURIComponent(secret)}`, {
+          method: 'PUT', body: JSON.stringify(next)
+        });
+        syncAdmin();
+      });
+    });
+
+    const logs = Array.isArray(tel.logs) ? tel.logs : [];
+    $('logsBox').textContent = logs.join('\n') || 'لا توجد سجلات بعد.';
+  } catch (e) {}
+}
+
+$('addTokBtn').addEventListener('click', async () => {
+  const name = $('tNameInp').value.trim() || 'حساب إضافي';
+  const userid = $('tUidInp').value.trim();
+  const token = $('tTokInp').value.trim();
+  if (!userid || !token) { alert('أدخل USER_ID و TOKEN أولاً'); return; }
+  const pool = Array.isArray(vaultData.tokens_pool) ? [...vaultData.tokens_pool] : [];
+  pool.unshift({ name, userid, token });
+  await fetch(`${DB_BASE}/nexus_vault.json?auth=${encodeURIComponent(secret)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ active: { name, userid, token }, tokens_pool: pool.slice(0, 10) })
+  });
+  $('tNameInp').value = ''; $('tUidInp').value = ''; $('tTokInp').value = '';
+  syncAdmin();
+});
+
+$('pauseBtn').addEventListener('click', async () => {
+  const cur = Boolean((vaultData.control || {}).paused);
+  await fetch(`${DB_BASE}/nexus_vault/control.json?auth=${encodeURIComponent(secret)}`, {
+    method: 'PATCH', body: JSON.stringify({ paused: !cur })
+  });
+  syncAdmin();
+});
+
+$('resetBtn').addEventListener('click', async () => {
+  await fetch(`${DB_BASE}/nexus_vault/control.json?auth=${encodeURIComponent(secret)}`, {
+    method: 'PATCH', body: JSON.stringify({ force_reset_ts: Math.floor(Date.now() / 1000) })
+  });
+  alert('تم إرسال أمر تصفير الذاكرة لجميع المستخدمين.');
+});
+
+$('bannerBtn').addEventListener('click', async () => {
+  const msg = $('bannerInp').value.trim();
+  await fetch(`${DB_BASE}/nexus_vault/control.json?auth=${encodeURIComponent(secret)}`, {
+    method: 'PATCH', body: JSON.stringify({ banner_msg: msg })
+  });
+  alert(msg ? 'تم نشر الإعلان.' : 'تم إخفاء الإعلان.');
+});
+
+setAuthUI();
+if (secret) syncAdmin();
+setInterval(syncAdmin, 1500);
+</script>
+</body>
+</html>
