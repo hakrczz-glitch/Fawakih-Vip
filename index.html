@@ -1,2425 +1,395 @@
-<!DOCTYPE html>
+oji}<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
-  <link rel="icon" href="logo.jpg" />
-  <title>fawakihAI | موقع مخصص للآيفون VIP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-void: #070310;
-      --bg-radial: #221046;
-      --card-glass: rgba(18, 11, 34, 0.90);
-      --gold-main: #fbbf24;
-      --gold-bright: #fde047;
-      --primary-main: #9333ea;
-      --primary-dark: #6d28d9;
-      --primary-glow: #c084fc;
-      --cyan-glow: #38bdf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    input {
-      user-select: text !important;
-      -webkit-user-select: text !important;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100dvh;
-      overflow: hidden;
-      background-color: var(--bg-void);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* إضاءة محيطية ناعمة */
-    .ambient-lights {
-      position: fixed;
-      inset: -35%;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(147, 51, 234, 0.25) 0%, transparent 46%),
-        radial-gradient(circle at 72% 72%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 50% 48%, rgba(192, 38, 211, 0.14) 0%, transparent 55%);
-      animation: slowLightsMove 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes slowLightsMove {
-      0% { transform: translate(-2%, -2%) scale(1); opacity: 0.8; }
-      50% { transform: translate(2%, 1.5%) scale(1.06); opacity: 1; }
-      100% { transform: translate(-1.5%, 2.5%) scale(1.08); opacity: 0.85; }
-    }
-
-    .particles-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .light-speck {
-      position: absolute;
-      border-radius: 50%;
-      background: #ffffff;
-      opacity: 0;
-      animation: speckFloat linear infinite;
-    }
-
-    @keyframes speckFloat {
-      0% { transform: translateY(12px) scale(0.7); opacity: 0; }
-      25% { opacity: 0.8; }
-      75% { opacity: 0.55; }
-      100% { transform: translateY(-45px) scale(1.1); opacity: 0; }
-    }
-
-    /* =========================================================
-       1. شاشة الدخول الافتتاحية (Yalla Live + fawakihAI)
-       ========================================================= */
-    #splashOverlay {
-      position: fixed;
-      inset: 0;
-      z-index: 300;
-      background: radial-gradient(circle at 50% 38%, var(--bg-radial) 0%, #0d061c 58%, #06020d 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    #splashOverlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-glow-ring {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.28) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
-      filter: blur(18px);
-      pointer-events: none;
-      animation: pulseHalo 3.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseHalo {
-      0% { transform: scale(0.95); opacity: 0.72; }
-      100% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .logos-pair {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .tile-logo-yalla {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 0 32px rgba(45, 212, 191, 0.52), inset 0 1px 2px rgba(255, 255, 255, 0.65);
-      background: #14b8a6;
-    }
-
-    .tile-logo-yalla img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .beam-line {
-      width: 96px;
-      height: 2.5px;
-      background: rgba(168, 85, 247, 0.3);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-    }
-
-    .beam-line::before {
-      content: "";
-      position: absolute;
-      inset: -1px 0;
-      background: linear-gradient(90deg, transparent, #38bdf8, #d946ef, transparent);
-      animation: beamSweep 1.15s ease-in-out infinite;
-    }
-
-    @keyframes beamSweep {
-      0% { transform: translateX(35%); opacity: 0.3; }
-      50% { opacity: 1; }
-      100% { transform: translateX(-35%); opacity: 0.3; }
-    }
-
-    .beam-node {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #2a184d 0%, #140b29 100%);
-      border: 1.5px solid rgba(192, 132, 252, 0.8);
-      box-shadow: 0 0 20px rgba(168, 85, 247, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #e9d5ff;
-      font-size: 0.9rem;
-      z-index: 2;
-    }
-
-    .beam-dot {
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 10px #38bdf8;
-      right: 16px;
-    }
-
-    .tile-logo-fawakih-wrap {
-      padding: 4px;
-      border-radius: 22px;
-      border: 1.5px solid rgba(240, 171, 252, 0.75);
-      background: rgba(255, 255, 255, 0.04);
-      box-shadow: 0 0 36px rgba(192, 38, 211, 0.62);
-    }
-
-    .tile-logo-fawakih {
-      width: 76px;
-      height: 76px;
-      border-radius: 17px;
-      overflow: hidden;
-      background: #120924;
-    }
-
-    .tile-logo-fawakih img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .splash-tag {
-      position: relative;
-      z-index: 2;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 3.2px;
-      color: #a78bfa;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .splash-heading {
-      position: relative;
-      z-index: 2;
-      font-size: 1.7rem;
-      font-weight: 900;
-      margin-bottom: 8px;
-      color: #ffffff;
-      text-shadow: 0 0 22px rgba(192, 132, 252, 0.5);
-    }
-
-    .splash-heading span {
-      color: var(--primary-glow);
-    }
-
-    .iphone-vip-pill {
-      position: relative;
-      z-index: 2;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.14), rgba(245, 158, 11, 0.28), rgba(251, 191, 36, 0.14));
-      border: 1.2px solid rgba(251, 191, 36, 0.75);
-      color: #fde047;
-      font-size: 0.84rem;
-      font-weight: 900;
-      padding: 4px 18px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-      box-shadow: 0 0 20px rgba(251, 191, 36, 0.28);
-      letter-spacing: 0.3px;
-    }
-
-    .splash-status-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    .pulse-green {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-      animation: pulseDot 1.6s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.32); opacity: 0.65; }
-    }
-
-    .progress-bg {
-      position: relative;
-      z-index: 2;
-      width: 230px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.12);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 8px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--primary-main) 0%, #6366f1 55%, #38bdf8 100%);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
-      transition: width 0.1s linear;
-    }
-
-    .progress-text {
-      position: relative;
-      z-index: 2;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
-
-    .splash-copyright {
-      position: absolute;
-      bottom: 22px;
-      z-index: 2;
-      text-align: center;
-      font-size: 0.72rem;
-      color: rgba(203, 213, 225, 0.7);
-      line-height: 1.6;
-    }
-
-    .splash-copyright strong {
-      color: var(--primary-glow);
-      font-weight: 800;
-    }
-
-    /* =========================================================
-       2. بوابة تفعيل الاشتراك (كود VIP الخاص)
-       ========================================================= */
-    #authGate {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: radial-gradient(circle at 50% 35%, rgba(34, 16, 70, 0.96) 0%, rgba(7, 3, 16, 0.98) 80%);
-      backdrop-filter: blur(12px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    #authGate.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 385px;
-      background: rgba(20, 12, 38, 0.94);
-      border: 1.5px solid rgba(192, 132, 252, 0.48);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(147, 51, 234, 0.25);
-      border-radius: 26px;
-      padding: 26px 20px;
-      text-align: center;
-    }
-
-    .auth-logos-mini {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .auth-logo {
-      width: 74px;
-      height: 74px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 2px solid rgba(251, 191, 36, 0.7);
-      box-shadow: 0 0 26px rgba(192, 38, 211, 0.55);
-    }
-
-    .auth-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .auth-vip-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.28));
-      border: 1px solid rgba(251, 191, 36, 0.65);
-      color: #fde047;
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 3px 15px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .auth-title {
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .auth-sub {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      line-height: 1.5;
-    }
-
-    .code-input {
-      width: 100%;
-      height: 50px;
-      border-radius: 14px;
-      background: rgba(9, 5, 20, 0.92);
-      border: 1.5px solid rgba(168, 85, 247, 0.5);
-      color: #fde047;
-      font-family: 'Orbitron', 'Cairo', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 1.5px;
-      outline: none;
-      margin-bottom: 12px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .code-input:focus {
-      border-color: #fbbf24;
-      box-shadow: 0 0 18px rgba(251, 191, 36, 0.3);
-    }
-
-    .activate-btn {
-      width: 100%;
-      height: 50px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-main) 50%, #c026d3 100%);
-      box-shadow: 0 8px 25px rgba(147, 51, 234, 0.52);
-      color: #ffffff;
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .activate-btn:active {
-      transform: scale(0.98);
-    }
-
-    .support-link-btn {
-      display: none;
-      width: 100%;
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .auth-error {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #fda4af;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      padding: 9px 12px;
-      border-radius: 11px;
-      display: none;
-    }
-
-    .auth-footer-note {
-      margin-top: 16px;
-      font-size: 0.7rem;
-      color: #94a3b8;
-    }
-
-    /* =========================================================
-       3. الشاشة الرئيسية (مطابقة للصورة 2 مع تعديل fawakihAI VIP)
-       ========================================================= */
-    .main-viewport {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 418px;
-      height: 100dvh;
-      padding: calc(8px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .top-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 44px;
-    }
-
-    .sub-timer-pill {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.15);
-    }
-
-    .sub-timer-pill.expiring-soon {
-      background: rgba(245, 158, 11, 0.18);
-      border-color: rgba(251, 191, 36, 0.7);
-      color: #fde047;
-    }
-
-    .brand-center {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .brand-logo-sq {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1.5px solid #c026d3;
-      box-shadow: 0 0 14px rgba(192, 38, 211, 0.5);
-    }
-
-    .brand-logo-sq img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-title-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.1;
-    }
-
-    .brand-title {
-      font-size: 1.24rem;
-      font-weight: 900;
-      color: var(--primary-glow);
-    }
-
-    .brand-title span {
-      color: #ffffff;
-    }
-
-    .brand-iphone-tag {
-      font-size: 0.62rem;
-      font-weight: 900;
-      color: #fde047;
-      letter-spacing: 0.2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #e2e8f0;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .admin-broadcast {
-      width: 100%;
-      background: linear-gradient(90deg, rgba(147, 51, 234, 0.25), rgba(251, 191, 36, 0.2));
-      border: 1px solid rgba(251, 191, 36, 0.5);
-      border-radius: 10px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #fef08a;
-      text-align: center;
-      display: none;
-    }
-
-    /* حاوية لوحة الفواكه المستخرجة بدقة من الصورة 2 (board.jpg) */
-    .board-crop-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1.02;
-      border-radius: 22px;
-      border: 1.8px solid rgba(251, 191, 36, 0.45);
-      box-shadow:
-        0 18px 45px rgba(0, 0, 0, 0.88),
-        0 0 28px rgba(147, 51, 234, 0.28);
-      overflow: hidden;
-      background-color: #191029;
-    }
-
-    .board-crop-img {
-      position: absolute;
-      width: 105.6%;
-      left: -2.8%;
-      top: -46.3%;
-      height: auto;
-      pointer-events: none;
-      display: block;
-    }
-
-    /* استبدال كلمة chick في الشريط الأحمر العلوي بـ fawakihAI */
-    .fawakih-ribbon-patch {
-      position: absolute;
-      top: 0.2%;
-      left: 31%;
-      width: 38%;
-      height: 7.4%;
-      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-      border-bottom: 1.5px solid rgba(254, 202, 202, 0.8);
-      border-left: 1px solid rgba(254, 202, 202, 0.5);
-      border-right: 1px solid rgba(254, 202, 202, 0.5);
-      border-radius: 0 0 10px 10px;
-      box-shadow: 0 3px 12px rgba(220, 38, 38, 0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* شبكة المربعات الـ 9 المتطابقة تماماً مع الصورة 2 */
-    .overlay-grid {
-      direction: ltr;
-      position: absolute;
-      top: 9.1%;
-      bottom: 5.8%;
-      left: 2.5%;
-      right: 2.5%;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 2.2%;
-      z-index: 4;
-    }
-
-    .fruit-slot {
-      position: relative;
-      border-radius: 15px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-      overflow: hidden;
-    }
-
-    .fruit-slot:active {
-      transform: scale(0.95);
-    }
-
-    .fruit-tag-badge {
-      direction: rtl;
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      background: rgba(15, 8, 30, 0.78);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      color: #e9d5ff;
-      font-size: 0.64rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 6px;
-      opacity: 0.9;
-      transition: all 0.2s ease;
-    }
-
-    .hide-tags .fruit-tag-badge {
-      display: none;
-    }
-
-    .fruit-slot.just-trained {
-      border-color: #10b981;
-      box-shadow: 0 0 20px rgba(16, 185, 129, 0.85), inset 0 0 12px rgba(16, 185, 129, 0.35);
-    }
-
-    .fruit-slot.is-scanning {
-      border-color: #38bdf8;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.95), inset 0 0 15px rgba(56, 189, 248, 0.4);
-    }
-
-    .overlay-grid.picks-active .fruit-slot:not(.is-picked) {
-      background: rgba(7, 3, 16, 0.66);
-    }
-
-    .fruit-slot.is-picked {
-      background: transparent !important;
-      border: 2.5px solid var(--primary-glow);
-      box-shadow: 0 0 22px rgba(192, 132, 252, 0.9), inset 0 0 12px rgba(192, 132, 252, 0.3);
-      animation: softGlow 2.2s ease-in-out infinite;
-    }
-
-    .fruit-slot.is-picked.best-pick {
-      border: 2.8px solid var(--gold-main);
-      box-shadow: 0 0 30px rgba(251, 191, 36, 0.98), inset 0 0 18px rgba(251, 191, 36, 0.4);
-      transform: scale(1.03);
-      z-index: 5;
-    }
-
-    .fruit-slot.is-picked.best-pick .fruit-tag-badge {
-      background: linear-gradient(90deg, #b45309, #78350f);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-    }
-
-    @keyframes softGlow {
-      0%, 100% { filter: brightness(1); }
-      50% { filter: brightness(1.18); }
-    }
-
-    /* شاشة العداد الوسطى LED فوق مربع 00 */
-    .center-led {
-      background: radial-gradient(circle, #881337 0%, #450a0a 100%);
-      border: 2.5px solid #f59e0b;
-      border-radius: 15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.65), inset 0 0 12px rgba(0, 0, 0, 0.85);
-    }
-
-    .center-led::before {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border: 2px dotted #fef08a;
-      border-radius: 11px;
-      opacity: 0.9;
-      pointer-events: none;
-    }
-
-    .led-digits {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.9rem;
-      font-weight: 900;
-      color: #fde047;
-      text-shadow: 0 0 14px rgba(253, 224, 71, 0.9);
-      line-height: 1;
-    }
-
-    .led-caption {
-      direction: rtl;
-      font-size: 0.62rem;
-      font-weight: 800;
-      color: #fef08a;
-      margin-top: 3px;
-    }
-
-    /* شريط الحالة المدمج */
-    .status-bar-pill {
-      width: 100%;
-      height: 43px;
-      background: var(--card-glass);
-      border: 1.5px solid rgba(168, 85, 247, 0.42);
-      box-shadow: 0 0 20px rgba(139, 92, 246, 0.18);
-      border-radius: 14px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .status-msg {
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-msg.warn-shake {
-      color: var(--gold-main);
-      animation: rowShake 0.35s ease;
-    }
-
-    @keyframes rowShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-4px); }
-      75% { transform: translateX(4px); }
-    }
-
-    .undo-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #cbd5e1;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* زر سحب التوقعات */
-    .analyze-btn {
-      width: 100%;
-      height: 48px;
-      border-radius: 15px;
-      border: 1px solid rgba(216, 180, 254, 0.4);
-      background: linear-gradient(90deg, var(--primary-dark) 0%, var(--primary-main) 50%, var(--primary-dark) 100%);
-      box-shadow: 0 6px 24px rgba(147, 51, 234, 0.5);
-      color: #ffffff;
-      font-size: 1.02rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .analyze-btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .analyze-btn:disabled {
-      background: #160f26;
-      border: 1px solid rgba(168, 85, 247, 0.22);
-      color: #94a3b8;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    /* شارة VIP السفلية */
-    .vip-bottom-bar {
-      width: 100%;
-      height: 41px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(234, 179, 8, 0.08), rgba(251, 191, 36, 0.16), rgba(234, 179, 8, 0.08));
-      border: 1.5px solid rgba(251, 191, 36, 0.6);
-      box-shadow: 0 0 16px rgba(251, 191, 36, 0.16);
-      color: #fde047;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .rights-sub {
-      text-align: center;
-      font-size: 0.63rem;
-      color: rgba(148, 163, 184, 0.75);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090824">
+<title>NEXUS AI1 • FAWAKIHAI</title>
+<style>
+:root{--bg:#080821;--panel:#111034;--panel2:#171039;--purple:#a72cff;--pink:#ed38d4;--green:#22e779;--cyan:#4bd8f4;--muted:#b9b3d8;--line:#58319a;--gold:#ffc83d;--red:#ff397f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28105b 0,transparent 32%),radial-gradient(ellipse at 90% 18%,#102d58 0,transparent 28%),var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;color:#fff;border:0}.app{width:min(100%,1040px);margin:auto;padding:16px 16px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 22px}.brand{display:flex;align-items:center;gap:14px}.brain{width:66px;height:66px;border:3px solid #9d3cff;border-radius:22px;display:grid;place-items:center;color:#c05cff;font-size:38px;box-shadow:0 0 22px #a42cff66}.brand h1{font-size:clamp(25px,5vw,40px);letter-spacing:1px;margin:0;line-height:1}.brand h1 span{color:#b45cff}.brand small{display:block;color:#c7c0e5;letter-spacing:.5px;font-size:13px;margin-top:6px}.top-actions{display:flex;align-items:center;gap:10px}.connection,.gear{border:1px solid #6e47b1;background:#25145a;border-radius:28px;padding:12px 18px;box-shadow:0 0 18px #8c2bff33}.connection{font-weight:800;font-size:14px}.dot{display:inline-block;width:12px;height:12px;background:var(--green);border-radius:50%;margin-left:8px;box-shadow:0 0 12px var(--green)}.connection.off .dot{background:var(--red);box-shadow:0 0 12px var(--red)}.gear{font-size:22px;border-radius:15px;padding:8px 14px}
+.banner{display:none;margin:0 0 14px;padding:11px 16px;border-radius:16px;border:1px solid #ffc83d88;background:linear-gradient(90deg,#3d2608,#241046);color:#ffe79e;font-weight:800;text-align:center}.banner.show{display:block}
+.section{margin:0 0 16px;border:1px solid #6530a5;border-radius:24px;background:linear-gradient(145deg,#171039eF,#090b29f2);box-shadow:0 0 18px #8c2cff24;overflow:hidden}.live{border:2px solid transparent;background:linear-gradient(#0c0c2c,#0c0c2c) padding-box,linear-gradient(110deg,var(--pink),#7343ff,var(--green)) border-box;box-shadow:0 0 20px #c62aff44,0 0 22px #00e98b22;padding:20px 24px;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:12px;text-align:center}.live-side{min-height:95px;display:flex;flex-direction:column;justify-content:center;gap:10px}.live-side:first-child{border-left:1px solid #8b54cb}.live-side:last-child{border-right:1px solid #8b54cb}.label{color:#d55bff;font-size:19px;font-weight:900}.round-num{font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1}.state{display:inline-flex;align-self:center;align-items:center;gap:8px;border:1px solid var(--green);border-radius:24px;padding:7px 17px;color:#fff;background:#063d2a;box-shadow:0 0 14px #1cff7855;font-weight:800}.state.draw{border-color:var(--gold);background:#49340a;color:#ffe18a}.state.urgent{border-color:var(--red);background:#4b0a24;color:#ffb3cc}.timer{font-size:clamp(27px,5vw,40px);font-weight:900;direction:ltr;margin:6px 0}.subtle{font-size:13px;color:var(--muted)}.fruit-line{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:27px}.previous-title{font-weight:800;color:#d8d2ef}.engine-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #6738a0;background:linear-gradient(90deg,#55108d66,#171039)}.engine-name{display:flex;gap:12px;align-items:center}.ai-mark{font-size:36px;font-weight:1000;color:#d05cff;background:#281052;border-radius:18px;padding:5px 14px}.engine-name h2{margin:0;font-size:21px}.engine-name small{color:#c7bfe5}.tag{border:1px solid #9c32ff;border-radius:22px;padding:8px 14px;background:#391078;color:#eee;font-weight:800;font-size:13px}.predictions{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.pred-box{border:2px solid var(--pink);border-radius:20px;padding:14px;background:linear-gradient(140deg,#25103c,#11102c)}.pred-box.big{border-color:var(--green);background:linear-gradient(140deg,#0b2932,#10102a)}.pred-title{text-align:center;font-size:17px;font-weight:900;margin-bottom:3px}.pred-sub{text-align:center;color:#d5cce9;font-size:13px;margin-bottom:12px}.fruit-cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.fruit-card{width:100px;text-align:center}.fruit-image{height:88px;border:2px solid var(--pink);border-radius:16px;background:linear-gradient(145deg,#351347,#17102d);display:grid;place-items:center;font-size:48px;box-shadow:0 0 12px #ed38d433}.big .fruit-image{border-color:var(--green);background:linear-gradient(145deg,#073b38,#10102d);box-shadow:0 0 12px #22e77933}.fruit-name{display:block;margin-top:6px;padding:5px 8px;border-radius:20px;background:#37105c;border:1px solid #8123bf;font-weight:800}.big .fruit-name{background:#07583e;border-color:#0eaa69}.fruit-confidence{font-size:12px;color:#cfc7e9;margin-top:3px}.controls{display:flex;align-items:center;gap:12px;padding:0 16px 14px}.toggle-wrap{display:flex;align-items:center;gap:10px;flex:1;background:#171039;border:1px solid #44206f;border-radius:18px;padding:10px}.switch{width:54px;height:29px;background:#39275d;border-radius:20px;padding:3px;display:flex;align-items:center;transition:.2s}.switch i{width:23px;height:23px;border-radius:50%;background:#fff;display:block;transition:.2s}.switch.on{background:#087c50}.switch.on i{transform:translateX(-25px)}.action{padding:12px 18px;border-radius:15px;background:linear-gradient(100deg,#4d0b83,#8b19c6);border:1px solid #a334e9;font-weight:900;box-shadow:0 0 12px #9e22df44}.action.secondary{background:#251449;border-color:#7041aa}.action.locked{background:linear-gradient(90deg,#08643e,#0c9b61);border-color:#2ae88b}.compare{padding:14px 16px}.section-title{font-size:19px;font-weight:900;margin:0 0 12px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;background:#10102c;border:1px solid #39225f;border-radius:18px;padding:14px;gap:12px}.compare-item{text-align:center}.compare-item+.compare-item{border-right:1px solid #60428a}.compare-label{font-weight:900;color:#e6b9ff}.percent{font-size:clamp(28px,5vw,44px);font-weight:1000;color:#ff4fca}.percent.green{color:#25ed84}.monitor{padding:14px 18px;border:2px solid transparent;background:linear-gradient(#0b1930,#0b102a) padding-box,linear-gradient(100deg,#d62aff,#1ff0a0) border-box}.monitor-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;align-items:center}.monitor-cell+.monitor-cell{border-right:1px solid #63418c}.monitor-cell b{display:block;font-size:20px}.stable{color:var(--green)}.history{padding:14px}.history-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:10px;padding:8px 12px;margin-top:5px;border:1px solid #38205c;border-radius:12px;background:#15102e}.history-fruits{font-size:20px}.result-badge{padding:5px 12px;border-radius:20px;background:#087b4b;color:#fff;font-weight:900;font-size:13px}.result-badge.bad{background:#a31553}.result-badge.neutral{background:#342654;color:#cfc7e9}.footer{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 4px;border-top:1px solid #6e29a9;margin-top:22px}.footer-brand{font-weight:900;font-size:18px}.footer-brand span{color:#c14dff}
+.modal{position:fixed;inset:0;background:#030312d9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.dialog{width:min(100%,560px);max-height:88vh;overflow:auto;border:1px solid #a43bdb;border-radius:22px;background:linear-gradient(145deg,#1b1241,#080a23);padding:18px;box-shadow:0 0 30px #8c22ff55}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialog h3{margin:0}.close{background:#3a1a61;border-radius:10px;padding:6px 12px}.layer-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #39215d}.muted{color:#bdb5d7;font-size:13px}.warn{color:#ffd17b}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:650px){.app{padding:10px}.top{align-items:flex-start}.brain{width:48px;height:48px;font-size:27px;border-radius:15px}.brand{gap:8px}.brand h1{font-size:24px}.brand small{font-size:10px}.connection{padding:9px 10px;font-size:11px}.gear{padding:5px 10px}.live{padding:14px 8px;gap:4px}.live-side{min-height:82px}.label{font-size:14px}.previous-title{font-size:12px}.fruit-line{font-size:21px;gap:4px}.engine-head{padding:11px}.engine-name h2{font-size:16px}.engine-name small{font-size:10px}.ai-mark{font-size:25px;padding:5px 9px}.tag{font-size:10px;padding:7px}.predictions{padding:9px;gap:8px}.pred-box{padding:9px 5px}.pred-title{font-size:14px}.fruit-card{width:76px}.fruit-image{height:72px;font-size:39px}.fruit-name{font-size:13px}.controls{padding:0 9px 10px;gap:7px}.action{padding:10px 11px;font-size:12px}.toggle-wrap{font-size:12px;padding:8px}.compare-grid{padding:10px}.monitor-grid{grid-template-columns:1fr 1fr}.monitor-cell:last-child{grid-column:1/-1;border-right:0;border-top:1px solid #63418c;padding-top:8px}.history-row{grid-template-columns:1fr auto}.history-fruits{grid-column:1/-1;grid-row:2;font-size:18px}.result-badge{font-size:11px}.footer-brand{font-size:14px}}
+</style>
 </head>
 <body>
+<main class="app">
+<header class="top">
+ <div class="brand"><div class="brain">♧</div><div><h1>NEXUS <span>AI1</span></h1><small>FAWAKIHAI • أداة تحليل مستقلة بالذكاء الاصطناعي</small></div></div>
+ <div class="top-actions"><div class="connection off" id="connection"><i class="dot"></i><span id="connectionText">بانتظار الاتصال</span></div><button class="gear" id="settingsBtn" aria-label="الإعدادات">⚙</button></div>
+</header>
 
-  <div class="ambient-lights"></div>
-  <div class="particles-layer" id="particlesLayer"></div>
+<div class="banner" id="globalBanner"></div>
 
-  <!-- 1. شاشة الدخول الافتتاحية (الصورة 1: Yalla Live + fawakihAI) -->
-  <div id="splashOverlay">
-    <div class="splash-glow-ring"></div>
+<section class="section live">
+ <div class="live-side"><div class="label">▥ رقم الجولة</div><div class="round-num" id="roundNo">----</div></div>
+ <div class="live-side"><div class="state" id="roundState">● بانتظار البيانات</div><div class="timer" id="timer">00:00:--</div><div class="subtle">الوقت المتبقي</div></div>
+ <div class="live-side"><div class="previous-title">🎁 نتائج الجولة السابقة</div><div class="fruit-line" id="previousFruits">🍊 🍋 🍇 🍒 🍉</div></div>
+</section>
 
-    <div class="logos-pair">
-      <div class="tile-logo-yalla">
-        <img src="yalla.jpg" alt="Yalla Live" onerror="this.style.display='none'">
-      </div>
+<section class="section">
+ <div class="engine-head"><div class="engine-name"><div class="ai-mark">ϟ AI1</div><div><h2>محرك التحليل الذكي</h2><small>14-Layer Analysis Engine</small></div></div><span class="tag">▦ تحليل متقدم بـ 14 طبقة</span></div>
+ <div class="predictions">
+  <div class="pred-box"><div class="pred-title">🍃 توقعات الفواكه الصغيرة</div><div class="pred-sub">3 اختيارات دقيقة · SMALL (5x)</div><div class="fruit-cards" id="smallPred"></div></div>
+  <div class="pred-box big"><div class="pred-title">👑 توقعات الفواكه الكبيرة</div><div class="pred-sub">2 اختيارات قوية · BIG (10x-45x)</div><div class="fruit-cards" id="bigPred"></div></div>
+ </div>
+ <div class="controls">
+  <div class="toggle-wrap"><button class="switch on" id="invertSwitch" aria-label="تفعيل وضع الانعكاس"><i></i></button><div><b>وضع الانعكاس</b><div class="subtle">تفعيل عكس التوقعات</div></div></div>
+  <button class="action locked" id="lockBtn">🔒 تثبيت تلقائي للجولة</button>
+ </div>
+</section>
 
-      <div class="beam-line">
-        <div class="beam-node">⚡</div>
-        <div class="beam-dot"></div>
-      </div>
+<section class="section compare">
+ <h2 class="section-title">🏆 مقارنة النتائج</h2>
+ <div class="compare-grid">
+  <div class="compare-item"><div class="compare-label">👑 الفواكه الكبيرة</div><div class="percent green" id="bigAccuracy">—%</div><div class="subtle" id="bigHits">0 من 0</div></div>
+  <div class="compare-item"><div class="compare-label">🍃 الفواكه الصغيرة</div><div class="percent" id="smallAccuracy">—%</div><div class="subtle" id="smallHits">0 من 0</div></div>
+ </div>
+</section>
 
-      <div class="tile-logo-fawakih-wrap">
-        <div class="tile-logo-fawakih">
-          <img src="logo.jpg" alt="fawakihAI" onerror="this.style.display='none'">
-        </div>
-      </div>
-    </div>
+<section class="section monitor">
+ <h2 class="section-title">〰 المراقب المباشر</h2>
+ <div class="monitor-grid">
+  <div class="monitor-cell"><span class="subtle">آخر تحديث</span><b id="lastUpdate">—</b></div>
+  <div class="monitor-cell"><span class="subtle">قراءة البيانات</span><b id="readRound">—</b></div>
+  <div class="monitor-cell"><span class="subtle">حالة الخادم</span><b class="stable" id="serverState">بانتظار الاتصال</b></div>
+ </div>
+ <div class="stable" style="text-align:center;margin-top:12px;font-weight:800">◆ نظام تحليل وخوارزميات مستقلة في الوقت الفعلي</div>
+</section>
 
-    <div class="splash-tag">AI ANALYSIS SYSTEM</div>
-    <div class="splash-heading" id="splashTitleEl">Yalla Live • fawakih<span>AI</span></div>
-    <div class="iphone-vip-pill" id="splashVipBadge"> موقع مخصص للآيفون VIP</div>
+<section class="section history">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title">◴ الجولات السابقة</h2><button class="action secondary" id="allHistoryBtn">عرض الكل ›</button></div>
+ <div id="historyList"><div class="history-row"><span>لا توجد نتائج بعد</span><span></span><span class="muted">بانتظار البيانات</span></div></div>
+</section>
 
-    <div class="splash-status-row">
-      <div class="pulse-green"></div>
-      <span id="splashLabel">جاري تهيئة النظام...</span>
-    </div>
+<footer class="footer"><div class="footer-brand">♧ NEXUS <span>AI1</span> • FAWAKIHAI<div class="muted">أداة تحليل مستقلة غير تابعة رسمياً لشركة يلا</div></div><span class="tag">LIVE STREAM</span></footer>
+</main>
 
-    <div class="progress-bg">
-      <div class="progress-bar" id="splashFill"></div>
-    </div>
-    <div class="progress-text" id="splashPct">0%</div>
-
-    <div class="splash-copyright">
-      جميع الحقوق محفوظة <strong>© fawakihAI</strong><br>
-      نظام تحليل ذكي مستقل • برمجة وخوارزميات خاصة
-    </div>
-  </div>
-
-  <!-- 2. بوابة تفعيل الاشتراك (كود VIP الخاص) -->
-  <div id="authGate">
-    <div class="auth-card">
-      <div class="auth-logos-mini">
-        <div class="auth-logo">
-          <img src="logo.jpg" alt="fawakihAI">
-        </div>
-      </div>
-      <div class="auth-vip-badge" id="authVipBadge"> موقع مخصص للآيفون VIP</div>
-      <div class="auth-title">تفعيل عضوية fawakihAI</div>
-      <div class="auth-sub" id="authSubText">
-        أدخل كود الاشتراك الخاص بك لفتح نظام سحب التوقعات الذكية
-      </div>
-
-      <input type="text" id="vipCodeInput" class="code-input" placeholder="VIP-XXXX-XXXX" autocomplete="off" autocapitalize="characters" />
-      <button class="activate-btn" id="activateBtn" onclick="submitVipCode()">
-        تفعيل الاشتراك والدخول ⚡
-      </button>
-
-      <div class="auth-error" id="authErrorBox"></div>
-
-      <a href="#" target="_blank" class="support-link-btn" id="supportContactBtn">
-        💬 تواصل معنا للحصول على كود اشتراك أو التجديد
-      </a>
-
-      <div class="auth-footer-note">
-        الاشتراك مرتبط بجهاز واحد فقط • © fawakihAI
-      </div>
-    </div>
-  </div>
-
-  <!-- 3. الشاشة الرئيسية (مطابقة للصورة 2) -->
-  <div class="main-viewport">
-    <div class="top-header">
-      <div class="sub-timer-pill" id="topTimerPill">
-        <div class="pulse-green"></div>
-        <span id="topRemainingText">جاري التحقق...</span>
-      </div>
-
-      <div class="brand-center">
-        <div class="brand-logo-sq">
-          <img src="logo.jpg" alt="fawakihAI">
-        </div>
-        <div class="brand-title-col">
-          <div class="brand-title">fawakih<span>AI</span></div>
-          <div class="brand-iphone-tag" id="headerVipTag"> مخصص للآيفون VIP</div>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <button class="icon-btn" id="sndBtn" onclick="toggleAudio()">🔊</button>
-        <button class="icon-btn" onclick="logoutCode()" title="تغيير الكود">🔑</button>
-      </div>
-    </div>
-
-    <div class="admin-broadcast" id="broadcastBar"></div>
-
-    <!-- لوحة الصورة 2 (board.jpg) مع استبدال الشريط العلوي بـ fawakihAI -->
-    <div class="board-crop-box">
-      <img src="board.jpg" alt="fawakihAI Board" class="board-crop-img" />
-      <div class="fawakih-ribbon-patch" id="ribbonTextEl">fawakihAI</div>
-      <div class="overlay-grid" id="overlayGrid"></div>
-    </div>
-
-    <!-- شريط الحالة المدمج -->
-    <div class="status-bar-pill">
-      <div class="status-msg" id="statusLine">
-        👆 اضغط على <b>الفاكهة التي نزلت</b> لتسجيلها
-      </div>
-      <button class="undo-btn" onclick="undoLastFruit()">تراجع</button>
-    </div>
-
-    <!-- زر سحب التوقعات -->
-    <button class="analyze-btn" id="analyzeButton" onclick="startRoundAnalysis()" disabled>
-      سجّل الفاكهة الفائزة أولاً
-    </button>
-
-    <!-- شارة VIP السفلية -->
-    <div class="vip-bottom-bar" id="bottomVipBar">
-      <span>💎</span>
-      <span id="bottomVipText">عضوية آيفون VIP مفعلة بنجاح</span>
-    </div>
-    <div class="rights-sub">© fawakihAI • جميع الحقوق محفوظة لنظام التحليل الذكي</div>
-  </div>
+<div class="modal" id="settingsModal"><div class="dialog"><div class="dialog-head"><h3>⚙ إعدادات محرك NEXUS AI1</h3><button class="close" data-close>إغلاق</button></div><p class="muted">الطبقات الأربع عشرة المستخدمة في التحليل وتقييم الأوزان الذاتي.</p><div id="layerList"></div><hr style="border-color:#39215d"><div class="btn-row"><button class="action secondary" id="resetMemory">تصفير الذاكرة المحلية</button><button class="action secondary" id="manualTrain">معايرة الأوزان</button></div><p class="muted warn">التوقعات احتمالية مبنية على تحليل السجل الإحصائي.</p></div></div>
+<div class="modal" id="historyModal"><div class="dialog"><div class="dialog-head"><h3>سجل الجولات الكامل</h3><button class="close" data-close>إغلاق</button></div><div id="fullHistory"></div></div></div>
 
 <script>
-/**
- * ============================================================================
- * ⚙️ إعدادات الربط السحابي (Firebase Realtime Database)
- * ============================================================================
- */
-const DEFAULT_FIREBASE_URL = "PUT_YOUR_FIREBASE_URL_HERE";
-
-function getCloudDbUrl() {
-  const urlParam = new URLSearchParams(window.location.search).get('db');
-  if (urlParam && urlParam.startsWith('http')) {
-    localStorage.setItem('fawakih_cloud_db', urlParam.replace(/\/$/, ''));
-  }
-  const saved = localStorage.getItem('fawakih_cloud_db');
-  if (saved && saved.startsWith('http')) return saved.replace(/\/$/, '');
-  if (DEFAULT_FIREBASE_URL && DEFAULT_FIREBASE_URL.startsWith('http')) {
-    return DEFAULT_FIREBASE_URL.replace(/\/$/, '');
-  }
-  return null;
-}
-
-/**
- * ============================================================================
- * 🎨 إعدادات التخصيص الحي (تُجلب تلقائياً من لوحة التحكم بدون تعديل الكود)
- * ============================================================================
- */
-let LIVE_CONFIG = {
-  vipBadgeText: " موقع مخصص للآيفون VIP",
-  ribbonText: "fawakihAI",
-  themeName: "violet",
-  supportUrl: "",
-  invertMode: true,
-  pickCount: 5,
-  roundLockSec: 30,
-  showFruitTags: true
+'use strict';
+const FIREBASE_URL='https://yalla-life-default-rtdb.firebaseio.com/fawakih_live.json';
+const FRUITS={
+ 1:{name:'برتقال',emoji:'🍊',group:'SMALL',multi:'5x'},
+ 2:{name:'ليمون',emoji:'🍋',group:'SMALL',multi:'5x'},
+ 3:{name:'عنب',emoji:'🍇',group:'SMALL',multi:'5x'},
+ 4:{name:'كرز',emoji:'🍒',group:'BIG',multi:'45x'},
+ 5:{name:'تفاح',emoji:'🍎',group:'SMALL',multi:'5x'},
+ 6:{name:'بطيخ',emoji:'🍉',group:'BIG',multi:'25x'},
+ 7:{name:'مانجو',emoji:'🥭',group:'BIG',multi:'15x'},
+ 8:{name:'فراولة',emoji:'🍓',group:'BIG',multi:'10x'}
 };
-
-const THEME_PRESETS = {
-  violet: {
-    bgVoid: "#070310",
-    bgRadial: "#221046",
-    primaryMain: "#9333ea",
-    primaryDark: "#6d28d9",
-    primaryGlow: "#c084fc",
-    goldMain: "#fbbf24"
-  },
-  gold: {
-    bgVoid: "#0c0904",
-    bgRadial: "#332208",
-    primaryMain: "#d97706",
-    primaryDark: "#92400e",
-    primaryGlow: "#fcd34d",
-    goldMain: "#fde047"
-  },
-  cyber: {
-    bgVoid: "#030b14",
-    bgRadial: "#0a2540",
-    primaryMain: "#0284c7",
-    primaryDark: "#0369a1",
-    primaryGlow: "#38bdf8",
-    goldMain: "#fbbf24"
-  },
-  ruby: {
-    bgVoid: "#100308",
-    bgRadial: "#3b0918",
-    primaryMain: "#e11d48",
-    primaryDark: "#9f1239",
-    primaryGlow: "#fda4af",
-    goldMain: "#fbbf24"
-  }
-};
-
-function applyLiveConfig(cfg) {
-  if (!cfg) return;
-  LIVE_CONFIG = { ...LIVE_CONFIG, ...cfg };
-
-  if (LIVE_CONFIG.vipBadgeText) {
-    document.getElementById('splashVipBadge').textContent = LIVE_CONFIG.vipBadgeText;
-    document.getElementById('authVipBadge').textContent = LIVE_CONFIG.vipBadgeText;
-    document.getElementById('headerVipTag').textContent = LIVE_CONFIG.vipBadgeText;
-  }
-
-  if (LIVE_CONFIG.ribbonText) {
-    document.getElementById('ribbonTextEl').textContent = LIVE_CONFIG.ribbonText;
-  }
-
-  const supBtn = document.getElementById('supportContactBtn');
-  if (LIVE_CONFIG.supportUrl && LIVE_CONFIG.supportUrl.trim() !== '') {
-    supBtn.href = LIVE_CONFIG.supportUrl.trim();
-    supBtn.style.display = 'block';
-  } else {
-    supBtn.style.display = 'none';
-  }
-
-  const grid = document.getElementById('overlayGrid');
-  if (LIVE_CONFIG.showFruitTags === false) {
-    grid.classList.add('hide-tags');
-  } else {
-    grid.classList.remove('hide-tags');
-  }
-
-  const theme = THEME_PRESETS[LIVE_CONFIG.themeName] || THEME_PRESETS.violet;
-  const root = document.documentElement.style;
-  root.setProperty('--bg-void', theme.bgVoid);
-  root.setProperty('--bg-radial', theme.bgRadial);
-  root.setProperty('--primary-main', theme.primaryMain);
-  root.setProperty('--primary-dark', theme.primaryDark);
-  root.setProperty('--primary-glow', theme.primaryGlow);
-  root.setProperty('--gold-main', theme.goldMain);
-}
-
-/**
- * ============================================================================
- * YALLA FRUIT - NEXUS FIRST ALGORITHM ENGINE (AI1)
- * SMART PROBABILISTIC — 12-LAYER LEARNING ENGINE [REPEAT-AWARE + SMALL-FRUIT-ROTATION]
- * ============================================================================
- */
-const LIGHT_JITTER_RANGE = 0.10;
-const RECENCY_FLOOR = 0.35;
-const COVERAGE_FLOOR = 0.40;
-
-const ENSEMBLE_WEIGHTS = {
-  frequency:      0.08,
-  recency:        0.12,
-  markov1:        0.10,
-  markov2:        0.06,
-  coverage:       0.08,
-  gap:            0.10,
-  cooccurrence:   0.05,
-  volatility:     0.05,
-  streak:         0.05,
-  bayesian:       0.06,
-  repeatTendency: 0.15,
-  loopCycle:      0.10
-};
-
-const MEMORY_WINDOW = 7;
-const MAX_GAPS_PER_FRUIT = 20;
-
-const fruitNameToIdMap = {
-  'برتقال': 1, 'ليمون': 2, 'عنب': 3, 'كرز': 4,
-  'تفاح': 5, 'بطيخ': 6, 'مانجو': 7, 'فراولة': 8,
-  'orange': 1, 'lemon': 2, 'grape': 3, 'cherry': 4,
-  'apple': 5, 'watermelon': 6, 'mango': 7, 'strawberry': 8
-};
-
-const FRUIT_NAMES_AR = {
-  1: 'برتقال', 2: 'ليمون', 3: 'عنب', 4: 'كرز',
-  5: 'تفاح', 6: 'بطيخ', 7: 'مانجو', 8: 'فراولة'
-};
-
-const SMALL_FRUIT_IDS = [1, 2, 3, 5];
-const BIG_FRUIT_IDS = [4, 6, 7, 8];
-
-const BOARD_SLOTS = [
-  { id: 1, key: 'orange',     name: 'برتقال', top: '10%', left: '10%' },
-  { id: 2, key: 'lemon',      name: 'ليمون',  top: '10%', left: '43%' },
-  { id: 3, key: 'berry',      name: 'عنب',    top: '10%', left: '76%' },
-  { id: 4, key: 'cherry',     name: 'كرز',    top: '43%', left: '10%' },
-  { id: 0, key: 'LED_CENTER', isCenter: true },
-  { id: 5, key: 'apple',      name: 'تفاح',   top: '43%', left: '76%' },
-  { id: 6, key: 'watermelon', name: 'بطيخ',   top: '76%', left: '10%' },
-  { id: 7, key: 'mango',      name: 'مانجو',  top: '76%', left: '43%' },
-  { id: 8, key: 'strawberry', name: 'فراولة', top: '76%', left: '76%' }
+const LAYERS=[
+ ['frequency',.08],['recency',.12],['markov1',.10],['markov2',.06],
+ ['coverage',.08],['gap',.10],['cooccurrence',.05],['volatility',.05],
+ ['streak',.05],['bayesian',.06],['repeatTendency',.15],['loopCycle',.10],
+ ['selfWeighting',.00],['hourMomentum',.00]
 ];
+const $=id=>document.getElementById(id);
+const smallIds=[1,2,3,5],bigIds=[4,6,7,8];
 
-const ACTIVE_FRUIT_SLOTS = BOARD_SLOTS.filter(s => !s.isCenter);
+let live=null,history=[],manualHold=false,invert=true,prediction=null;
+let lockedRound=null,lastRound=null,bootedHistory=false;
+let seconds=0,lastServerSecond=null,lastTick=Date.now();
+let layerScores={},trained=0,smallStats={hits:0,total:0},bigStats={hits:0,total:0};
+let previousBigPair='',lastResetTs=0;
 
-let ai1History = [];
-let ai1Occurrences = {};
-let learningBoost = {};
-let totalTrained = 0;
-let trainedFruitsLog = [];
+function modal(id,show=true){$(id).classList.toggle('show',show)}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+function fruitObj(id){return FRUITS[Number(id)]||null}
 
-let fullHistory = [];
-let fullOccurrences = {};
-let roundCounter = 0;
-
-let markov1Matrix = {};
-let markov2Matrix = {};
-let cooccurrenceMatrix = {};
-let gapHistory = {};
-let lastAppearanceRound = {};
-let streakHistory = {};
-let hourDistribution = {};
-
-let repeatOutcomes = {};
-let roundSnapshots = [];
-
-let smallPredictionTracker = {};
-let currentPredictionRound = 0;
-
-function shuffleArray(array) {
-  let newArray = [...array];
-  for (let i = newArray.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-  }
-  return newArray;
+function normalizeResults(items){
+ if(!Array.isArray(items))return[];
+ return items.map(x=>({
+  round:String(x.bureauNo??x.id??''),
+  id:Number(x.fruitId??x.fruit_id??x.id??0)
+ })).filter(x=>x.round&&fruitObj(x.id)).sort((a,b)=>Number(a.round)-Number(b.round));
 }
 
-function strongShuffle(array, passes = 3) {
-  let result = [...array];
-  for (let p = 0; p < passes; p++) result = shuffleArray(result);
-  return result;
-}
+function getHistoryIds(){return history.map(x=>x.id)}
+function counts(ids){const c={};for(const id of ids)c[id]=(c[id]||0)+1;return c}
 
-function normalizeSelection(sel) {
-  if (!sel || !Array.isArray(sel)) return [];
-  return sel.map(x => Number(x)).filter(x => !isNaN(x));
-}
-
-function clamp(v, min, max) {
-  if (v < min) return min;
-  if (v > max) return max;
-  return v;
-}
-
-function safeDivide(a, b, fallback = 0) {
-  return (b === 0 || !isFinite(b)) ? fallback : a / b;
-}
-
-function mean(arr) {
-  if (!arr || arr.length === 0) return 0;
-  let s = 0;
-  for (let v of arr) s += v;
-  return s / arr.length;
-}
-
-function stdDev(arr) {
-  if (!arr || arr.length < 2) return 0;
-  let m = mean(arr);
-  let s = 0;
-  for (let v of arr) s += (v - m) * (v - m);
-  return Math.sqrt(s / arr.length);
-}
-
-function ensureObj(obj, key) {
-  if (!obj[key]) obj[key] = {};
-  return obj[key];
-}
-
-function ensureArr(obj, key) {
-  if (!obj[key]) obj[key] = [];
-  return obj[key];
-}
-
-function updateAIMemory(winningIds) {
-  if (!winningIds || winningIds.length === 0) return;
-
-  let roundIds = winningIds.map(Number).filter(x => !isNaN(x));
-  roundSnapshots.push({
-    round: roundCounter,
-    ids: [...roundIds]
-  });
-  if (roundSnapshots.length > 20) roundSnapshots.shift();
-
-  updateRepeatOutcomes(roundIds);
-
-  for (let rawId of winningIds) {
-    let id = Number(rawId);
-    if (isNaN(id)) continue;
-
-    ai1History.push(id);
-    ai1Occurrences[id] = (ai1Occurrences[id] || 0) + 1;
-    if (ai1History.length > MEMORY_WINDOW) {
-      let forgotten = ai1History.shift();
-      if (ai1Occurrences[forgotten] > 1) ai1Occurrences[forgotten]--;
-      else delete ai1Occurrences[forgotten];
-    }
-
-    fullHistory.push(id);
-    fullOccurrences[id] = (fullOccurrences[id] || 0) + 1;
-
-    if (lastAppearanceRound[id] !== undefined) {
-      let gap = roundCounter - lastAppearanceRound[id];
-      let gaps = ensureArr(gapHistory, id);
-      gaps.push(gap);
-      if (gaps.length > MAX_GAPS_PER_FRUIT) gaps.shift();
-    }
-    lastAppearanceRound[id] = roundCounter;
-
-    let streakList = ensureArr(streakHistory, id);
-    if (streakList.length === 0 || streakList[streakList.length - 1].closed) {
-      streakList.push({ length: 1, closed: false });
-    } else {
-      streakList[streakList.length - 1].length++;
-    }
-
-    let hour = new Date().getHours();
-    let hourDist = ensureObj(hourDistribution, hour);
-    hourDist[id] = (hourDist[id] || 0) + 1;
-  }
-
-  updateMarkovMatrices(winningIds);
-  updateCooccurrence(winningIds);
-
-  roundCounter++;
-}
-
-function updateRepeatOutcomes(currentRoundIds) {
-  if (roundSnapshots.length < 2) return;
-
-  let prevSnapshot = roundSnapshots[roundSnapshots.length - 2];
-  let currSnapshot = roundSnapshots[roundSnapshots.length - 1];
-  let currSet = new Set(currSnapshot.ids);
-
-  for (let id of prevSnapshot.ids) {
-    let repeated = currSet.has(id);
-    let rec = ensureObj(repeatOutcomes, id);
-    if (!rec.nextRepeats) rec.nextRepeats = 0;
-    if (!rec.nextTotal) rec.nextTotal = 0;
-    rec.nextTotal++;
-    if (repeated) rec.nextRepeats++;
-  }
-
-  for (let id of currSnapshot.ids) {
-    let rec = ensureObj(repeatOutcomes, id);
-    if (rec.appearances === undefined) rec.appearances = 0;
-    rec.appearances++;
-  }
-}
-
-function updateMarkovMatrices(winningIds) {
-  let ids = winningIds.map(Number).filter(x => !isNaN(x));
-  if (ids.length === 0) return;
-
-  let size = fullHistory.length;
-  let start = Math.max(0, size - 5);
-  for (let i = Math.max(1, start); i < size; i++) {
-    let from = fullHistory[i - 1];
-    let to = fullHistory[i];
-    let row = ensureObj(markov1Matrix, from);
-    row[to] = (row[to] || 0) + 1;
-
-    if (i >= 2) {
-      let from2 = fullHistory[i - 2] + '_' + fullHistory[i - 1];
-      let row2 = ensureObj(markov2Matrix, from2);
-      row2[to] = (row2[to] || 0) + 1;
-    }
-  }
-}
-
-function updateCooccurrence(winningIds) {
-  let ids = winningIds.map(Number).filter(x => !isNaN(x));
-  for (let a of ids) {
-    for (let b of ids) {
-      if (a === b) continue;
-      let rowA = ensureObj(cooccurrenceMatrix, a);
-      rowA[b] = (rowA[b] || 0) + 1;
-    }
-  }
-}
-
-function trainAlgorithm(fruitName) {
-  if (!fruitName || typeof fruitName !== 'string') return false;
-
-  const cleanName = fruitName.trim().toLowerCase().replace(/\s+/g, '');
-  if (cleanName === '') return false;
-
-  let foundId = null;
-  for (const key in fruitNameToIdMap) {
-    if (key.toLowerCase() === cleanName) {
-      foundId = fruitNameToIdMap[key];
-      break;
-    }
-  }
-  if (!foundId) return false;
-
-  updateAIMemory([foundId]);
-  learningBoost[foundId] = (learningBoost[foundId] || 0) + 1;
-  totalTrained++;
-  trainedFruitsLog.push({
-    name: fruitName.trim(),
-    id: foundId,
-    boost: learningBoost[foundId],
-    round: roundCounter,
-    time: new Date().toLocaleTimeString()
-  });
-
-  return {
-    success: true,
-    id: foundId,
-    boost: learningBoost[foundId],
-    totalTrained: totalTrained,
-    round: roundCounter
+function scoreLayers(ids){
+ const scores=Object.fromEntries([...smallIds,...bigIds].map(id=>[id,{}]));
+ const n=ids.length,freq=counts(ids),recent=ids.slice(-12),recentCount=counts(recent),last=ids[n-1];
+ const hour=new Date().getHours();
+ const hourIds=JSON.parse(localStorage.getItem('nexus_hour_'+hour)||'[]');
+ const last4=ids.slice(-4);
+ for(const id of [...smallIds,...bigIds]){
+  const f=FRUITS[id],gap=ids.lastIndexOf(id)<0?n:n-1-ids.lastIndexOf(id);
+  const transition=last?ids.slice(0,-1).reduce((a,v,i)=>(v===last&&ids[i+1]===id?a+1:a),0):0;
+  const pair=ids.slice(0,-2).reduce((a,v,i)=>a+(v===last&&ids[i+2]===id?1:0),0);
+  const co=ids.reduce((a,v,i)=>a+(v===id&&ids[i+1]===last?1:0),0);
+  const sameGroup=last&&FRUITS[last].group===f.group?1:0;
+  const alternating=last4.length>=3&&last4.every((v,i)=>i===0||FRUITS[v].group!==FRUITS[last4[i-1]].group)?1:0;
+  scores[id]={
+   frequency:(freq[id]||0)/(n||1),
+   recency:(recentCount[id]||0)/(recent.length||1),
+   markov1:transition/(ids.slice(0,-1).filter(v=>v===last).length||1),
+   markov2:pair/(ids.slice(0,-2).filter(v=>v===last).length||1),
+   coverage:1/((freq[id]||0)+1),
+   gap:Math.min(gap,30)/30,
+   cooccurrence:co/(n||1),
+   volatility:Math.abs((freq[id]||0)/(n||1)-.125),
+   streak:last===id?1:0,
+   bayesian:((freq[id]||0)+1)/(n+8),
+   repeatTendency:last===id?.8:.2,
+   loopCycle:((gap%8)+1)/8,
+   selfWeighting:Number(layerScores[id]||0.5),
+   hourMomentum:(hourIds.filter(v=>v===id).length+1)/(hourIds.length+8)+sameGroup*.025+alternating*.025
   };
+ }
+ return scores;
 }
 
-function layerFrequency(slots) {
-  let result = {};
-  let shortTotal = ai1History.length;
-  let midTotal = Math.min(14, fullHistory.length);
-  let longTotal = fullHistory.length;
-
-  let midCounts = {};
-  let midSlice = fullHistory.slice(-14);
-  for (let id of midSlice) midCounts[id] = (midCounts[id] || 0) + 1;
-
-  for (let slot of slots) {
-    let id = slot.id;
-    let shortCount = ai1Occurrences[id] || 0;
-    let midCount = midCounts[id] || 0;
-    let longCount = fullOccurrences[id] || 0;
-
-    let shortFreq = safeDivide(shortCount, shortTotal, 0);
-    let midFreq   = safeDivide(midCount, midTotal, 0);
-    let longFreq  = safeDivide(longCount, longTotal, 0);
-
-    let score = (shortFreq * 0.5) + (midFreq * 0.3) + (longFreq * 0.2);
-    result[id] = clamp(score, 0, 1);
+function computePrediction(){
+ const ids=getHistoryIds(),scores=scoreLayers(ids);
+ const totals={};
+ for(const id of [...smallIds,...bigIds]){
+  let total=0,ws=0;
+  for(const [name,w] of LAYERS){
+   const adjusted=(name==='selfWeighting'||name==='hourMomentum')?1/14:w;
+   const learned=layerScores[name]??1;
+   total+=(scores[id][name]||0)*adjusted*learned;
+   ws+=adjusted*learned;
   }
-  return result;
+  let raw=total/(ws||1);
+  if(invert)raw=Math.max(0.01,1-raw);
+  totals[id]=raw;
+ }
+ let small=[...smallIds].sort((a,b)=>totals[b]-totals[a]).slice(0,3);
+ const rotation=Number(localStorage.getItem('nexus_small_rotation')||0)%4;
+ const required=smallIds[rotation];
+ if(!small.includes(required))small[2]=required;
+ localStorage.setItem('nexus_small_rotation',String((rotation+1)%4));
+
+ let big=[...bigIds].sort((a,b)=>totals[b]-totals[a]).slice(0,2);
+ if(big.join(',')===previousBigPair){
+  const alt=[...bigIds].filter(x=>!big.includes(x)).sort((a,b)=>totals[b]-totals[a])[0];
+  if(alt)big[1]=alt;
+ }
+ previousBigPair=big.join(',');
+
+ const sumSm=small.reduce((a,id)=>a+totals[id],0)||1;
+ const sumBg=big.reduce((a,id)=>a+totals[id],0)||1;
+ const conf={};
+ for(const id of smallIds)conf[id]=Math.round(Math.max(15,Math.min(95,(totals[id]/sumSm)*100)));
+ for(const id of bigIds)conf[id]=Math.round(Math.max(15,Math.min(95,(totals[id]/sumBg)*100)));
+ return {small,big,confidence:conf};
 }
 
-function layerRecency(slots) {
-  let result = {};
-  let halfLife = 5.0;
-  let currentRound = roundCounter;
+function renderPredictions(){
+ if(!prediction)prediction=computePrediction();
+ const draw=(ids,target)=>{
+  $(target).innerHTML=ids.map(id=>{
+   const f=FRUITS[id];
+   return `<div class="fruit-card"><div class="fruit-image">${f.emoji}</div><span class="fruit-name">${f.name}</span><div class="fruit-confidence">${prediction.confidence[id]}% · ${f.multi}</div></div>`;
+  }).join('');
+ };
+ draw(prediction.small,'smallPred');
+ draw(prediction.big,'bigPred');
+}
 
-  for (let slot of slots) {
-    let id = slot.id;
-    let lastRound = lastAppearanceRound[id];
+function updateStats(){
+ $('smallAccuracy').textContent=smallStats.total?Math.round(100*smallStats.hits/smallStats.total)+'%':'—%';
+ $('smallHits').textContent=`${smallStats.hits} من ${smallStats.total}`;
+ $('bigAccuracy').textContent=bigStats.total?Math.round(100*bigStats.hits/bigStats.total)+'%':'—%';
+ $('bigHits').textContent=`${bigStats.hits} من ${bigStats.total}`;
+}
 
-    if (lastRound === undefined) {
-      result[id] = 1.0;
-      continue;
-    }
+function renderHistory(){
+ const rows=history.slice(-5).reverse();
+ $('historyList').innerHTML=rows.length?rows.map(r=>`
+  <div class="history-row">
+   <b>#${r.round}</b>
+   <span class="history-fruits">${fruitObj(r.id).emoji} ${fruitObj(r.id).name}</span>
+   ${r.evaluated
+     ? `<span class="result-badge ${r.match?'':'bad'}">${r.match?'ناجحة ✓':'غير ناجحة ✕'}</span>`
+     : `<span class="result-badge neutral">سجل سابق</span>`}
+  </div>`).join(''):'<div class="history-row"><span>لا توجد نتائج بعد</span><span></span><span class="muted">بانتظار البيانات</span></div>';
 
-    let roundsSince = Math.max(0, currentRound - lastRound);
-    let decay = 1 - Math.exp(-roundsSince / halfLife);
-    let finalScore = RECENCY_FLOOR + (1 - RECENCY_FLOOR) * decay;
-    result[id] = clamp(finalScore, RECENCY_FLOOR, 1);
+ $('fullHistory').innerHTML=history.slice().reverse().map(r=>`
+  <div class="history-row">
+   <b>#${r.round}</b>
+   <span>${fruitObj(r.id).emoji} ${fruitObj(r.id).name}</span>
+   ${r.evaluated
+     ? `<span class="result-badge ${r.match?'':'bad'}">${r.match?'مطابقة ✓':'غير مطابقة ✕'}</span>`
+     : `<span class="result-badge neutral">سابق</span>`}
+  </div>`).join('')||'<p class="muted">لا يوجد سجل محفوظ.</p>';
+}
+
+function checkNewResults(items){
+ const normalized=normalizeResults(items);
+ if(!normalized.length)return;
+
+ if(!bootedHistory&&history.length===0){
+  for(const res of normalized){
+   history.push({...res,key:res.round+':'+res.id,match:false,evaluated:false});
   }
-  return result;
-}
+  bootedHistory=true;
+  localStorage.setItem('nexus_history',JSON.stringify(history.slice(-120)));
+  renderHistory();
+  return;
+ }
 
-function layerMarkov1(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0;
-  if (fullHistory.length < 2) return result;
+ let changed=false;
+ for(const result of normalized){
+  const key=result.round+':'+result.id;
+  if(history.some(x=>x.key===key))continue;
+  const f=FRUITS[result.id];if(!f)continue;
+  let match=false,evaluated=false;
 
-  let lastFruit = fullHistory[fullHistory.length - 1];
-  let row = markov1Matrix[lastFruit];
-  if (!row) return result;
-
-  let rowSum = 0;
-  for (let k in row) rowSum += row[k];
-  if (rowSum === 0) return result;
-
-  for (let slot of slots) {
-    result[slot.id] = clamp((row[slot.id] || 0) / rowSum, 0, 1);
+  if(prediction&&String(lockedRound)===String(result.round)){
+   evaluated=true;
+   const group=f.group==='SMALL'?'small':'big';
+   match=prediction[group].includes(result.id);
+   if(group==='small'){smallStats.total++;if(match)smallStats.hits++}
+   else{bigStats.total++;if(match)bigStats.hits++}
+   const all=[...prediction.small,...prediction.big];
+   for(const [name] of LAYERS){
+    const cur=Number(layerScores[name]??1);
+    layerScores[name]=Math.max(.65,Math.min(1.35,cur+(all.includes(result.id)?.008:-.002)));
+   }
+   trained++;
+   localStorage.setItem('nexus_layer_scores',JSON.stringify(layerScores));
+   localStorage.setItem('nexus_trained',String(trained));
   }
-  return result;
+  history.push({...result,key,match,evaluated});
+  changed=true;
+  const hour=new Date().getHours(),hourKey='nexus_hour_'+hour;
+  const h=JSON.parse(localStorage.getItem(hourKey)||'[]');h.push(result.id);localStorage.setItem(hourKey,JSON.stringify(h.slice(-120)));
+ }
+ if(changed){
+  history=history.slice(-120);
+  localStorage.setItem('nexus_history',JSON.stringify(history));
+  localStorage.setItem('nexus_stats',JSON.stringify({smallStats,bigStats}));
+  updateStats();renderHistory();
+ }
 }
 
-function layerMarkov2(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0;
-  if (fullHistory.length < 3) return result;
+function updateLockButton(){
+ $('lockBtn').classList.toggle('locked',manualHold);
+ $('lockBtn').textContent=manualHold?'🔐 مثبت يدوياً (اضغط للفك)':'🔒 تثبيت تلقائي للجولة';
+}
+$('lockBtn').addEventListener('click',()=>{manualHold=!manualHold;updateLockButton()});
+$('invertSwitch').addEventListener('click',()=>{
+ $('invertSwitch').classList.toggle('on');
+ invert=$('invertSwitch').classList.contains('on');
+ if(!manualHold){prediction=computePrediction();renderPredictions()}
+});
 
-  let size = fullHistory.length;
-  let key = fullHistory[size - 2] + '_' + fullHistory[size - 1];
-  let row = markov2Matrix[key];
-  if (!row) return result;
-
-  let rowSum = 0;
-  for (let k in row) rowSum += row[k];
-  if (rowSum === 0) return result;
-
-  for (let slot of slots) {
-    result[slot.id] = clamp((row[slot.id] || 0) / rowSum, 0, 1);
-  }
-  return result;
+function updateRound(data){
+ const no=data.currentNo??'----';
+ $('roundNo').textContent=no;$('readRound').textContent='#'+no;
+ const st=$('roundState');
+ st.classList.remove('draw','urgent');
+ const draw=Boolean(data.isopenDraw)||seconds<=0;
+ if(draw){st.classList.add('draw');st.textContent='🎰 جاري السحب'}
+ else if(seconds<=5){st.classList.add('urgent');st.textContent='🔒 تثبيت التوقع'}
+ else{st.textContent='● الجولة قيد التشغيل'}
 }
 
-function layerCoverage(slots) {
-  let result = {};
-  for (let slot of slots) {
-    let count = ai1Occurrences[slot.id] || 0;
-    result[slot.id] = count === 0 ? 1.0 : clamp(COVERAGE_FLOOR + 0.08 * count, COVERAGE_FLOOR, 0.75);
-  }
-  return result;
+function applyLive(data){
+ if(!data||typeof data!=='object')return;
+ live=data;const now=Date.now(),newRound=String(data.currentNo??'');
+ const serverSeconds=Math.max(0,Number(data.startSecondNum)||0);
+ const isDraw=Boolean(data.isopenDraw);
+
+ if(newRound!==String(lastRound)||lastServerSecond===null||(!isDraw&&Math.abs(serverSeconds-seconds)>1.5)){
+  seconds=serverSeconds;lastTick=now;
+ }
+ lastServerSecond=serverSeconds;lastRound=newRound;
+
+ const isPaused=data.status==='PAUSED';
+ $('lastUpdate').textContent=data.updatedTime||new Date().toLocaleTimeString('ar',{hour12:false});
+ $('connection').classList.toggle('off',!data.connected);
+ $('connectionText').textContent=isPaused?'متوقف للصيانة':(data.connected?'متصل الآن':'بانتظار السيرفر');
+ $('serverState').textContent=isPaused?'متوقف بأمر الإدارة':(data.connected?'مستقر ومستجيب':'غير متصل');
+
+ const bEl=$('globalBanner');
+ if(data.banner_msg){bEl.textContent='📢 '+data.banner_msg;bEl.classList.add('show')}
+ else{bEl.classList.remove('show')}
+
+ if(data.force_reset_ts&&data.force_reset_ts!==lastResetTs){
+  if(lastResetTs!==0)resetAll(false);
+  lastResetTs=data.force_reset_ts;
+ }
+
+ updateRound(data);
+ checkNewResults(data.FruitItem||[]);
+
+ const prev=Array.isArray(data.previousFruits)?data.previousFruits.slice(-5):[];
+ if(prev.length)$('previousFruits').textContent=prev.map(x=>fruitObj(x.fruitId)?.emoji||'❔').join(' ');
+
+ if(newRound&&!isDraw&&!manualHold&&String(lockedRound)!==newRound){
+  prediction=computePrediction();
+  lockedRound=newRound;
+  renderPredictions();
+ }
 }
 
-function layerGap(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0.5;
-  let currentRound = roundCounter;
-
-  for (let slot of slots) {
-    let id = slot.id;
-    let gaps = gapHistory[id];
-    let lastRound = lastAppearanceRound[id];
-
-    if (!gaps || gaps.length === 0) {
-      result[id] = lastRound === undefined ? 1.0 : clamp((currentRound - lastRound) / 10, 0, 1);
-      continue;
-    }
-
-    let avgGap = mean(gaps) || 1;
-    let currentGap = lastRound !== undefined ? Math.max(0, currentRound - lastRound) : avgGap * 2;
-    result[id] = clamp(currentGap / avgGap, 0, 2) / 2;
-  }
-  return result;
+async function pollFirebase(){
+ try{
+  const response=await fetch(FIREBASE_URL+'?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const data=await response.json();if(data)applyLive(data);
+ }catch(err){
+  $('connection').classList.add('off');
+  $('connectionText').textContent='انقطاع الاتصال';
+  $('serverState').textContent='تعذر الاتصال';
+ }
 }
 
-function layerCooccurrence(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0;
-  if (fullHistory.length < 2) return result;
-
-  let recentSet = new Set(fullHistory.slice(-5));
-  for (let slot of slots) {
-    let row = cooccurrenceMatrix[slot.id];
-    if (!row) continue;
-    let total = 0;
-    for (let k in row) total += row[k];
-    if (total === 0) continue;
-
-    let coSum = 0;
-    for (let otherId in row) {
-      if (recentSet.has(Number(otherId))) coSum += row[otherId];
-    }
-    result[slot.id] = clamp(coSum / total, 0, 1);
-  }
-  return result;
+function timerLoop(){
+ const now=Date.now();
+ const isDraw=live?Boolean(live.isopenDraw):false;
+ if(!isDraw&&now-lastTick>=1000){
+  const elapsed=Math.floor((now-lastTick)/1000);
+  seconds=Math.max(0,seconds-elapsed);
+  lastTick+=elapsed*1000;
+ }
+ const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
+ $('timer').textContent=`${h}:${m}:${s}`;
+ if(live)updateRound(live);
+ requestAnimationFrame(timerLoop);
 }
 
-function layerVolatility(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0.5;
-
-  for (let slot of slots) {
-    let id = slot.id;
-    let gaps = gapHistory[id];
-    if (!gaps || gaps.length < 2) continue;
-
-    let avg = mean(gaps);
-    if (avg <= 0) continue;
-
-    let cv = stdDev(gaps) / avg;
-    let reliability = 1 / (1 + cv);
-    let lastRound = lastAppearanceRound[id];
-    let currentGap = lastRound !== undefined ? (roundCounter - lastRound) : avg;
-    let overdue = clamp(currentGap / avg, 0, 1.5);
-    result[id] = clamp(reliability * (overdue / 1.5), 0, 1);
-  }
-  return result;
+function resetAll(ask=true){
+ if(ask&&!confirm('هل تريد تصفير سجل التحليل والإحصائيات المحلية؟'))return;
+ history=[];smallStats={hits:0,total:0};bigStats={hits:0,total:0};layerScores={};trained=0;lockedRound=null;
+ localStorage.removeItem('nexus_history');localStorage.removeItem('nexus_stats');localStorage.removeItem('nexus_layer_scores');localStorage.removeItem('nexus_trained');
+ updateStats();renderHistory();prediction=computePrediction();renderPredictions();renderLayers();
 }
 
-function layerStreak(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0;
-
-  for (let slot of slots) {
-    let streaks = streakHistory[slot.id];
-    if (!streaks || streaks.length === 0) {
-      result[slot.id] = 0.5;
-      continue;
-    }
-    let avgStreak = mean(streaks.map(s => s.length)) || 1;
-    let currentStreak = streaks[streaks.length - 1];
-    if (currentStreak.closed) {
-      result[slot.id] = clamp(avgStreak / 3, 0, 1);
-    } else {
-      result[slot.id] = currentStreak.length < avgStreak ? 0.3 : 0.6;
-    }
-  }
-  return result;
+function loadSaved(){
+ try{
+  history=JSON.parse(localStorage.getItem('nexus_history')||'[]');
+  if(history.length)bootedHistory=true;
+  const s=JSON.parse(localStorage.getItem('nexus_stats')||'{}');
+  smallStats=s.smallStats||smallStats;bigStats=s.bigStats||bigStats;
+  layerScores=JSON.parse(localStorage.getItem('nexus_layer_scores')||'{}');
+  trained=Number(localStorage.getItem('nexus_trained')||0);
+ }catch(e){}
 }
 
-function layerBayesian(slots) {
-  let result = {};
-  let priorStrength = 0.15;
-  for (let slot of slots) {
-    let count = fullOccurrences[slot.id] || 0;
-    let total = fullHistory.length;
-    let n = slots.length || 8;
-    let score = safeDivide(count + priorStrength, total + priorStrength * n, 1 / n);
-    result[slot.id] = clamp(score * n, 0, 1);
-  }
-  return result;
+function renderLayers(){
+ $('layerList').innerHTML=LAYERS.map(([name,w])=>`<div class="layer-row"><span>${name}</span><b>${(w*(layerScores[name]||1)).toFixed(3)}</b></div>`).join('')+`<p class="muted">عدد مرات التدريب المحلي: ${trained}</p>`;
 }
 
-function layerRepeatTendency(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0.5;
-  if (fullHistory.length < 2) return result;
-
-  let lastRound = roundSnapshots.length > 0 ? roundSnapshots[roundSnapshots.length - 1] : null;
-  let recentIds = new Set(lastRound ? lastRound.ids : []);
-
-  for (let slot of slots) {
-    let id = slot.id;
-    let rec = repeatOutcomes[id];
-    if (!rec || !rec.nextTotal) {
-      result[id] = 0.5;
-      continue;
-    }
-    let repeatRate = safeDivide(rec.nextRepeats, rec.nextTotal, 0.5);
-    result[id] = recentIds.has(id)
-      ? clamp(0.5 + repeatRate * 0.5, 0, 1)
-      : clamp(0.3 + repeatRate * 0.3, 0, 1);
-  }
-  return result;
-}
-
-function layerLoopCycle(slots) {
-  let result = {};
-  for (let slot of slots) result[slot.id] = 0.5;
-  let currentRound = roundCounter;
-
-  for (let slot of slots) {
-    let id = slot.id;
-    let gaps = gapHistory[id];
-    if (!gaps || gaps.length < 3) continue;
-
-    let avgGap = mean(gaps);
-    if (avgGap <= 0) continue;
-    let cv = stdDev(gaps) / avgGap;
-    if (cv > 0.5) {
-      result[id] = 0.3;
-      continue;
-    }
-
-    let lastRound = lastAppearanceRound[id];
-    if (lastRound === undefined) {
-      result[id] = 0.5;
-      continue;
-    }
-
-    let roundsSince = currentRound - lastRound;
-    let distance = Math.abs(roundsSince - avgGap);
-    let proximity = 1 - clamp(distance / (avgGap + 1), 0, 1);
-    result[id] = clamp(proximity * (1 - cv) + 0.2, 0, 1);
-  }
-  return result;
-}
-
-function computeEnsembleScores(slots, prevSel) {
-  let L_freq    = layerFrequency(slots);
-  let L_rec     = layerRecency(slots);
-  let L_m1      = layerMarkov1(slots);
-  let L_m2      = layerMarkov2(slots);
-  let L_cov     = layerCoverage(slots);
-  let L_gap     = layerGap(slots);
-  let L_co      = layerCooccurrence(slots);
-  let L_vol     = layerVolatility(slots);
-  let L_streak  = layerStreak(slots);
-  let L_bayes   = layerBayesian(slots);
-  let L_repeat  = layerRepeatTendency(slots);
-  let L_loop    = layerLoopCycle(slots);
-
-  let ensemble = {};
-  for (let slot of slots) {
-    let id = slot.id;
-    let score =
-      (L_freq[id]   || 0) * ENSEMBLE_WEIGHTS.frequency +
-      (L_rec[id]    || 0) * ENSEMBLE_WEIGHTS.recency +
-      (L_m1[id]     || 0) * ENSEMBLE_WEIGHTS.markov1 +
-      (L_m2[id]     || 0) * ENSEMBLE_WEIGHTS.markov2 +
-      (L_cov[id]    || 0) * ENSEMBLE_WEIGHTS.coverage +
-      (L_gap[id]    || 0) * ENSEMBLE_WEIGHTS.gap +
-      (L_co[id]     || 0) * ENSEMBLE_WEIGHTS.cooccurrence +
-      (L_vol[id]    || 0) * ENSEMBLE_WEIGHTS.volatility +
-      (L_streak[id] || 0) * ENSEMBLE_WEIGHTS.streak +
-      (L_bayes[id]  || 0) * ENSEMBLE_WEIGHTS.bayesian +
-      (L_repeat[id] || 0) * ENSEMBLE_WEIGHTS.repeatTendency +
-      (L_loop[id]   || 0) * ENSEMBLE_WEIGHTS.loopCycle +
-      (prevSel.includes(id) ? 0.05 : 0);
-
-    ensemble[id] = Math.max(0.001, score);
-  }
-
-  return {
-    scores: ensemble,
-    breakdown: {
-      frequency: L_freq, recency: L_rec, markov1: L_m1, markov2: L_m2,
-      coverage: L_cov, gap: L_gap, cooccurrence: L_co, volatility: L_vol,
-      streak: L_streak, bayesian: L_bayes, repeatTendency: L_repeat, loopCycle: L_loop
-    }
-  };
-}
-
-function normalizeToProbabilities(scores) {
-  let total = 0;
-  for (let id in scores) total += scores[id];
-  if (total <= 0) {
-    let keys = Object.keys(scores);
-    let uniform = {};
-    for (let id of keys) uniform[id] = 100 / (keys.length || 1);
-    return uniform;
-  }
-  let probs = {};
-  for (let id in scores) probs[id] = (scores[id] / total) * 100;
-  return probs;
-}
-
-function applyLightJitter(probs) {
-  let jittered = {};
-  for (let id in probs) {
-    let jitter = (1 - LIGHT_JITTER_RANGE) + Math.random() * (2 * LIGHT_JITTER_RANGE);
-    jittered[id] = probs[id] * jitter;
-  }
-  let total = 0;
-  for (let id in jittered) total += jittered[id];
-  if (total <= 0) return probs;
-  for (let id in jittered) jittered[id] = (jittered[id] / total) * 100;
-  return jittered;
-}
-
-function invertProbabilities(probs) {
-  let inverted = {};
-  for (let id in probs) inverted[id] = 100 - probs[id];
-  let total = 0;
-  for (let id in inverted) total += inverted[id];
-  if (total <= 0) return probs;
-  for (let id in inverted) inverted[id] = (inverted[id] / total) * 100;
-  return inverted;
-}
-
-function calculateAllProbabilities(slots, previousSelection) {
-  let prevSel = normalizeSelection(previousSelection);
-  let ensemble = computeEnsembleScores(slots, prevSel);
-  let probs = normalizeToProbabilities(ensemble.scores);
-  probs = applyLightJitter(probs);
-  if (LIVE_CONFIG.invertMode !== false) {
-    probs = invertProbabilities(probs);
-  }
-  return { probabilities: probs, breakdown: ensemble.breakdown };
-}
-
-function pickMultipleFromPool(pool, predictionWeights, count, usedIds) {
-  let available = pool.filter(s => !usedIds.has(s.id));
-  if (available.length <= count) return available;
-
-  let lotteryPool = [];
-  for (let slot of available) {
-    let w = predictionWeights[slot.id] || 1;
-    for (let i = 0; i < w; i++) lotteryPool.push(slot);
-  }
-  if (lotteryPool.length === 0) return strongShuffle(available, 3).slice(0, count);
-
-  lotteryPool = strongShuffle(lotteryPool, 3);
-  let picked = [];
-  let pickedIds = new Set();
-  for (let slot of lotteryPool) {
-    if (!pickedIds.has(slot.id)) {
-      picked.push(slot);
-      pickedIds.add(slot.id);
-    }
-    if (picked.length === count) break;
-  }
-  return picked;
-}
-
-function selectSmallFruitsWithForcedInclusion(smallPool, weights, count, usedIds) {
-  usedIds = usedIds || new Set();
-  let items = smallPool
-    .filter(slot => !usedIds.has(slot.id))
-    .map(slot => {
-      let lastPred = smallPredictionTracker[slot.id];
-      let roundsOut = lastPred === undefined ? 999 : Math.max(0, currentPredictionRound - lastPred - 1);
-      return { slot: slot, roundsOut: roundsOut };
-    });
-
-  items.sort((a, b) => {
-    if (b.roundsOut !== a.roundsOut) return b.roundsOut - a.roundsOut;
-    return (weights[b.slot.id] || 1) - (weights[a.slot.id] || 1);
-  });
-
-  let picked = [];
-  let pickedIds = new Set();
-
-  for (let item of items) {
-    if (picked.length >= count) break;
-    if (item.roundsOut >= 1 && !pickedIds.has(item.slot.id)) {
-      picked.push(item.slot);
-      pickedIds.add(item.slot.id);
-    }
-  }
-
-  if (picked.length < count) {
-    let remaining = items.filter(x => !pickedIds.has(x.slot.id)).map(x => x.slot);
-    let more = pickMultipleFromPool(remaining, weights, count - picked.length, pickedIds);
-    for (let s of more) {
-      picked.push(s);
-      pickedIds.add(s.id);
-    }
-  }
-  return picked;
-}
-
-function buildPrediction(slot, category, allProbs) {
-  let groupIds = category === 'SMALL' ? SMALL_FRUIT_IDS : BIG_FRUIT_IDS;
-  let groupTotal = 0;
-  for (let gid of groupIds) if (allProbs[gid] !== undefined) groupTotal += allProbs[gid];
-
-  let rawProb = groupTotal > 0 ? (allProbs[slot.id] / groupTotal) * 100 : 100 / groupIds.length;
-  let probability = Math.round(rawProb * 10) / 10;
-
-  return {
-    id: slot.id,
-    nameAr: FRUIT_NAMES_AR[slot.id] || '',
-    probability: probability,
-    category: category
-  };
-}
-
-function generatePrediction(slots, previousSelection) {
-  try {
-    if (!slots || slots.length === 0) return null;
-    if (previousSelection && previousSelection.length > 0) {
-      updateAIMemory(previousSelection);
-    }
-
-    let smallPool = slots.filter(s => SMALL_FRUIT_IDS.includes(s.id));
-    let bigPool = slots.filter(s => BIG_FRUIT_IDS.includes(s.id));
-
-    let totalWanted = Number(LIVE_CONFIG.pickCount) === 4 ? 4 : 5;
-    let smallWanted = 3;
-    let bigWanted = totalWanted - smallWanted;
-
-    let calc = calculateAllProbabilities(slots, previousSelection);
-    let probs = calc.probabilities;
-    let weights = {};
-    for (let id in probs) weights[id] = Math.max(1, Math.round(probs[id]));
-
-    let result = [];
-    let usedIds = new Set();
-
-    let smallPicked = selectSmallFruitsWithForcedInclusion(smallPool, weights, smallWanted, usedIds);
-    for (let slot of smallPicked) {
-      result.push(buildPrediction(slot, 'SMALL', probs));
-      usedIds.add(slot.id);
-      smallPredictionTracker[slot.id] = currentPredictionRound;
-    }
-    currentPredictionRound++;
-
-    let bigPicked = pickMultipleFromPool(bigPool, weights, bigWanted, usedIds);
-    for (let slot of bigPicked) {
-      result.push(buildPrediction(slot, 'BIG', probs));
-      usedIds.add(slot.id);
-    }
-
-    result.sort((a, b) => b.probability - a.probability);
-    return result;
-  } catch (e) {
-    return null;
-  }
-}
-
-/**
- * ============================================================================
- * 🔐 نظام الاشتراكات، قفل الجهاز، والتزامن اللحظي مع لوحة التحكم
- * ============================================================================
- */
-let activeSubscription = null;
-let subCountdownInterval = null;
-let heartbeatInterval = null;
-let sessionPredictionsCount = 0;
-
-function getDeviceFingerprint() {
-  let did = localStorage.getItem('fawakih_vip_device_id');
-  if (!did) {
-    did = 'IOS-' + Math.random().toString(36).substring(2, 8).toUpperCase() + '-' + Date.now().toString(36).toUpperCase();
-    localStorage.setItem('fawakih_vip_device_id', did);
-  }
-  return did;
-}
-
-function detectDeviceModel() {
-  const ua = navigator.userAgent || '';
-  if (/iPhone/i.test(ua)) return 'iPhone (iOS)';
-  if (/iPad/i.test(ua)) return 'iPad (iOS)';
-  if (/Android/i.test(ua)) return 'Android';
-  return 'Safari / Web';
-}
-
-function showAuthError(msg) {
-  const box = document.getElementById('authErrorBox');
-  box.textContent = msg;
-  box.style.display = 'block';
-}
-
-function hideAuthError() {
-  document.getElementById('authErrorBox').style.display = 'none';
-}
-
-async function fetchCodeRecord(code) {
-  const dbUrl = getCloudDbUrl();
-  if (dbUrl) {
-    const res = await fetch(`${dbUrl}/codes/${encodeURIComponent(code)}.json?t=${Date.now()}`);
-    if (!res.ok) throw new Error('Connection error');
-    return await res.json();
-  }
-  const localCodes = JSON.parse(localStorage.getItem('fawakih_local_codes') || '{}');
-  if (localCodes[code]) return localCodes[code];
-  if (code === 'VIP-TEST-2026') {
-    return {
-      code: 'VIP-TEST-2026',
-      clientName: 'حساب تجريبي',
-      durationDays: 30,
-      status: 'active',
-      lockDevice: false,
-      createdAt: Date.now()
-    };
-  }
-  return null;
-}
-
-async function saveCodeRecord(code, data) {
-  const dbUrl = getCloudDbUrl();
-  if (dbUrl) {
-    await fetch(`${dbUrl}/codes/${encodeURIComponent(code)}.json`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-  } else {
-    const localCodes = JSON.parse(localStorage.getItem('fawakih_local_codes') || '{}');
-    localCodes[code] = { ...(localCodes[code] || {}), ...data };
-    localStorage.setItem('fawakih_local_codes', JSON.stringify(localCodes));
-  }
-}
-
-async function syncRemoteSettingsAndConfig() {
-  const dbUrl = getCloudDbUrl();
-  if (!dbUrl) return;
-  try {
-    const res = await fetch(`${dbUrl}/settings.json?t=${Date.now()}`);
-    const settings = await res.json();
-    if (!settings) return;
-
-    if (settings.liveConfig) {
-      applyLiveConfig(settings.liveConfig);
-    }
-
-    if (settings.maintenance === true) {
-      lockSession('⚠️ الموقع في وضع الصيانة والتحديث حالياً، يرجى المحاولة بعد قليل.');
-      return;
-    }
-
-    const bar = document.getElementById('broadcastBar');
-    if (settings.broadcast && settings.broadcast.trim() !== '') {
-      bar.textContent = '📢 ' + settings.broadcast.trim();
-      bar.style.display = 'block';
-    } else {
-      bar.style.display = 'none';
-    }
-  } catch (e) {}
-}
-
-async function submitVipCode(savedCode = null) {
-  hideAuthError();
-  const input = document.getElementById('vipCodeInput');
-  const btn = document.getElementById('activateBtn');
-  const rawCode = (savedCode || input.value || '').trim().toUpperCase();
-
-  if (!rawCode) {
-    showAuthError('يرجى إدخال كود الاشتراك الخاص بك أولاً.');
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'جاري التحقق من الاشتراك...';
-
-  try {
-    const record = await fetchCodeRecord(rawCode);
-    if (!record) {
-      showAuthError('❌ كود الاشتراك غير صحيح أو غير موجود.');
-      return;
-    }
-
-    if (record.status === 'suspended') {
-      showAuthError('⛔ تم إيقاف هذا الاشتراك من قبل الإدارة.');
-      return;
-    }
-
-    const myDevice = getDeviceFingerprint();
-    if (record.lockDevice !== false && record.boundDevice && record.boundDevice !== myDevice) {
-      showAuthError('🔒 هذا الكود مفعّل مسبقاً على جهاز آيفون آخر.');
-      return;
-    }
-
-    const now = Date.now();
-    let expiresAt = record.expiresAt;
-    let activatedAt = record.activatedAt;
-
-    if (!expiresAt) {
-      const days = Number(record.durationDays) || 30;
-      activatedAt = now;
-      expiresAt = now + (days * 24 * 60 * 60 * 1000);
-    }
-
-    if (now >= expiresAt) {
-      await saveCodeRecord(rawCode, { status: 'expired' });
-      showAuthError('⏳ انتهت مدة اشتراكك. تواصل معنا لتجديد الكود.');
-      localStorage.removeItem('fawakih_active_vip_code');
-      return;
-    }
-
-    const updatePayload = {
-      activatedAt: activatedAt,
-      expiresAt: expiresAt,
-      boundDevice: record.boundDevice || myDevice,
-      deviceModel: detectDeviceModel(),
-      lastActive: now,
-      lastAction: 'دخل إلى الموقع الآن'
-    };
-
-    await saveCodeRecord(rawCode, updatePayload);
-
-    activeSubscription = { ...record, ...updatePayload, code: rawCode };
-    localStorage.setItem('fawakih_active_vip_code', rawCode);
-
-    document.getElementById('authGate').classList.add('hidden');
-    startSubscriptionWatchers();
-  } catch (err) {
-    showAuthError('تعذر الاتصال بالخادم، تأكد من الإنترنت وحاول مرة أخرى.');
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'تفعيل الاشتراك والدخول ⚡';
-  }
-}
-
-function lockSession(reasonText) {
-  if (subCountdownInterval) clearInterval(subCountdownInterval);
-  if (heartbeatInterval) clearInterval(heartbeatInterval);
-  activeSubscription = null;
-  document.getElementById('authGate').classList.remove('hidden');
-  showAuthError(reasonText);
-}
-
-function logoutCode() {
-  if (subCountdownInterval) clearInterval(subCountdownInterval);
-  if (heartbeatInterval) clearInterval(heartbeatInterval);
-  localStorage.removeItem('fawakih_active_vip_code');
-  activeSubscription = null;
-  document.getElementById('vipCodeInput').value = '';
-  hideAuthError();
-  document.getElementById('authGate').classList.remove('hidden');
-}
-
-function formatRemainingTime(ms) {
-  if (ms <= 0) return 'منتهي';
-  const totalSec = Math.floor(ms / 1000);
-  const days = Math.floor(totalSec / 86400);
-  const hours = Math.floor((totalSec % 86400) / 3600);
-  const mins = Math.floor((totalSec % 3600) / 60);
-  const secs = totalSec % 60;
-
-  if (days >= 1) return `${days} يوم و ${hours} ساعة`;
-  if (hours >= 1) return `${hours} ساعة و ${mins} دقيقة`;
-  return `${mins} دقيقة و ${secs} ثانية`;
-}
-
-function startSubscriptionWatchers() {
-  if (!activeSubscription) return;
-
-  if (subCountdownInterval) clearInterval(subCountdownInterval);
-  subCountdownInterval = setInterval(() => {
-    if (!activeSubscription) return;
-    const rem = activeSubscription.expiresAt - Date.now();
-    if (rem <= 0) {
-      saveCodeRecord(activeSubscription.code, { status: 'expired', lastAction: 'انتهت مدة الاشتراك تلقائياً' });
-      localStorage.removeItem('fawakih_active_vip_code');
-      lockSession('⏳ انتهى وقت اشتراكك تلقائياً. يرجى تجديد الكود للمتابعة.');
-      return;
-    }
-
-    const formatted = formatRemainingTime(rem);
-    const pill = document.getElementById('topTimerPill');
-    document.getElementById('topRemainingText').textContent = `متبقي: ${formatted}`;
-    document.getElementById('bottomVipText').textContent = `عضوية آيفون VIP مفعلة • متبقي ${formatted}`;
-
-    if (rem < 24 * 60 * 60 * 1000) pill.classList.add('expiring-soon');
-    else pill.classList.remove('expiring-soon');
-  }, 1000);
-
-  syncRemoteSettingsAndConfig();
-
-  if (heartbeatInterval) clearInterval(heartbeatInterval);
-  heartbeatInterval = setInterval(async () => {
-    if (!activeSubscription) return;
-    try {
-      await syncRemoteSettingsAndConfig();
-      const fresh = await fetchCodeRecord(activeSubscription.code);
-      if (!fresh) {
-        localStorage.removeItem('fawakih_active_vip_code');
-        lockSession('❌ تم إلغاء هذا الكود من قبل الإدارة.');
-        return;
-      }
-      if (fresh.status === 'suspended') {
-        lockSession('⛔ تم إيقاف اشتراكك مؤقتاً من لوحة التحكم.');
-        return;
-      }
-      if (fresh.expiresAt) {
-        activeSubscription.expiresAt = fresh.expiresAt;
-      }
-      await saveCodeRecord(activeSubscription.code, { lastActive: Date.now() });
-    } catch (e) {}
-  }, 10000);
-}
-
-async function reportUserActivity(actionDescription) {
-  if (!activeSubscription) return;
-  try {
-    await saveCodeRecord(activeSubscription.code, {
-      lastActive: Date.now(),
-      lastAction: actionDescription,
-      roundsPlayed: (activeSubscription.roundsPlayed || 0) + sessionPredictionsCount,
-      trainedCount: totalTrained
-    });
-  } catch (e) {}
-}
-
-/**
- * ============================================================================
- * 🎮 كود الواجهة، الأضواء، وسحب التوقعات
- * ============================================================================
- */
-let lastTrainedId = null;
-let waitingForWinnerInput = true;
-let lockSeconds = 0;
-let lockTimer = null;
-let isScanning = false;
-let audioEnabled = true;
-let audioCtx = null;
-
-function createAmbientParticles() {
-  const layer = document.getElementById('particlesLayer');
-  const colors = ['#c084fc', '#38bdf8', '#fde047', '#ffffff'];
-  for (let i = 0; i < 28; i++) {
-    const dot = document.createElement('div');
-    dot.className = 'light-speck';
-    const size = (Math.random() * 2.5 + 1.5).toFixed(1);
-    const color = colors[i % colors.length];
-    dot.style.width = size + 'px';
-    dot.style.height = size + 'px';
-    dot.style.left = (Math.random() * 100).toFixed(1) + '%';
-    dot.style.top = (Math.random() * 100).toFixed(1) + '%';
-    dot.style.background = color;
-    dot.style.boxShadow = `0 0 ${Number(size) * 3}px ${color}`;
-    dot.style.animationDuration = (Math.random() * 5 + 4).toFixed(1) + 's';
-    dot.style.animationDelay = (Math.random() * 4).toFixed(1) + 's';
-    layer.appendChild(dot);
-  }
-}
-
-function runSplash() {
-  const fill = document.getElementById('splashFill');
-  const pct = document.getElementById('splashPct');
-  const lbl = document.getElementById('splashLabel');
-  const scr = document.getElementById('splashOverlay');
-
-  syncRemoteSettingsAndConfig();
-
-  let val = 0;
-  const iv = setInterval(() => {
-    val += 4;
-    if (val > 100) val = 100;
-    fill.style.width = val + '%';
-    pct.textContent = val + '%';
-    if (val === 36) lbl.textContent = 'جاري تهيئة النظام...';
-    if (val === 68) lbl.textContent = 'ربط خوارزمية التحليل الذكي VIP...';
-    if (val === 92) lbl.textContent = 'فحص حالة العضوية...';
-    if (val === 100) {
-      lbl.textContent = 'النظام جاهز ✓';
-      clearInterval(iv);
-      setTimeout(() => {
-        scr.classList.add('hidden');
-        const savedCode = localStorage.getItem('fawakih_active_vip_code');
-        if (savedCode) {
-          document.getElementById('vipCodeInput').value = savedCode;
-          submitVipCode(savedCode);
-        }
-      }, 260);
-    }
-  }, 45);
-}
-
-function playTone(freq, dur = 0.06, type = 'sine') {
-  if (!audioEnabled) return;
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    o.type = type;
-    o.frequency.setValueAtTime(freq, audioCtx.currentTime);
-    g.gain.setValueAtTime(0.055, audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-    o.connect(g);
-    g.connect(audioCtx.destination);
-    o.start();
-    o.stop(audioCtx.currentTime + dur);
-  } catch (e) {}
-}
-
-function toggleAudio() {
-  audioEnabled = !audioEnabled;
-  document.getElementById('sndBtn').textContent = audioEnabled ? '🔊' : '🔇';
-}
-
-function initGrid() {
-  const grid = document.getElementById('overlayGrid');
-  grid.innerHTML = '';
-
-  BOARD_SLOTS.forEach(slot => {
-    if (slot.isCenter) {
-      grid.innerHTML += `
-        <div class="center-led">
-          <div class="led-digits" id="ledDigits">00</div>
-          <div class="led-caption" id="ledCaption">بانتظار الإدخال</div>
-        </div>
-      `;
-    } else {
-      grid.innerHTML += `
-        <div class="fruit-slot" id="slot-${slot.id}" onclick="recordWinningFruit(${slot.id})">
-          <div class="fruit-tag-badge" id="badge-${slot.id}">${slot.name}</div>
-        </div>
-      `;
-    }
-  });
-
-  refreshControls();
-}
-
-function recordWinningFruit(fruitId) {
-  if (!activeSubscription || isScanning) return;
-  const fruitName = FRUIT_NAMES_AR[fruitId];
-  if (!fruitName) return;
-
-  playTone(620, 0.07, 'triangle');
-  const trained = trainAlgorithm(fruitName);
-  if (!trained || !trained.success) return;
-
-  lastTrainedId = fruitId;
-  waitingForWinnerInput = false;
-
-  const slotEl = document.getElementById(`slot-${fruitId}`);
-  if (slotEl) {
-    slotEl.classList.add('just-trained');
-    setTimeout(() => slotEl.classList.remove('just-trained'), 450);
-  }
-
-  const statusLine = document.getElementById('statusLine');
-  statusLine.classList.remove('warn-shake');
-
-  if (lockSeconds > 0) {
-    statusLine.innerHTML = `✅ تم تسجيل: <b>${fruitName}</b> • يفتح السحب بعد انتهاء الوقت`;
-  } else {
-    statusLine.innerHTML = `✅ تم تسجيل: <b>${fruitName}</b> • جاهز لسحب التوقعات (#${roundCounter})`;
-  }
-
-  reportUserActivity(`سجّل فاكهة: ${fruitName}`);
-  refreshControls();
-}
-
-function undoLastFruit() {
-  if (!activeSubscription || isScanning || fullHistory.length === 0) return;
-  fullHistory.pop();
-  if (ai1History.length > 0) {
-    const removed = ai1History.pop();
-    if (ai1Occurrences[removed] > 1) ai1Occurrences[removed]--;
-    else delete ai1Occurrences[removed];
-  }
-  if (roundSnapshots.length > 0) roundSnapshots.pop();
-  if (roundCounter > 0) roundCounter--;
-
-  if (fullHistory.length === 0) {
-    waitingForWinnerInput = true;
-    document.getElementById('statusLine').innerHTML = '👆 اضغط على <b>الفاكهة التي نزلت</b> لتسجيلها';
-  } else {
-    const lastId = fullHistory[fullHistory.length - 1];
-    document.getElementById('statusLine').innerHTML = `↩️ آخر فاكهة: <b>${FRUIT_NAMES_AR[lastId]}</b>`;
-  }
-  refreshControls();
-  playTone(360, 0.06);
-}
-
-function refreshControls() {
-  const btn = document.getElementById('analyzeButton');
-  const digits = document.getElementById('ledDigits');
-  const cap = document.getElementById('ledCaption');
-
-  if (isScanning) {
-    btn.disabled = true;
-    btn.textContent = '⚡ جاري سحب التوقعات...';
-    return;
-  }
-
-  if (lockSeconds > 0) {
-    btn.disabled = true;
-    btn.textContent = `⏳ الجولة جارية (${lockSeconds} ثانية)`;
-    digits.textContent = lockSeconds < 10 ? '0' + lockSeconds : lockSeconds;
-    cap.textContent = 'قفل الجولة';
-    return;
-  }
-
-  if (waitingForWinnerInput) {
-    btn.disabled = true;
-    btn.textContent = 'سجّل الفاكهة الفائزة أولاً';
-    digits.textContent = '00';
-    cap.textContent = 'بانتظار الإدخال';
-    return;
-  }
-
-  btn.disabled = false;
-  btn.textContent = '⚡ سحب التوقعات الذكية';
-  digits.textContent = '00';
-  cap.textContent = 'جاهز للسحب';
-}
-
-function startRoundAnalysis() {
-  if (!activeSubscription || isScanning || lockSeconds > 0) return;
-
-  if (waitingForWinnerInput) {
-    const line = document.getElementById('statusLine');
-    line.classList.remove('warn-shake');
-    void line.offsetWidth;
-    line.classList.add('warn-shake');
-    return;
-  }
-
-  isScanning = true;
-  const grid = document.getElementById('overlayGrid');
-  grid.classList.remove('picks-active');
-
-  ACTIVE_FRUIT_SLOTS.forEach(s => {
-    document.getElementById(`slot-${s.id}`).classList.remove('is-scanning', 'is-picked', 'best-pick');
-    document.getElementById(`badge-${s.id}`).textContent = s.name;
-  });
-
-  refreshControls();
-
-  let step = 0;
-  const sweep = setInterval(() => {
-    ACTIVE_FRUIT_SLOTS.forEach(s => document.getElementById(`slot-${s.id}`).classList.remove('is-scanning'));
-    const active = ACTIVE_FRUIT_SLOTS[step % ACTIVE_FRUIT_SLOTS.length];
-    document.getElementById(`slot-${active.id}`).classList.add('is-scanning');
-    playTone(430 + (step * 35), 0.035, 'sine');
-    step++;
-  }, 85);
-
-  setTimeout(() => {
-    clearInterval(sweep);
-    ACTIVE_FRUIT_SLOTS.forEach(s => document.getElementById(`slot-${s.id}`).classList.remove('is-scanning'));
-
-    const prevSel = lastTrainedId ? [lastTrainedId] : [];
-    const picks = generatePrediction(ACTIVE_FRUIT_SLOTS, prevSel);
-    if (!picks) {
-      isScanning = false;
-      refreshControls();
-      return;
-    }
-
-    grid.classList.add('picks-active');
-
-    picks.forEach((p, idx) => {
-      const slotEl = document.getElementById(`slot-${p.id}`);
-      const badgeEl = document.getElementById(`badge-${p.id}`);
-      slotEl.classList.add('is-picked');
-      if (idx === 0) {
-        slotEl.classList.add('best-pick');
-        badgeEl.textContent = `★ ${p.nameAr}`;
-      }
-    });
-
-    playTone(880, 0.12, 'triangle');
-    isScanning = false;
-    sessionPredictionsCount++;
-
-    waitingForWinnerInput = true;
-    lockSeconds = Number(LIVE_CONFIG.roundLockSec) >= 0 ? Number(LIVE_CONFIG.roundLockSec) : 30;
-    const topPick = picks[0];
-    document.getElementById('statusLine').innerHTML =
-      `🎯 الأقوى: <b style="color:#fde047;">${topPick.nameAr}</b> • بعد الجولة اضغط الفاكهة الفائزة`;
-
-    reportUserActivity(`سحب توقعات (الأقوى: ${topPick.nameAr})`);
-    refreshControls();
-
-    if (lockTimer) clearInterval(lockTimer);
-    if (lockSeconds > 0) {
-      lockTimer = setInterval(() => {
-        lockSeconds -= 1;
-        if (lockSeconds <= 0) {
-          lockSeconds = 0;
-          clearInterval(lockTimer);
-        }
-        refreshControls();
-      }, 1000);
-    }
-  }, 950);
-}
-
-createAmbientParticles();
-initGrid();
-runSplash();
+$('settingsBtn').addEventListener('click',()=>{renderLayers();modal('settingsModal')});
+$('resetMemory').addEventListener('click',()=>resetAll(true));
+$('manualTrain').addEventListener('click',()=>{for(const k of Object.keys(layerScores))layerScores[k]=Math.max(.65,Math.min(1.35,Number(layerScores[k])*.99+0.01));localStorage.setItem('nexus_layer_scores',JSON.stringify(layerScores));renderLayers()});
+$('allHistoryBtn').addEventListener('click',()=>{renderHistory();modal('historyModal')});
+
+loadSaved();updateStats();prediction=computePrediction();renderPredictions();renderHistory();updateLockButton();
+pollFirebase();setInterval(pollFirebase,500);requestAnimationFrame(timerLoop);
 </script>
-
 </body>
 </html>
+ ${fruitObj(
