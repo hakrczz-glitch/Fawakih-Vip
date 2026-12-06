@@ -1,395 +1,1078 @@
-oji}<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090824">
-<title>NEXUS AI1 • FAWAKIHAI</title>
+<meta name="theme-color" content="#0f071d">
+<title>fawakihAI | التوقعات الذكية المباشرة</title>
 <style>
-:root{--bg:#080821;--panel:#111034;--panel2:#171039;--purple:#a72cff;--pink:#ed38d4;--green:#22e779;--cyan:#4bd8f4;--muted:#b9b3d8;--line:#58319a;--gold:#ffc83d;--red:#ff397f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#28105b 0,transparent 32%),radial-gradient(ellipse at 90% 18%,#102d58 0,transparent 28%),var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;color:#fff;border:0}.app{width:min(100%,1040px);margin:auto;padding:16px 16px 28px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 22px}.brand{display:flex;align-items:center;gap:14px}.brain{width:66px;height:66px;border:3px solid #9d3cff;border-radius:22px;display:grid;place-items:center;color:#c05cff;font-size:38px;box-shadow:0 0 22px #a42cff66}.brand h1{font-size:clamp(25px,5vw,40px);letter-spacing:1px;margin:0;line-height:1}.brand h1 span{color:#b45cff}.brand small{display:block;color:#c7c0e5;letter-spacing:.5px;font-size:13px;margin-top:6px}.top-actions{display:flex;align-items:center;gap:10px}.connection,.gear{border:1px solid #6e47b1;background:#25145a;border-radius:28px;padding:12px 18px;box-shadow:0 0 18px #8c2bff33}.connection{font-weight:800;font-size:14px}.dot{display:inline-block;width:12px;height:12px;background:var(--green);border-radius:50%;margin-left:8px;box-shadow:0 0 12px var(--green)}.connection.off .dot{background:var(--red);box-shadow:0 0 12px var(--red)}.gear{font-size:22px;border-radius:15px;padding:8px 14px}
-.banner{display:none;margin:0 0 14px;padding:11px 16px;border-radius:16px;border:1px solid #ffc83d88;background:linear-gradient(90deg,#3d2608,#241046);color:#ffe79e;font-weight:800;text-align:center}.banner.show{display:block}
-.section{margin:0 0 16px;border:1px solid #6530a5;border-radius:24px;background:linear-gradient(145deg,#171039eF,#090b29f2);box-shadow:0 0 18px #8c2cff24;overflow:hidden}.live{border:2px solid transparent;background:linear-gradient(#0c0c2c,#0c0c2c) padding-box,linear-gradient(110deg,var(--pink),#7343ff,var(--green)) border-box;box-shadow:0 0 20px #c62aff44,0 0 22px #00e98b22;padding:20px 24px;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:12px;text-align:center}.live-side{min-height:95px;display:flex;flex-direction:column;justify-content:center;gap:10px}.live-side:first-child{border-left:1px solid #8b54cb}.live-side:last-child{border-right:1px solid #8b54cb}.label{color:#d55bff;font-size:19px;font-weight:900}.round-num{font-size:clamp(36px,6vw,58px);font-weight:900;line-height:1}.state{display:inline-flex;align-self:center;align-items:center;gap:8px;border:1px solid var(--green);border-radius:24px;padding:7px 17px;color:#fff;background:#063d2a;box-shadow:0 0 14px #1cff7855;font-weight:800}.state.draw{border-color:var(--gold);background:#49340a;color:#ffe18a}.state.urgent{border-color:var(--red);background:#4b0a24;color:#ffb3cc}.timer{font-size:clamp(27px,5vw,40px);font-weight:900;direction:ltr;margin:6px 0}.subtle{font-size:13px;color:var(--muted)}.fruit-line{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:27px}.previous-title{font-weight:800;color:#d8d2ef}.engine-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #6738a0;background:linear-gradient(90deg,#55108d66,#171039)}.engine-name{display:flex;gap:12px;align-items:center}.ai-mark{font-size:36px;font-weight:1000;color:#d05cff;background:#281052;border-radius:18px;padding:5px 14px}.engine-name h2{margin:0;font-size:21px}.engine-name small{color:#c7bfe5}.tag{border:1px solid #9c32ff;border-radius:22px;padding:8px 14px;background:#391078;color:#eee;font-weight:800;font-size:13px}.predictions{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.pred-box{border:2px solid var(--pink);border-radius:20px;padding:14px;background:linear-gradient(140deg,#25103c,#11102c)}.pred-box.big{border-color:var(--green);background:linear-gradient(140deg,#0b2932,#10102a)}.pred-title{text-align:center;font-size:17px;font-weight:900;margin-bottom:3px}.pred-sub{text-align:center;color:#d5cce9;font-size:13px;margin-bottom:12px}.fruit-cards{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.fruit-card{width:100px;text-align:center}.fruit-image{height:88px;border:2px solid var(--pink);border-radius:16px;background:linear-gradient(145deg,#351347,#17102d);display:grid;place-items:center;font-size:48px;box-shadow:0 0 12px #ed38d433}.big .fruit-image{border-color:var(--green);background:linear-gradient(145deg,#073b38,#10102d);box-shadow:0 0 12px #22e77933}.fruit-name{display:block;margin-top:6px;padding:5px 8px;border-radius:20px;background:#37105c;border:1px solid #8123bf;font-weight:800}.big .fruit-name{background:#07583e;border-color:#0eaa69}.fruit-confidence{font-size:12px;color:#cfc7e9;margin-top:3px}.controls{display:flex;align-items:center;gap:12px;padding:0 16px 14px}.toggle-wrap{display:flex;align-items:center;gap:10px;flex:1;background:#171039;border:1px solid #44206f;border-radius:18px;padding:10px}.switch{width:54px;height:29px;background:#39275d;border-radius:20px;padding:3px;display:flex;align-items:center;transition:.2s}.switch i{width:23px;height:23px;border-radius:50%;background:#fff;display:block;transition:.2s}.switch.on{background:#087c50}.switch.on i{transform:translateX(-25px)}.action{padding:12px 18px;border-radius:15px;background:linear-gradient(100deg,#4d0b83,#8b19c6);border:1px solid #a334e9;font-weight:900;box-shadow:0 0 12px #9e22df44}.action.secondary{background:#251449;border-color:#7041aa}.action.locked{background:linear-gradient(90deg,#08643e,#0c9b61);border-color:#2ae88b}.compare{padding:14px 16px}.section-title{font-size:19px;font-weight:900;margin:0 0 12px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;background:#10102c;border:1px solid #39225f;border-radius:18px;padding:14px;gap:12px}.compare-item{text-align:center}.compare-item+.compare-item{border-right:1px solid #60428a}.compare-label{font-weight:900;color:#e6b9ff}.percent{font-size:clamp(28px,5vw,44px);font-weight:1000;color:#ff4fca}.percent.green{color:#25ed84}.monitor{padding:14px 18px;border:2px solid transparent;background:linear-gradient(#0b1930,#0b102a) padding-box,linear-gradient(100deg,#d62aff,#1ff0a0) border-box}.monitor-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;align-items:center}.monitor-cell+.monitor-cell{border-right:1px solid #63418c}.monitor-cell b{display:block;font-size:20px}.stable{color:var(--green)}.history{padding:14px}.history-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:10px;padding:8px 12px;margin-top:5px;border:1px solid #38205c;border-radius:12px;background:#15102e}.history-fruits{font-size:20px}.result-badge{padding:5px 12px;border-radius:20px;background:#087b4b;color:#fff;font-weight:900;font-size:13px}.result-badge.bad{background:#a31553}.result-badge.neutral{background:#342654;color:#cfc7e9}.footer{display:flex;justify-content:space-between;align-items:center;padding:14px 4px 4px;border-top:1px solid #6e29a9;margin-top:22px}.footer-brand{font-weight:900;font-size:18px}.footer-brand span{color:#c14dff}
-.modal{position:fixed;inset:0;background:#030312d9;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.show{display:flex}.dialog{width:min(100%,560px);max-height:88vh;overflow:auto;border:1px solid #a43bdb;border-radius:22px;background:linear-gradient(145deg,#1b1241,#080a23);padding:18px;box-shadow:0 0 30px #8c22ff55}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.dialog h3{margin:0}.close{background:#3a1a61;border-radius:10px;padding:6px 12px}.layer-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;border-bottom:1px solid #39215d}.muted{color:#bdb5d7;font-size:13px}.warn{color:#ffd17b}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-@media(max-width:650px){.app{padding:10px}.top{align-items:flex-start}.brain{width:48px;height:48px;font-size:27px;border-radius:15px}.brand{gap:8px}.brand h1{font-size:24px}.brand small{font-size:10px}.connection{padding:9px 10px;font-size:11px}.gear{padding:5px 10px}.live{padding:14px 8px;gap:4px}.live-side{min-height:82px}.label{font-size:14px}.previous-title{font-size:12px}.fruit-line{font-size:21px;gap:4px}.engine-head{padding:11px}.engine-name h2{font-size:16px}.engine-name small{font-size:10px}.ai-mark{font-size:25px;padding:5px 9px}.tag{font-size:10px;padding:7px}.predictions{padding:9px;gap:8px}.pred-box{padding:9px 5px}.pred-title{font-size:14px}.fruit-card{width:76px}.fruit-image{height:72px;font-size:39px}.fruit-name{font-size:13px}.controls{padding:0 9px 10px;gap:7px}.action{padding:10px 11px;font-size:12px}.toggle-wrap{font-size:12px;padding:8px}.compare-grid{padding:10px}.monitor-grid{grid-template-columns:1fr 1fr}.monitor-cell:last-child{grid-column:1/-1;border-right:0;border-top:1px solid #63418c;padding-top:8px}.history-row{grid-template-columns:1fr auto}.history-fruits{grid-column:1/-1;grid-row:2;font-size:18px}.result-badge{font-size:11px}.footer-brand{font-size:14px}}
+:root{
+  --bg-dark:#0f071d;
+  --bg-mid:#1a0d33;
+  --card-bg:#160b2b;
+  --card-inner:#1f113b;
+  --gold:#f5a623;
+  --gold-bright:#fbbf24;
+  --gold-border:rgba(245,166,35,.55);
+  --gold-soft:rgba(245,166,35,.14);
+  --green:#10b981;
+  --green-soft:rgba(16,185,129,.15);
+  --rose:#fb7185;
+  --rose-soft:rgba(251,113,133,.15);
+  --text:#ffffff;
+  --muted:#c4b5fd;
+  --subtext:#9ca3af;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh}
+body{
+  background:radial-gradient(circle at 50% 0%,#28134d 0%,var(--bg-mid) 45%,var(--bg-dark) 100%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  line-height:1.5;
+}
+button{font:inherit;cursor:pointer;border:0}
+
+.container{
+  width:min(100%,480px);
+  margin:0 auto;
+  padding:16px 14px 36px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+/* البطاقة الذهبية الرئيسية المطابقة للتصميم */
+.vip-card{
+  background:linear-gradient(180deg,rgba(29,16,56,.96) 0%,rgba(20,10,40,.98) 100%);
+  border:1.5px solid var(--gold-border);
+  border-radius:24px;
+  padding:18px 16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ترويسة الشعار */
+.hero-header{
+  text-align:center;
+  padding:20px 16px 18px;
+  position:relative;
+}
+.logo-frame{
+  width:72px;
+  height:72px;
+  margin:0 auto 12px;
+  border-radius:18px;
+  border:2px solid var(--gold);
+  background:#120824;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  box-shadow:0 0 24px rgba(245,166,35,.32);
+}
+.logo-frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.brand-name{
+  margin:0;
+  font-size:24px;
+  font-weight:900;
+  letter-spacing:.3px;
+  color:#fff;
+}
+.brand-desc{
+  margin:4px 0 12px;
+  font-size:12.5px;
+  color:var(--muted);
+}
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  background:var(--green-soft);
+  border:1px solid rgba(16,185,129,.45);
+  color:#6ee7b7;
+}
+.live-pill.offline{
+  background:var(--rose-soft);
+  border-color:rgba(251,113,133,.45);
+  color:#fda4af;
+}
+.pulse-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 10px var(--green);
+  animation:pulse 1.6s infinite;
+}
+.live-pill.offline .pulse-dot{
+  background:var(--rose);
+  box-shadow:0 0 10px var(--rose);
+  animation:none;
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.45;transform:scale(.85)}
+}
+
+/* شريط التنبيهات العام */
+.notice-banner{
+  display:none;
+  padding:12px 14px;
+  border-radius:16px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-border);
+  color:#fde68a;
+  font-size:13px;
+  font-weight:800;
+  text-align:center;
+}
+.notice-banner.show{display:block}
+
+/* بطاقة الجولة والعداد */
+.round-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:14px;
+}
+.round-badge{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+  padding:6px 12px;
+  border-radius:12px;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:700;
+}
+.round-badge strong{
+  color:var(--gold-bright);
+  font-size:16px;
+  font-family:monospace;
+  margin-right:4px;
+}
+.round-time-label{
+  font-size:12px;
+  color:var(--subtext);
+}
+
+/* شريط حالة الجولة (بدأت / أوشكت / انتهت) */
+.phase-box{
+  border-radius:16px;
+  padding:11px 12px;
+  text-align:center;
+  margin-bottom:14px;
+  background:var(--green-soft);
+  border:1px solid rgba(16,185,129,.4);
+  transition:all .25s ease;
+}
+.phase-title{
+  font-size:14.5px;
+  font-weight:900;
+  color:#6ee7b7;
+}
+.phase-sub{
+  font-size:11.5px;
+  color:#d1fae5;
+  margin-top:2px;
+  opacity:.9;
+}
+.phase-box.warning{
+  background:var(--gold-soft);
+  border-color:rgba(245,166,35,.5);
+}
+.phase-box.warning .phase-title{color:var(--gold-bright)}
+.phase-box.warning .phase-sub{color:#fef3c7}
+
+.phase-box.ended{
+  background:var(--rose-soft);
+  border-color:rgba(251,113,133,.5);
+}
+.phase-box.ended .phase-title{color:#fda4af}
+.phase-box.ended .phase-sub{color:#ffe4e6}
+
+/* العداد الرقمي */
+.countdown-area{
+  text-align:center;
+  padding:4px 0 10px;
+}
+.countdown-digits{
+  font-size:48px;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+  letter-spacing:1px;
+  color:#fff;
+  text-shadow:0 4px 20px rgba(245,166,35,.25);
+  line-height:1.05;
+}
+.countdown-caption{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.bar-bg{
+  width:100%;
+  max-width:260px;
+  height:6px;
+  margin:10px auto 0;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.bar-fill{
+  height:100%;
+  width:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+  transition:width .3s linear;
+}
+
+/* شريط إعلان الفاكهة الفائزة فور انتهاء الجولة */
+.winner-flash{
+  display:none;
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:linear-gradient(90deg,rgba(245,166,35,.2),rgba(16,185,129,.2));
+  border:1px solid var(--gold);
+  text-align:center;
+  font-size:14px;
+  font-weight:900;
+  color:#fff;
+  animation:popIn .3s ease;
+}
+.winner-flash.show{display:block}
+@keyframes popIn{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* بطاقة التوقعات */
+.card-title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.card-title{
+  margin:0;
+  font-size:16px;
+  font-weight:900;
+  color:#fff;
+}
+.gold-pill{
+  font-size:11px;
+  font-weight:800;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--gold-soft);
+  border:1px solid var(--gold-border);
+  color:var(--gold-bright);
+}
+
+.pred-section{
+  background:var(--card-inner);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:12px 10px;
+}
+.pred-section + .pred-section{
+  margin-top:12px;
+  border-color:rgba(245,166,35,.32);
+}
+.pred-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:0 4px 10px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--muted);
+}
+.pred-section + .pred-section .pred-head{color:var(--gold-bright)}
+.pred-head span:last-child{
+  font-size:11px;
+  color:var(--subtext);
+  font-weight:700;
+}
+
+.fruits-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.fruits-grid.two-cols{
+  grid-template-columns:repeat(2,1fr);
+}
+.fruit-item{
+  background:rgba(15,7,29,.75);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;
+  padding:10px 6px;
+  text-align:center;
+}
+.pred-section + .pred-section .fruit-item{
+  border-color:rgba(245,166,35,.3);
+}
+.fruit-emoji{
+  font-size:34px;
+  line-height:1.15;
+  display:block;
+}
+.fruit-title{
+  display:block;
+  font-size:13.5px;
+  font-weight:900;
+  margin-top:5px;
+  color:#fff;
+}
+.fruit-rate{
+  display:inline-block;
+  margin-top:5px;
+  padding:2px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  background:rgba(196,181,253,.14);
+  color:var(--muted);
+}
+.pred-section + .pred-section .fruit-rate{
+  background:var(--gold-soft);
+  color:var(--gold-bright);
+}
+
+/* شريط آخر 5 نتائج + سجل الجولات */
+.recent-strip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:var(--card-inner);
+  border:1px solid rgba(255,255,255,.07);
+  margin-bottom:12px;
+}
+.recent-strip span{
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--muted);
+}
+.recent-emojis{
+  display:flex;
+  gap:6px;
+}
+.recent-chip{
+  width:32px;
+  height:32px;
+  border-radius:10px;
+  background:rgba(15,7,29,.85);
+  border:1px solid rgba(245,166,35,.28);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+}
+
+.accuracy-bar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+.acc-box{
+  background:var(--card-inner);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;
+  padding:10px;
+  text-align:center;
+}
+.acc-label{font-size:11.5px;color:var(--muted);font-weight:700}
+.acc-num{font-size:21px;font-weight:900;color:var(--gold-bright);margin:2px 0}
+.acc-sub{font-size:11px;color:var(--subtext)}
+
+.rounds-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.round-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  border-radius:14px;
+  background:var(--card-inner);
+  border:1px solid rgba(255,255,255,.07);
+  font-size:13.5px;
+}
+.r-num{
+  font-family:monospace;
+  font-size:13px;
+  color:var(--muted);
+  font-weight:800;
+}
+.r-fruit{
+  font-weight:900;
+  color:#fff;
+}
+.r-tag{
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+}
+.r-tag.win{background:var(--green-soft);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+.r-tag.miss{background:var(--rose-soft);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
+.r-tag.prev{background:rgba(255,255,255,.06);color:var(--subtext)}
+
+/* الزر الذهبي المطابق للصورة */
+.gold-btn{
+  width:100%;
+  margin-top:12px;
+  padding:13px 16px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+  color:#170a2c;
+  font-size:14px;
+  font-weight:900;
+  box-shadow:0 6px 18px rgba(245,166,35,.3);
+  transition:transform .15s ease;
+}
+.gold-btn:active{transform:scale(.98)}
+
+/* التذييل */
+.footer{
+  text-align:center;
+  font-size:11.5px;
+  color:var(--subtext);
+  line-height:1.7;
+  padding:4px 8px 0;
+}
+.footer strong{color:var(--gold-bright)}
+
+/* نافذة السجل الكامل */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(8,3,18,.86);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  z-index:50;
+  backdrop-filter:blur(6px);
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(100%,450px);
+  max-height:82vh;
+  overflow:auto;
+  background:var(--card-bg);
+  border:1.5px solid var(--gold-border);
+  border-radius:22px;
+  padding:16px;
+}
+.modal-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+.modal-head h3{margin:0;font-size:16px;color:#fff}
+.close-modal{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  padding:6px 12px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
+}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="top">
- <div class="brand"><div class="brain">♧</div><div><h1>NEXUS <span>AI1</span></h1><small>FAWAKIHAI • أداة تحليل مستقلة بالذكاء الاصطناعي</small></div></div>
- <div class="top-actions"><div class="connection off" id="connection"><i class="dot"></i><span id="connectionText">بانتظار الاتصال</span></div><button class="gear" id="settingsBtn" aria-label="الإعدادات">⚙</button></div>
-</header>
+<main class="container">
 
-<div class="banner" id="globalBanner"></div>
+  <!-- 1. بطاقة الشعار والعنوان -->
+  <section class="vip-card hero-header">
+    <div class="logo-frame">
+      <img src="logo.jpg" alt="fawakihAI" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg style="display:none" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+    <h1 class="brand-name">fawakihAI</h1>
+    <p class="brand-desc">أداة تحليل مستقلة بالذكاء الاصطناعي والخوارزميات</p>
+    <div class="live-pill offline" id="connPill">
+      <span class="pulse-dot"></span>
+      <span id="connLabel">جاري الاتصال المباشر...</span>
+    </div>
+  </section>
 
-<section class="section live">
- <div class="live-side"><div class="label">▥ رقم الجولة</div><div class="round-num" id="roundNo">----</div></div>
- <div class="live-side"><div class="state" id="roundState">● بانتظار البيانات</div><div class="timer" id="timer">00:00:--</div><div class="subtle">الوقت المتبقي</div></div>
- <div class="live-side"><div class="previous-title">🎁 نتائج الجولة السابقة</div><div class="fruit-line" id="previousFruits">🍊 🍋 🍇 🍒 🍉</div></div>
-</section>
+  <!-- إعلان اختياري يظهر فقط إذا أرسلته من الإدارة -->
+  <div class="notice-banner" id="noticeBanner"></div>
 
-<section class="section">
- <div class="engine-head"><div class="engine-name"><div class="ai-mark">ϟ AI1</div><div><h2>محرك التحليل الذكي</h2><small>14-Layer Analysis Engine</small></div></div><span class="tag">▦ تحليل متقدم بـ 14 طبقة</span></div>
- <div class="predictions">
-  <div class="pred-box"><div class="pred-title">🍃 توقعات الفواكه الصغيرة</div><div class="pred-sub">3 اختيارات دقيقة · SMALL (5x)</div><div class="fruit-cards" id="smallPred"></div></div>
-  <div class="pred-box big"><div class="pred-title">👑 توقعات الفواكه الكبيرة</div><div class="pred-sub">2 اختيارات قوية · BIG (10x-45x)</div><div class="fruit-cards" id="bigPred"></div></div>
- </div>
- <div class="controls">
-  <div class="toggle-wrap"><button class="switch on" id="invertSwitch" aria-label="تفعيل وضع الانعكاس"><i></i></button><div><b>وضع الانعكاس</b><div class="subtle">تفعيل عكس التوقعات</div></div></div>
-  <button class="action locked" id="lockBtn">🔒 تثبيت تلقائي للجولة</button>
- </div>
-</section>
+  <!-- 2. بطاقة الجولة الحالية والعداد وحالة البداية والنهاية -->
+  <section class="vip-card">
+    <div class="round-header">
+      <div class="round-badge">رقم الجولة <strong id="roundNumber">#----</strong></div>
+      <div class="round-time-label" id="syncClock">--:--:--</div>
+    </div>
 
-<section class="section compare">
- <h2 class="section-title">🏆 مقارنة النتائج</h2>
- <div class="compare-grid">
-  <div class="compare-item"><div class="compare-label">👑 الفواكه الكبيرة</div><div class="percent green" id="bigAccuracy">—%</div><div class="subtle" id="bigHits">0 من 0</div></div>
-  <div class="compare-item"><div class="compare-label">🍃 الفواكه الصغيرة</div><div class="percent" id="smallAccuracy">—%</div><div class="subtle" id="smallHits">0 من 0</div></div>
- </div>
-</section>
+    <div class="phase-box" id="phaseBox">
+      <div class="phase-title" id="phaseTitle">بانتظار بدء الجولة...</div>
+      <div class="phase-sub" id="phaseSub">يتم جلب توقيت الجولة مباشرة</div>
+    </div>
 
-<section class="section monitor">
- <h2 class="section-title">〰 المراقب المباشر</h2>
- <div class="monitor-grid">
-  <div class="monitor-cell"><span class="subtle">آخر تحديث</span><b id="lastUpdate">—</b></div>
-  <div class="monitor-cell"><span class="subtle">قراءة البيانات</span><b id="readRound">—</b></div>
-  <div class="monitor-cell"><span class="subtle">حالة الخادم</span><b class="stable" id="serverState">بانتظار الاتصال</b></div>
- </div>
- <div class="stable" style="text-align:center;margin-top:12px;font-weight:800">◆ نظام تحليل وخوارزميات مستقلة في الوقت الفعلي</div>
-</section>
+    <div class="countdown-area">
+      <div class="countdown-digits" id="timerDisplay">00:--</div>
+      <div class="countdown-caption">الوقت المتبقي في الجولة</div>
+      <div class="bar-bg"><div class="bar-fill" id="progressFill"></div></div>
+    </div>
 
-<section class="section history">
- <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="section-title">◴ الجولات السابقة</h2><button class="action secondary" id="allHistoryBtn">عرض الكل ›</button></div>
- <div id="historyList"><div class="history-row"><span>لا توجد نتائج بعد</span><span></span><span class="muted">بانتظار البيانات</span></div></div>
-</section>
+    <div class="winner-flash" id="winnerFlash"></div>
+  </section>
 
-<footer class="footer"><div class="footer-brand">♧ NEXUS <span>AI1</span> • FAWAKIHAI<div class="muted">أداة تحليل مستقلة غير تابعة رسمياً لشركة يلا</div></div><span class="tag">LIVE STREAM</span></footer>
+  <!-- 3. بطاقة التوقعات الذكية للجولة -->
+  <section class="vip-card">
+    <div class="card-title-row">
+      <h2 class="card-title">توقعات الجولة الحالية</h2>
+      <span class="gold-pill" id="lockStatus">مثبّت للجولة</span>
+    </div>
+
+    <div class="pred-section">
+      <div class="pred-head">
+        <span>🍃 الفواكه الصغيرة (3 خيارات)</span>
+        <span>مضاعف 5x</span>
+      </div>
+      <div class="fruits-grid" id="smallGrid"></div>
+    </div>
+
+    <div class="pred-section">
+      <div class="pred-head">
+        <span>👑 الفواكه الكبيرة (خياران)</span>
+        <span>10x – 45x</span>
+      </div>
+      <div class="fruits-grid two-cols" id="bigGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. بطاقة النتائج السابقة ونسبة النجاح -->
+  <section class="vip-card">
+    <div class="card-title-row">
+      <h2 class="card-title">نتائج الجولات السابقة</h2>
+      <span class="gold-pill">مباشر</span>
+    </div>
+
+    <div class="recent-strip">
+      <span>آخر 5 نتائج:</span>
+      <div class="recent-emojis" id="lastFiveBox">
+        <div class="recent-chip">—</div>
+        <div class="recent-chip">—</div>
+        <div class="recent-chip">—</div>
+        <div class="recent-chip">—</div>
+        <div class="recent-chip">—</div>
+      </div>
+    </div>
+
+    <div class="accuracy-bar">
+      <div class="acc-box">
+        <div class="acc-label">نجاح الكبيرة</div>
+        <div class="acc-num" id="bigRate">—%</div>
+        <div class="acc-sub" id="bigCount">0 من 0</div>
+      </div>
+      <div class="acc-box">
+        <div class="acc-label">نجاح الصغيرة</div>
+        <div class="acc-num" id="smallRate">—%</div>
+        <div class="acc-sub" id="smallCount">0 من 0</div>
+      </div>
+    </div>
+
+    <div class="rounds-list" id="recentRoundsList">
+      <div class="round-row"><span class="r-num">بانتظار وصول نتائج الجولات...</span></div>
+    </div>
+
+    <button class="gold-btn" id="openHistoryBtn">عرض سجل الجولات الكامل</button>
+  </section>
+
+  <footer class="footer">
+    <strong>fawakihAI</strong> • أداة تحليل مستقلة غير تابعة رسمياً لشركة يلا<br>
+    تعمل بالذكاء الاصطناعي وخوارزميات خاصة بدون تلاعب بتطبيقات ثانية
+  </footer>
+
 </main>
 
-<div class="modal" id="settingsModal"><div class="dialog"><div class="dialog-head"><h3>⚙ إعدادات محرك NEXUS AI1</h3><button class="close" data-close>إغلاق</button></div><p class="muted">الطبقات الأربع عشرة المستخدمة في التحليل وتقييم الأوزان الذاتي.</p><div id="layerList"></div><hr style="border-color:#39215d"><div class="btn-row"><button class="action secondary" id="resetMemory">تصفير الذاكرة المحلية</button><button class="action secondary" id="manualTrain">معايرة الأوزان</button></div><p class="muted warn">التوقعات احتمالية مبنية على تحليل السجل الإحصائي.</p></div></div>
-<div class="modal" id="historyModal"><div class="dialog"><div class="dialog-head"><h3>سجل الجولات الكامل</h3><button class="close" data-close>إغلاق</button></div><div id="fullHistory"></div></div></div>
+<!-- نافذة سجل الجولات الكامل -->
+<div class="modal" id="historyModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>سجل الجولات السابقة</h3>
+      <button class="close-modal" id="closeHistoryBtn">إغلاق</button>
+    </div>
+    <div class="rounds-list" id="fullRoundsList"></div>
+  </div>
+</div>
 
 <script>
 'use strict';
-const FIREBASE_URL='https://yalla-life-default-rtdb.firebaseio.com/fawakih_live.json';
-const FRUITS={
- 1:{name:'برتقال',emoji:'🍊',group:'SMALL',multi:'5x'},
- 2:{name:'ليمون',emoji:'🍋',group:'SMALL',multi:'5x'},
- 3:{name:'عنب',emoji:'🍇',group:'SMALL',multi:'5x'},
- 4:{name:'كرز',emoji:'🍒',group:'BIG',multi:'45x'},
- 5:{name:'تفاح',emoji:'🍎',group:'SMALL',multi:'5x'},
- 6:{name:'بطيخ',emoji:'🍉',group:'BIG',multi:'25x'},
- 7:{name:'مانجو',emoji:'🥭',group:'BIG',multi:'15x'},
- 8:{name:'فراولة',emoji:'🍓',group:'BIG',multi:'10x'}
+
+const STREAM_ENDPOINT = 'https://yalla-life-default-rtdb.firebaseio.com/fawakih_live.json';
+
+const FRUITS = {
+  1: { name: 'برتقال', emoji: '🍊', group: 'SMALL', multi: '5x' },
+  2: { name: 'ليمون',  emoji: '🍋', group: 'SMALL', multi: '5x' },
+  3: { name: 'عنب',    emoji: '🍇', group: 'SMALL', multi: '5x' },
+  4: { name: 'كرز',    emoji: '🍒', group: 'BIG',   multi: '45x' },
+  5: { name: 'تفاح',   emoji: '🍎', group: 'SMALL', multi: '5x' },
+  6: { name: 'بطيخ',   emoji: '🍉', group: 'BIG',   multi: '25x' },
+  7: { name: 'مانجو',  emoji: '🥭', group: 'BIG',   multi: '15x' },
+  8: { name: 'فراولة', emoji: '🍓', group: 'BIG',   multi: '10x' }
 };
-const LAYERS=[
- ['frequency',.08],['recency',.12],['markov1',.10],['markov2',.06],
- ['coverage',.08],['gap',.10],['cooccurrence',.05],['volatility',.05],
- ['streak',.05],['bayesian',.06],['repeatTendency',.15],['loopCycle',.10],
- ['selfWeighting',.00],['hourMomentum',.00]
+
+const WEIGHTS = [
+  ['frequency', 0.08], ['recency', 0.12], ['markov1', 0.10], ['markov2', 0.06],
+  ['coverage', 0.08],  ['gap', 0.10],     ['cooccurrence', 0.05], ['volatility', 0.05],
+  ['streak', 0.05],    ['bayesian', 0.06], ['repeatTendency', 0.15], ['loopCycle', 0.10],
+  ['selfWeighting', 0.00], ['hourMomentum', 0.00]
 ];
-const $=id=>document.getElementById(id);
-const smallIds=[1,2,3,5],bigIds=[4,6,7,8];
 
-let live=null,history=[],manualHold=false,invert=true,prediction=null;
-let lockedRound=null,lastRound=null,bootedHistory=false;
-let seconds=0,lastServerSecond=null,lastTick=Date.now();
-let layerScores={},trained=0,smallStats={hits:0,total:0},bigStats={hits:0,total:0};
-let previousBigPair='',lastResetTs=0;
+const SMALL_IDS = [1, 2, 3, 5];
+const BIG_IDS   = [4, 6, 7, 8];
+const $ = id => document.getElementById(id);
 
-function modal(id,show=true){$(id).classList.toggle('show',show)}
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))));
-document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
-function fruitObj(id){return FRUITS[Number(id)]||null}
+let liveData = null;
+let roundsHistory = [];
+let currentPrediction = null;
+let lockedRoundId = null;
+let lastSeenRoundId = null;
+let initializedHistory = false;
 
-function normalizeResults(items){
- if(!Array.isArray(items))return[];
- return items.map(x=>({
-  round:String(x.bureauNo??x.id??''),
-  id:Number(x.fruitId??x.fruit_id??x.id??0)
- })).filter(x=>x.round&&fruitObj(x.id)).sort((a,b)=>Number(a.round)-Number(b.round));
+let remainingSec = 0;
+let roundDurationSec = 30;
+let lastServerSec = null;
+let lastTickMs = Date.now();
+
+let adaptiveWeights = {};
+let smallScore = { hits: 0, total: 0 };
+let bigScore   = { hits: 0, total: 0 };
+let prevBigKey = '';
+let lastResetSignal = 0;
+let flashTimeout = null;
+
+function getFruit(id) {
+  return FRUITS[Number(id)] || null;
 }
 
-function getHistoryIds(){return history.map(x=>x.id)}
-function counts(ids){const c={};for(const id of ids)c[id]=(c[id]||0)+1;return c}
+function parseItems(items) {
+  if (!Array.isArray(items)) return [];
+  return items
+    .map(item => ({
+      round: String(item.bureauNo ?? item.id ?? ''),
+      id: Number(item.fruitId ?? item.fruit_id ?? item.id ?? 0)
+    }))
+    .filter(x => x.round && getFruit(x.id))
+    .sort((a, b) => Number(a.round) - Number(b.round));
+}
 
-function scoreLayers(ids){
- const scores=Object.fromEntries([...smallIds,...bigIds].map(id=>[id,{}]));
- const n=ids.length,freq=counts(ids),recent=ids.slice(-12),recentCount=counts(recent),last=ids[n-1];
- const hour=new Date().getHours();
- const hourIds=JSON.parse(localStorage.getItem('nexus_hour_'+hour)||'[]');
- const last4=ids.slice(-4);
- for(const id of [...smallIds,...bigIds]){
-  const f=FRUITS[id],gap=ids.lastIndexOf(id)<0?n:n-1-ids.lastIndexOf(id);
-  const transition=last?ids.slice(0,-1).reduce((a,v,i)=>(v===last&&ids[i+1]===id?a+1:a),0):0;
-  const pair=ids.slice(0,-2).reduce((a,v,i)=>a+(v===last&&ids[i+2]===id?1:0),0);
-  const co=ids.reduce((a,v,i)=>a+(v===id&&ids[i+1]===last?1:0),0);
-  const sameGroup=last&&FRUITS[last].group===f.group?1:0;
-  const alternating=last4.length>=3&&last4.every((v,i)=>i===0||FRUITS[v].group!==FRUITS[last4[i-1]].group)?1:0;
-  scores[id]={
-   frequency:(freq[id]||0)/(n||1),
-   recency:(recentCount[id]||0)/(recent.length||1),
-   markov1:transition/(ids.slice(0,-1).filter(v=>v===last).length||1),
-   markov2:pair/(ids.slice(0,-2).filter(v=>v===last).length||1),
-   coverage:1/((freq[id]||0)+1),
-   gap:Math.min(gap,30)/30,
-   cooccurrence:co/(n||1),
-   volatility:Math.abs((freq[id]||0)/(n||1)-.125),
-   streak:last===id?1:0,
-   bayesian:((freq[id]||0)+1)/(n+8),
-   repeatTendency:last===id?.8:.2,
-   loopCycle:((gap%8)+1)/8,
-   selfWeighting:Number(layerScores[id]||0.5),
-   hourMomentum:(hourIds.filter(v=>v===id).length+1)/(hourIds.length+8)+sameGroup*.025+alternating*.025
+function buildFeatureScores(ids) {
+  const scores = Object.fromEntries([...SMALL_IDS, ...BIG_IDS].map(id => [id, {}]));
+  const totalCount = ids.length;
+  const freq = {};
+  for (const id of ids) freq[id] = (freq[id] || 0) + 1;
+
+  const recent12 = ids.slice(-12);
+  const recentFreq = {};
+  for (const id of recent12) recentFreq[id] = (recentFreq[id] || 0) + 1;
+
+  const lastId = ids[totalCount - 1];
+  const hour = new Date().getHours();
+  const hourSeries = JSON.parse(localStorage.getItem('fawakih_hr_' + hour) || '[]');
+  const last4 = ids.slice(-4);
+
+  for (const id of [...SMALL_IDS, ...BIG_IDS]) {
+    const f = FRUITS[id];
+    const lastIdx = ids.lastIndexOf(id);
+    const gap = lastIdx < 0 ? totalCount : totalCount - 1 - lastIdx;
+
+    const trans1 = lastId ? ids.slice(0, -1).reduce((acc, v, i) => (v === lastId && ids[i + 1] === id ? acc + 1 : acc), 0) : 0;
+    const trans2 = lastId ? ids.slice(0, -2).reduce((acc, v, i) => (v === lastId && ids[i + 2] === id ? acc + 1 : acc), 0) : 0;
+    const coOcc  = ids.reduce((acc, v, i) => (v === id && ids[i + 1] === lastId ? acc + 1 : acc), 0);
+
+    const sameGrp = lastId && FRUITS[lastId].group === f.group ? 1 : 0;
+    const altGrp  = last4.length >= 3 && last4.every((v, i) => i === 0 || FRUITS[v].group !== FRUITS[last4[i - 1]].group) ? 1 : 0;
+
+    scores[id] = {
+      frequency: (freq[id] || 0) / (totalCount || 1),
+      recency: (recentFreq[id] || 0) / (recent12.length || 1),
+      markov1: trans1 / (ids.slice(0, -1).filter(v => v === lastId).length || 1),
+      markov2: trans2 / (ids.slice(0, -2).filter(v => v === lastId).length || 1),
+      coverage: 1 / ((freq[id] || 0) + 1),
+      gap: Math.min(gap, 30) / 30,
+      cooccurrence: coOcc / (totalCount || 1),
+      volatility: Math.abs((freq[id] || 0) / (totalCount || 1) - 0.125),
+      streak: lastId === id ? 1 : 0,
+      bayesian: ((freq[id] || 0) + 1) / (totalCount + 8),
+      repeatTendency: lastId === id ? 0.8 : 0.2,
+      loopCycle: ((gap % 8) + 1) / 8,
+      selfWeighting: Number(adaptiveWeights[id] || 0.5),
+      hourMomentum: (hourSeries.filter(v => v === id).length + 1) / (hourSeries.length + 8) + sameGrp * 0.025 + altGrp * 0.025
+    };
+  }
+  return scores;
+}
+
+function generatePrediction() {
+  const ids = roundsHistory.map(x => x.id);
+  const featureMatrix = buildFeatureScores(ids);
+  const rawTotals = {};
+
+  for (const id of [...SMALL_IDS, ...BIG_IDS]) {
+    let sum = 0;
+    let wSum = 0;
+    for (const [key, baseW] of WEIGHTS) {
+      const w = (key === 'selfWeighting' || key === 'hourMomentum') ? 1 / 14 : baseW;
+      const mult = adaptiveWeights[key] ?? 1;
+      sum += (featureMatrix[id][key] || 0) * w * mult;
+      wSum += w * mult;
+    }
+    const baseScore = sum / (wSum || 1);
+    rawTotals[id] = Math.max(0.01, 1 - baseScore);
+  }
+
+  const smallPick = [...SMALL_IDS].sort((a, b) => rawTotals[b] - rawTotals[a]).slice(0, 3);
+  const rotIdx = Number(localStorage.getItem('fawakih_rot') || 0) % 4;
+  const mustInclude = SMALL_IDS[rotIdx];
+  if (!smallPick.includes(mustInclude)) smallPick[2] = mustInclude;
+  localStorage.setItem('fawakih_rot', String((rotIdx + 1) % 4));
+
+  const bigPick = [...BIG_IDS].sort((a, b) => rawTotals[b] - rawTotals[a]).slice(0, 2);
+  if (bigPick.join(',') === prevBigKey) {
+    const altBig = [...BIG_IDS].filter(x => !bigPick.includes(x)).sort((a, b) => rawTotals[b] - rawTotals[a])[0];
+    if (altBig) bigPick[1] = altBig;
+  }
+  prevBigKey = bigPick.join(',');
+
+  const smTotal = smallPick.reduce((a, id) => a + rawTotals[id], 0) || 1;
+  const bgTotal = bigPick.reduce((a, id) => a + rawTotals[id], 0) || 1;
+  const confidence = {};
+
+  for (const id of SMALL_IDS) confidence[id] = Math.round(Math.max(18, Math.min(94, (rawTotals[id] / smTotal) * 100)));
+  for (const id of BIG_IDS)   confidence[id] = Math.round(Math.max(18, Math.min(94, (rawTotals[id] / bgTotal) * 100)));
+
+  return { small: smallPick, big: bigPick, confidence };
+}
+
+function drawPredictions() {
+  if (!currentPrediction) currentPrediction = generatePrediction();
+
+  const renderGroup = (ids, containerId) => {
+    $(containerId).innerHTML = ids.map(id => {
+      const f = FRUITS[id];
+      return `
+        <div class="fruit-item">
+          <span class="fruit-emoji">${f.emoji}</span>
+          <span class="fruit-title">${f.name}</span>
+          <span class="fruit-rate">${currentPrediction.confidence[id]}% · ${f.multi}</span>
+        </div>`;
+    }).join('');
   };
- }
- return scores;
+
+  renderGroup(currentPrediction.small, 'smallGrid');
+  renderGroup(currentPrediction.big, 'bigGrid');
 }
 
-function computePrediction(){
- const ids=getHistoryIds(),scores=scoreLayers(ids);
- const totals={};
- for(const id of [...smallIds,...bigIds]){
-  let total=0,ws=0;
-  for(const [name,w] of LAYERS){
-   const adjusted=(name==='selfWeighting'||name==='hourMomentum')?1/14:w;
-   const learned=layerScores[name]??1;
-   total+=(scores[id][name]||0)*adjusted*learned;
-   ws+=adjusted*learned;
+function refreshAccuracyUI() {
+  $('smallRate').textContent = smallScore.total ? Math.round((100 * smallScore.hits) / smallScore.total) + '%' : '—%';
+  $('smallCount').textContent = `${smallScore.hits} من ${smallScore.total}`;
+  $('bigRate').textContent = bigScore.total ? Math.round((100 * bigScore.hits) / bigScore.total) + '%' : '—%';
+  $('bigCount').textContent = `${bigScore.hits} من ${bigScore.total}`;
+}
+
+function refreshHistoryUI() {
+  const recent5 = roundsHistory.slice(-5).reverse();
+
+  $('recentRoundsList').innerHTML = recent5.length
+    ? recent5.map(r => {
+        const f = getFruit(r.id);
+        const badge = r.evaluated
+          ? `<span class="r-tag ${r.match ? 'win' : 'miss'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
+          : `<span class="r-tag prev">نتيجة سابقة</span>`;
+        return `
+          <div class="round-row">
+            <span class="r-num">#${r.round}</span>
+            <span class="r-fruit">${f.emoji} ${f.name}</span>
+            ${badge}
+          </div>`;
+      }).join('')
+    : '<div class="round-row"><span class="r-num">بانتظار وصول نتائج الجولات...</span></div>';
+
+  $('fullRoundsList').innerHTML = roundsHistory.slice().reverse().map(r => {
+    const f = getFruit(r.id);
+    const badge = r.evaluated
+      ? `<span class="r-tag ${r.match ? 'win' : 'miss'}">${r.match ? 'مطابقة ✓' : 'لم تطابق'}</span>`
+      : `<span class="r-tag prev">نتيجة سابقة</span>`;
+    return `
+      <div class="round-row">
+        <span class="r-num">#${r.round}</span>
+        <span class="r-fruit">${f.emoji} ${f.name}</span>
+        ${badge}
+      </div>`;
+  }).join('') || '<div class="round-row"><span class="r-num">لا يوجد سجل محفوظ بعد.</span></div>';
+}
+
+function showWinnerNotice(roundNo, fruitObj) {
+  const el = $('winnerFlash');
+  el.textContent = `🏆 انتهت الجولة #${roundNo} — الفاكهة الفائزة: ${fruitObj.emoji} ${fruitObj.name} (${fruitObj.multi})`;
+  el.classList.add('show');
+  if (flashTimeout) clearTimeout(flashTimeout);
+  flashTimeout = setTimeout(() => {
+    el.classList.remove('show');
+  }, 4500);
+}
+
+function processIncomingResults(items) {
+  const parsed = parseItems(items);
+  if (!parsed.length) return;
+
+  if (!initializedHistory && roundsHistory.length === 0) {
+    for (const item of parsed) {
+      roundsHistory.push({ ...item, key: `${item.round}:${item.id}`, match: false, evaluated: false });
+    }
+    initializedHistory = true;
+    localStorage.setItem('fawakih_hist_v2', JSON.stringify(roundsHistory.slice(-80)));
+    refreshHistoryUI();
+    return;
   }
-  let raw=total/(ws||1);
-  if(invert)raw=Math.max(0.01,1-raw);
-  totals[id]=raw;
- }
- let small=[...smallIds].sort((a,b)=>totals[b]-totals[a]).slice(0,3);
- const rotation=Number(localStorage.getItem('nexus_small_rotation')||0)%4;
- const required=smallIds[rotation];
- if(!small.includes(required))small[2]=required;
- localStorage.setItem('nexus_small_rotation',String((rotation+1)%4));
 
- let big=[...bigIds].sort((a,b)=>totals[b]-totals[a]).slice(0,2);
- if(big.join(',')===previousBigPair){
-  const alt=[...bigIds].filter(x=>!big.includes(x)).sort((a,b)=>totals[b]-totals[a])[0];
-  if(alt)big[1]=alt;
- }
- previousBigPair=big.join(',');
+  let updated = false;
+  let latestWin = null;
 
- const sumSm=small.reduce((a,id)=>a+totals[id],0)||1;
- const sumBg=big.reduce((a,id)=>a+totals[id],0)||1;
- const conf={};
- for(const id of smallIds)conf[id]=Math.round(Math.max(15,Math.min(95,(totals[id]/sumSm)*100)));
- for(const id of bigIds)conf[id]=Math.round(Math.max(15,Math.min(95,(totals[id]/sumBg)*100)));
- return {small,big,confidence:conf};
-}
+  for (const item of parsed) {
+    const key = `${item.round}:${item.id}`;
+    if (roundsHistory.some(x => x.key === key)) continue;
 
-function renderPredictions(){
- if(!prediction)prediction=computePrediction();
- const draw=(ids,target)=>{
-  $(target).innerHTML=ids.map(id=>{
-   const f=FRUITS[id];
-   return `<div class="fruit-card"><div class="fruit-image">${f.emoji}</div><span class="fruit-name">${f.name}</span><div class="fruit-confidence">${prediction.confidence[id]}% · ${f.multi}</div></div>`;
-  }).join('');
- };
- draw(prediction.small,'smallPred');
- draw(prediction.big,'bigPred');
-}
+    const f = getFruit(item.id);
+    if (!f) continue;
 
-function updateStats(){
- $('smallAccuracy').textContent=smallStats.total?Math.round(100*smallStats.hits/smallStats.total)+'%':'—%';
- $('smallHits').textContent=`${smallStats.hits} من ${smallStats.total}`;
- $('bigAccuracy').textContent=bigStats.total?Math.round(100*bigStats.hits/bigStats.total)+'%':'—%';
- $('bigHits').textContent=`${bigStats.hits} من ${bigStats.total}`;
-}
+    let match = false;
+    let evaluated = false;
 
-function renderHistory(){
- const rows=history.slice(-5).reverse();
- $('historyList').innerHTML=rows.length?rows.map(r=>`
-  <div class="history-row">
-   <b>#${r.round}</b>
-   <span class="history-fruits">${fruitObj(r.id).emoji} ${fruitObj(r.id).name}</span>
-   ${r.evaluated
-     ? `<span class="result-badge ${r.match?'':'bad'}">${r.match?'ناجحة ✓':'غير ناجحة ✕'}</span>`
-     : `<span class="result-badge neutral">سجل سابق</span>`}
-  </div>`).join(''):'<div class="history-row"><span>لا توجد نتائج بعد</span><span></span><span class="muted">بانتظار البيانات</span></div>';
+    if (currentPrediction && String(lockedRoundId) === String(item.round)) {
+      evaluated = true;
+      const bucket = f.group === 'SMALL' ? 'small' : 'big';
+      match = currentPrediction[bucket].includes(item.id);
 
- $('fullHistory').innerHTML=history.slice().reverse().map(r=>`
-  <div class="history-row">
-   <b>#${r.round}</b>
-   <span>${fruitObj(r.id).emoji} ${fruitObj(r.id).name}</span>
-   ${r.evaluated
-     ? `<span class="result-badge ${r.match?'':'bad'}">${r.match?'مطابقة ✓':'غير مطابقة ✕'}</span>`
-     : `<span class="result-badge neutral">سابق</span>`}
-  </div>`).join('')||'<p class="muted">لا يوجد سجل محفوظ.</p>';
-}
+      if (bucket === 'small') {
+        smallScore.total++;
+        if (match) smallScore.hits++;
+      } else {
+        bigScore.total++;
+        if (match) bigScore.hits++;
+      }
 
-function checkNewResults(items){
- const normalized=normalizeResults(items);
- if(!normalized.length)return;
+      const chosen = [...currentPrediction.small, ...currentPrediction.big];
+      for (const [wName] of WEIGHTS) {
+        const cur = Number(adaptiveWeights[wName] ?? 1);
+        adaptiveWeights[wName] = Math.max(0.65, Math.min(1.35, cur + (chosen.includes(item.id) ? 0.008 : -0.002)));
+      }
+      localStorage.setItem('fawakih_weights_v2', JSON.stringify(adaptiveWeights));
+    }
 
- if(!bootedHistory&&history.length===0){
-  for(const res of normalized){
-   history.push({...res,key:res.round+':'+res.id,match:false,evaluated:false});
+    roundsHistory.push({ ...item, key, match, evaluated });
+    latestWin = { round: item.round, fruit: f };
+    updated = true;
+
+    const hr = new Date().getHours();
+    const hrKey = 'fawakih_hr_' + hr;
+    const arr = JSON.parse(localStorage.getItem(hrKey) || '[]');
+    arr.push(item.id);
+    localStorage.setItem(hrKey, JSON.stringify(arr.slice(-80)));
   }
-  bootedHistory=true;
-  localStorage.setItem('nexus_history',JSON.stringify(history.slice(-120)));
-  renderHistory();
-  return;
- }
 
- let changed=false;
- for(const result of normalized){
-  const key=result.round+':'+result.id;
-  if(history.some(x=>x.key===key))continue;
-  const f=FRUITS[result.id];if(!f)continue;
-  let match=false,evaluated=false;
-
-  if(prediction&&String(lockedRound)===String(result.round)){
-   evaluated=true;
-   const group=f.group==='SMALL'?'small':'big';
-   match=prediction[group].includes(result.id);
-   if(group==='small'){smallStats.total++;if(match)smallStats.hits++}
-   else{bigStats.total++;if(match)bigStats.hits++}
-   const all=[...prediction.small,...prediction.big];
-   for(const [name] of LAYERS){
-    const cur=Number(layerScores[name]??1);
-    layerScores[name]=Math.max(.65,Math.min(1.35,cur+(all.includes(result.id)?.008:-.002)));
-   }
-   trained++;
-   localStorage.setItem('nexus_layer_scores',JSON.stringify(layerScores));
-   localStorage.setItem('nexus_trained',String(trained));
+  if (updated) {
+    roundsHistory = roundsHistory.slice(-80);
+    localStorage.setItem('fawakih_hist_v2', JSON.stringify(roundsHistory));
+    localStorage.setItem('fawakih_acc_v2', JSON.stringify({ smallScore, bigScore }));
+    refreshAccuracyUI();
+    refreshHistoryUI();
+    if (latestWin) showWinnerNotice(latestWin.round, latestWin.fruit);
   }
-  history.push({...result,key,match,evaluated});
-  changed=true;
-  const hour=new Date().getHours(),hourKey='nexus_hour_'+hour;
-  const h=JSON.parse(localStorage.getItem(hourKey)||'[]');h.push(result.id);localStorage.setItem(hourKey,JSON.stringify(h.slice(-120)));
- }
- if(changed){
-  history=history.slice(-120);
-  localStorage.setItem('nexus_history',JSON.stringify(history));
-  localStorage.setItem('nexus_stats',JSON.stringify({smallStats,bigStats}));
-  updateStats();renderHistory();
- }
 }
 
-function updateLockButton(){
- $('lockBtn').classList.toggle('locked',manualHold);
- $('lockBtn').textContent=manualHold?'🔐 مثبت يدوياً (اضغط للفك)':'🔒 تثبيت تلقائي للجولة';
+function updatePhaseBanner(isDrawing, isPaused) {
+  const box = $('phaseBox');
+  const title = $('phaseTitle');
+  const sub = $('phaseSub');
+  box.classList.remove('warning', 'ended');
+
+  if (isPaused) {
+    box.classList.add('warning');
+    title.textContent = '⏸️ البث متوقف مؤقتاً';
+    sub.textContent = 'سيتم استئناف عرض الجولات بعد قليل';
+    $('lockStatus').textContent = 'متوقف';
+    return;
+  }
+
+  if (isDrawing || remainingSec <= 0) {
+    box.classList.add('ended');
+    title.textContent = '🎰 انتهت الجولة — جاري السحب الآن...';
+    sub.textContent = 'انتظر لحظات لإعلان النتيجة وبدء الجولة الجديدة';
+    $('lockStatus').textContent = 'جاري السحب';
+  } else if (remainingSec <= 6) {
+    box.classList.add('warning');
+    title.textContent = '⏳ أوشكت الجولة على الانتهاء';
+    sub.textContent = 'تم إغلاق التوقع لهذه الجولة، استعد للنتيجة';
+    $('lockStatus').textContent = 'مغلق للسحب';
+  } else {
+    title.textContent = '🟢 بدأت الجولة الآن — متاح للتوقع';
+    sub.textContent = 'التوقعات مثبتة لهذه الجولة حتى انتهاء العداد';
+    $('lockStatus').textContent = 'مثبّت للجولة';
+  }
 }
-$('lockBtn').addEventListener('click',()=>{manualHold=!manualHold;updateLockButton()});
-$('invertSwitch').addEventListener('click',()=>{
- $('invertSwitch').classList.toggle('on');
- invert=$('invertSwitch').classList.contains('on');
- if(!manualHold){prediction=computePrediction();renderPredictions()}
+
+function handleStreamPayload(data) {
+  if (!data || typeof data !== 'object') return;
+  liveData = data;
+
+  const now = Date.now();
+  const roundStr = String(data.currentNo ?? '');
+  const srvSec = Math.max(0, Number(data.startSecondNum) || 0);
+  const isDrawing = Boolean(data.isopenDraw);
+  const isPaused = data.status === 'PAUSED';
+
+  if (srvSec > roundDurationSec) roundDurationSec = srvSec;
+
+  if (roundStr !== String(lastSeenRoundId) || lastServerSec === null || (!isDrawing && Math.abs(srvSec - remainingSec) > 1.5)) {
+    remainingSec = srvSec;
+    lastTickMs = now;
+  }
+  lastServerSec = srvSec;
+  lastSeenRoundId = roundStr;
+
+  $('roundNumber').textContent = roundStr ? `#${roundStr}` : '#----';
+  $('syncClock').textContent = data.updatedTime || new Date().toLocaleTimeString('ar', { hour12: false });
+
+  const pill = $('connPill');
+  pill.classList.toggle('offline', !data.connected || isPaused);
+  $('connLabel').textContent = isPaused ? 'متوقف مؤقتاً' : (data.connected ? 'متصل مباشر' : 'بانتظار بدء البث');
+
+  const banner = $('noticeBanner');
+  if (data.banner_msg) {
+    banner.textContent = data.banner_msg;
+    banner.classList.add('show');
+  } else {
+    banner.classList.remove('show');
+  }
+
+  if (data.force_reset_ts && data.force_reset_ts !== lastResetSignal) {
+    if (lastResetSignal !== 0) clearLocalCache();
+    lastResetSignal = data.force_reset_ts;
+  }
+
+  updatePhaseBanner(isDrawing, isPaused);
+  processIncomingResults(data.FruitItem || []);
+
+  const prev5 = Array.isArray(data.previousFruits) ? data.previousFruits.slice(-5) : [];
+  if (prev5.length) {
+    $('lastFiveBox').innerHTML = prev5
+      .map(x => `<div class="recent-chip">${getFruit(x.fruitId)?.emoji || '—'}</div>`)
+      .join('');
+  }
+
+  if (roundStr && !isDrawing && !isPaused && String(lockedRoundId) !== roundStr) {
+    currentPrediction = generatePrediction();
+    lockedRoundId = roundStr;
+    drawPredictions();
+  }
+}
+
+async function fetchStream() {
+  try {
+    const res = await fetch(`${STREAM_ENDPOINT}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if (json) handleStreamPayload(json);
+  } catch (e) {
+    $('connPill').classList.add('offline');
+    $('connLabel').textContent = 'جاري إعادة الاتصال...';
+  }
+}
+
+function animateTimer() {
+  const now = Date.now();
+  const isDrawing = liveData ? Boolean(liveData.isopenDraw) : false;
+  const isPaused  = liveData ? liveData.status === 'PAUSED' : false;
+
+  if (!isDrawing && !isPaused && now - lastTickMs >= 1000) {
+    const step = Math.floor((now - lastTickMs) / 1000);
+    remainingSec = Math.max(0, remainingSec - step);
+    lastTickMs += step * 1000;
+  }
+
+  const mm = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+  const ss = String(remainingSec % 60).padStart(2, '0');
+  $('timerDisplay').textContent = `${mm}:${ss}`;
+
+  const pct = Math.max(0, Math.min(100, (remainingSec / (roundDurationSec || 30)) * 100));
+  $('progressFill').style.width = pct + '%';
+
+  if (liveData) updatePhaseBanner(isDrawing, isPaused);
+  requestAnimationFrame(animateTimer);
+}
+
+function clearLocalCache() {
+  roundsHistory = [];
+  smallScore = { hits: 0, total: 0 };
+  bigScore = { hits: 0, total: 0 };
+  adaptiveWeights = {};
+  lockedRoundId = null;
+  localStorage.removeItem('fawakih_hist_v2');
+  localStorage.removeItem('fawakih_acc_v2');
+  localStorage.removeItem('fawakih_weights_v2');
+  refreshAccuracyUI();
+  refreshHistoryUI();
+  currentPrediction = generatePrediction();
+  drawPredictions();
+}
+
+function restoreLocalCache() {
+  try {
+    roundsHistory = JSON.parse(localStorage.getItem('fawakih_hist_v2') || '[]');
+    if (roundsHistory.length) initializedHistory = true;
+    const acc = JSON.parse(localStorage.getItem('fawakih_acc_v2') || '{}');
+    if (acc.smallScore) smallScore = acc.smallScore;
+    if (acc.bigScore) bigScore = acc.bigScore;
+    adaptiveWeights = JSON.parse(localStorage.getItem('fawakih_weights_v2') || '{}');
+  } catch (e) {}
+}
+
+$('openHistoryBtn').addEventListener('click', () => {
+  refreshHistoryUI();
+  $('historyModal').classList.add('show');
+});
+$('closeHistoryBtn').addEventListener('click', () => $('historyModal').classList.remove('show'));
+$('historyModal').addEventListener('click', e => {
+  if (e.target === $('historyModal')) $('historyModal').classList.remove('show');
 });
 
-function updateRound(data){
- const no=data.currentNo??'----';
- $('roundNo').textContent=no;$('readRound').textContent='#'+no;
- const st=$('roundState');
- st.classList.remove('draw','urgent');
- const draw=Boolean(data.isopenDraw)||seconds<=0;
- if(draw){st.classList.add('draw');st.textContent='🎰 جاري السحب'}
- else if(seconds<=5){st.classList.add('urgent');st.textContent='🔒 تثبيت التوقع'}
- else{st.textContent='● الجولة قيد التشغيل'}
-}
+restoreLocalCache();
+refreshAccuracyUI();
+currentPrediction = generatePrediction();
+drawPredictions();
+refreshHistoryUI();
 
-function applyLive(data){
- if(!data||typeof data!=='object')return;
- live=data;const now=Date.now(),newRound=String(data.currentNo??'');
- const serverSeconds=Math.max(0,Number(data.startSecondNum)||0);
- const isDraw=Boolean(data.isopenDraw);
-
- if(newRound!==String(lastRound)||lastServerSecond===null||(!isDraw&&Math.abs(serverSeconds-seconds)>1.5)){
-  seconds=serverSeconds;lastTick=now;
- }
- lastServerSecond=serverSeconds;lastRound=newRound;
-
- const isPaused=data.status==='PAUSED';
- $('lastUpdate').textContent=data.updatedTime||new Date().toLocaleTimeString('ar',{hour12:false});
- $('connection').classList.toggle('off',!data.connected);
- $('connectionText').textContent=isPaused?'متوقف للصيانة':(data.connected?'متصل الآن':'بانتظار السيرفر');
- $('serverState').textContent=isPaused?'متوقف بأمر الإدارة':(data.connected?'مستقر ومستجيب':'غير متصل');
-
- const bEl=$('globalBanner');
- if(data.banner_msg){bEl.textContent='📢 '+data.banner_msg;bEl.classList.add('show')}
- else{bEl.classList.remove('show')}
-
- if(data.force_reset_ts&&data.force_reset_ts!==lastResetTs){
-  if(lastResetTs!==0)resetAll(false);
-  lastResetTs=data.force_reset_ts;
- }
-
- updateRound(data);
- checkNewResults(data.FruitItem||[]);
-
- const prev=Array.isArray(data.previousFruits)?data.previousFruits.slice(-5):[];
- if(prev.length)$('previousFruits').textContent=prev.map(x=>fruitObj(x.fruitId)?.emoji||'❔').join(' ');
-
- if(newRound&&!isDraw&&!manualHold&&String(lockedRound)!==newRound){
-  prediction=computePrediction();
-  lockedRound=newRound;
-  renderPredictions();
- }
-}
-
-async function pollFirebase(){
- try{
-  const response=await fetch(FIREBASE_URL+'?v='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const data=await response.json();if(data)applyLive(data);
- }catch(err){
-  $('connection').classList.add('off');
-  $('connectionText').textContent='انقطاع الاتصال';
-  $('serverState').textContent='تعذر الاتصال';
- }
-}
-
-function timerLoop(){
- const now=Date.now();
- const isDraw=live?Boolean(live.isopenDraw):false;
- if(!isDraw&&now-lastTick>=1000){
-  const elapsed=Math.floor((now-lastTick)/1000);
-  seconds=Math.max(0,seconds-elapsed);
-  lastTick+=elapsed*1000;
- }
- const h=String(Math.floor(seconds/3600)).padStart(2,'0'),m=String(Math.floor(seconds%3600/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
- $('timer').textContent=`${h}:${m}:${s}`;
- if(live)updateRound(live);
- requestAnimationFrame(timerLoop);
-}
-
-function resetAll(ask=true){
- if(ask&&!confirm('هل تريد تصفير سجل التحليل والإحصائيات المحلية؟'))return;
- history=[];smallStats={hits:0,total:0};bigStats={hits:0,total:0};layerScores={};trained=0;lockedRound=null;
- localStorage.removeItem('nexus_history');localStorage.removeItem('nexus_stats');localStorage.removeItem('nexus_layer_scores');localStorage.removeItem('nexus_trained');
- updateStats();renderHistory();prediction=computePrediction();renderPredictions();renderLayers();
-}
-
-function loadSaved(){
- try{
-  history=JSON.parse(localStorage.getItem('nexus_history')||'[]');
-  if(history.length)bootedHistory=true;
-  const s=JSON.parse(localStorage.getItem('nexus_stats')||'{}');
-  smallStats=s.smallStats||smallStats;bigStats=s.bigStats||bigStats;
-  layerScores=JSON.parse(localStorage.getItem('nexus_layer_scores')||'{}');
-  trained=Number(localStorage.getItem('nexus_trained')||0);
- }catch(e){}
-}
-
-function renderLayers(){
- $('layerList').innerHTML=LAYERS.map(([name,w])=>`<div class="layer-row"><span>${name}</span><b>${(w*(layerScores[name]||1)).toFixed(3)}</b></div>`).join('')+`<p class="muted">عدد مرات التدريب المحلي: ${trained}</p>`;
-}
-
-$('settingsBtn').addEventListener('click',()=>{renderLayers();modal('settingsModal')});
-$('resetMemory').addEventListener('click',()=>resetAll(true));
-$('manualTrain').addEventListener('click',()=>{for(const k of Object.keys(layerScores))layerScores[k]=Math.max(.65,Math.min(1.35,Number(layerScores[k])*.99+0.01));localStorage.setItem('nexus_layer_scores',JSON.stringify(layerScores));renderLayers()});
-$('allHistoryBtn').addEventListener('click',()=>{renderHistory();modal('historyModal')});
-
-loadSaved();updateStats();prediction=computePrediction();renderPredictions();renderHistory();updateLockButton();
-pollFirebase();setInterval(pollFirebase,500);requestAnimationFrame(timerLoop);
+fetchStream();
+setInterval(fetchStream, 500);
+requestAnimationFrame(animateTimer);
 </script>
 </body>
 </html>
- ${fruitObj(
