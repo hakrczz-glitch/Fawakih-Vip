@@ -498,5 +498,3 @@ if __name__ == "__main__":
     t.start()
     server = ThreadingHTTPServer(("0.0.0.0", LOCAL_PORT), LocalAPIHandler)
     server.serve_forever()
-EOF
-python fawakih_bot.py
