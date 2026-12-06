@@ -1,0 +1,29 @@
+name: NEXUS AI1 24/7 Collector
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run NEXUS AI1 Collector
+        env:
+          FIREBASE_SECRET: ${{ secrets.FIREBASE_SECRET }}
+          MAX_RUNTIME_SEC: "290"
+        run: python fawakih_auto.py
+        
