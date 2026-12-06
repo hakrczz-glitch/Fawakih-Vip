@@ -1,5 +1,3 @@
-
-cat << 'EOF' > fawakih_bot.py
 import re
 import time
 import json
