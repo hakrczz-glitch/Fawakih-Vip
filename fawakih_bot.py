@@ -2,7 +2,6 @@ import os
 import re
 import time
 import json
-import random
 import threading
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,17 +16,17 @@ except ImportError:
 import requests as std_requests
 
 # ==========================================
-# 1. إعدادات السيرفر وجلستك (تدعم Secrets وتعمل مباشرة دون أي خطأ)
+# 1. إعدادات السيرفر وجلستك (بدون كوكيز قديمة تسبب NotLogin)
 # ==========================================
 FIREBASE_URL = os.environ.get("FIREBASE_URL", "").strip() or "https://chatapi-1ca71-default-rtdb.europe-west1.firebasedatabase.app/fawakih_live.json"
 BASE_URL = os.environ.get("GAME_BASE_URL", "").strip() or "https://play.worknfp.com/Webservers/Game"
 USER_ID = int(os.environ.get("GAME_USER_ID", "0").strip() or 396846368)
 TOKEN = os.environ.get("GAME_TOKEN", "").strip() or "B9224813934B7376C014CBB1F45D5EE3A1F33A2CB759D0602EEA2A22EB4A53BE"
-COOKIES = os.environ.get("GAME_COOKIES", "").strip() or "__cf_bm=aIRjxCC96EjFfki4PMxhNrbnnOTi7ctLD4PDDRF10zg-1796595264.046479-1.0.1.1-5CIV0krjpfJ1dx3sqc8fLiNf2Wn1YaypcQWngymlqVLTeopgQ1Cl4Lwo9hkAWm10.T5zzqjkkJU3FrP6Qzl6FpkhrEpVt9aZNV3rBLMhP_OKjt2ZOHOkD4FOcbjFGqn3; _cfuvid=jYS7MuWr7lxA48YfCo3525l8AJcPijwIYj1j5i4c4uM-1796595264.046479-1.0.1.1-bbO6kvAGC6O0KF2oyPfrvzUGVZ3M37UTPEk2Wje.aXU"
+COOKIES = ""  # تركه فارغاً ليأخذ curl_cffi جلسة نظيفة دون تعارض IP
 
-POLL_INTERVAL = 1.5     # فحص كل 1.5 ثانية لضبط العدّاد 33-40s
-LOCAL_PORT = 5000       # منفذ الربط مع TrebEdit
-MAX_MEMORY_ROUNDS = 100 # توسيع الذاكرة التراكمية إلى 100 جولة
+POLL_INTERVAL = 1.5
+LOCAL_PORT = 5000
+MAX_MEMORY_ROUNDS = 100
 
 FRUITS = {
     1: {"id": 1, "name": "برتقال", "en": "Orange",     "icon": "🍊", "mult": 5,  "weight": 22},
@@ -46,7 +45,7 @@ NAME_TO_ID["grape"] = 3
 logs = []
 last_hex_packet = ""
 last_ping_ms = 45
-rolling_memory = []  # مخزن الـ 100 جولة مرتباً زمنياً من الأقدم إلى الأحدث
+rolling_memory = []
 
 
 def add_log(tag, msg):
@@ -58,7 +57,6 @@ def add_log(tag, msg):
 
 
 def load_existing_memory():
-    """استعادة الجولات المحفوظة مسبقاً من Firebase عند بدء التشغيل حتى لا تضيع الـ 100 جولة"""
     global rolling_memory
     try:
         r = std_requests.get(FIREBASE_URL, timeout=6)
@@ -80,21 +78,16 @@ def load_existing_memory():
                         "time": item.get("time") or datetime.now().strftime("%H:%M:%S")
                     })
             rolling_memory = restored[-MAX_MEMORY_ROUNDS:]
-            add_log("MEM", f"Loaded {len(rolling_memory)}/100 rounds from Firebase.")
+            add_log("MEM", f"Loaded {len(rolling_memory)}/100 real rounds from Firebase.")
     except Exception as e:
         add_log("WARN", f"Memory restore skipped: {str(e)[:40]}")
 
 
 def merge_into_rolling_memory(new_items_newest_first):
-    """دمج الجولات الجديدة في ذاكرة الـ 100 جولة دون تكرار مع معالجة تصفير العداد اليومي"""
     global rolling_memory
     if not new_items_newest_first:
         return
-
-    # تحويل الدفعة الجديدة إلى ترتيب زمني (من الأقدم للأحدث)
     chronological_batch = list(reversed(new_items_newest_first))
-
-    # فحص هل حدث تصفير يومي لرقم الجولة (مثلاً من 1500 إلى 1)
     if rolling_memory and chronological_batch:
         last_stored_id = rolling_memory[-1]["round_id"]
         first_new_id = chronological_batch[0]["round_id"]
@@ -160,20 +153,12 @@ state = {
     "ai_radar": {},
     "history": [],
     "last_winners": [],
-    "stats": {
-        "total_tracked": 0,
-        "hits": 0,
-        "accuracy": 0.0
-    },
+    "stats": {"total_tracked": 0, "hits": 0, "accuracy": 0.0},
     "updated_at": 0
 }
 
 
-# ==========================================
-# 2. محرك الذكاء الإحصائي (100 جولة + كشف الجحفلة وتغير اللعب)
-# ==========================================
 def detect_juhfala_and_regime(newest_first):
-    """رصد فخاخ الجحفلة وتغير رتم اللعب بمقارنة آخر 15 جولة بباقي الـ 100 جولة"""
     total = len(newest_first)
     if total < 4:
         return {
@@ -193,7 +178,6 @@ def detect_juhfala_and_regime(newest_first):
     ids = [x["fruit_id"] for x in newest_first]
     mults = [x["mult"] for x in newest_first]
 
-    # 1. كشف جحفلة التكرار المتتالي (نفس الفاكهة 3+ مرات)
     streak_len = 1
     for i in range(1, total):
         if ids[i] == ids[0]:
@@ -201,16 +185,10 @@ def detect_juhfala_and_regime(newest_first):
         else:
             break
 
-    # 2. كشف نمط الارتداد المتناوب (A - B - A - B)
     is_ping_pong = (total >= 4 and ids[0] == ids[2] and ids[1] == ids[3] and ids[0] != ids[1])
-
-    # 3. كشف جحفلة قفل الـ 5x (غياب المضاعفات 10x+ لآخر 9 جولات)
     drought_5x = (total >= 9 and all(m == 5 for m in mults[:9]))
-
-    # 4. كشف جحفلة التهدئة بعد مضاعف كبير (15x / 25x / 45x)
     post_high_trap = any(m >= 15 for m in mults[:2])
 
-    # 5. مقارنة آخر 15 جولة مع الـ 85 جولة الأقدم (تغير اللعب)
     recent_15_high = sum(1 for m in mults[:15] if m >= 10)
     older_slice = mults[15:]
     older_high_rate = (sum(1 for m in older_slice if m >= 10) / len(older_slice)) if len(older_slice) >= 10 else 0.16
@@ -281,7 +259,6 @@ def detect_juhfala_and_regime(newest_first):
 
 
 def analyze_and_predict(history_newest_first):
-    """المحرك الهجين الكامل على ذاكرة 100 جولة (يحافظ على التوافق التام مع الواجهات)"""
     recent_ids = [item["fruit_id"] for item in history_newest_first if item.get("fruit_id") in FRUITS]
     total_recent = len(recent_ids)
     radar = detect_juhfala_and_regime(history_newest_first)
@@ -301,23 +278,18 @@ def analyze_and_predict(history_newest_first):
         actual_rate = round((appearances / total_recent) * 100.0, 1) if total_recent > 0 else float(info["weight"])
         empirical_deficit = max(0.0, info["weight"] - actual_rate)
 
-        # الوزن الأساسي + العجز الإحصائي عبر الـ 100 جولة
         score = float(info["weight"]) + (empirical_deficit * 0.65)
-
-        # ضغط فجوة الغياب مقارنة بالدورة المتوقعة
         expected_cycle = max(4, int(round(100.0 / info["weight"])))
         if gap >= expected_cycle:
             score += min(20.0, (gap - expected_cycle + 1) * (3.1 if info["mult"] <= 10 else 2.0))
         else:
             score += gap * 1.15
 
-        # تعزيز التحوط عند انحباس المضاعفات أو تهدئة ما بعد الضربة الكبيرة
         if radar["drought_5x"] and info["mult"] in (10, 15):
             score += 7.5
         if radar["post_high_trap"] and info["mult"] == 5:
             score += 3.0
 
-        # كبح التكرار المتتالي (جحفلة التكرار) أو تعزيز الارتداد المتناوب ABAB
         if last1 == fid and last2 == fid:
             score *= 0.38
         elif last1 == fid:
@@ -349,7 +321,6 @@ def analyze_and_predict(history_newest_first):
     secondary = secondary_pool[0] if secondary_pool else scored_fruits[1]
     next_hint = scored_fruits[2] if len(scored_fruits) > 2 else secondary
 
-    # بناء الخانات الذكية (3 أو 4 أو 5 خانات حسب تحليل الجحفلة والشريط)
     low_5x = [x for x in scored_fruits if x["mult"] == 5]
     mid_hedge = [x for x in scored_fruits if x["mult"] in (10, 15)]
     high_hedge = [x for x in scored_fruits if x["mult"] >= 25]
@@ -469,9 +440,6 @@ def get_api(endpoint, params):
     return resp.json()
 
 
-# ==========================================
-# 3. حلقة السحب الحية ومزامنة العدّاد (33-40s)
-# ==========================================
 def poll_server_loop():
     last_checked_ident = 0
     last_logged_round = 0
@@ -485,8 +453,12 @@ def poll_server_loop():
             if code != "1000" or not isinstance(data, dict):
                 msg = res.get("message") or str(res)[:100]
                 add_log("ERR", f"API {code}: {msg}")
-                sync_dashboard("BLOCKED", f"API_{code}", f"السيرفر رفض الطلب ({msg}) — قد يلزم تجديد التوكن.", last_ping_ms)
-                raise RuntimeError(f"رمز السيرفر {code}: {msg}")
+                sync_dashboard("BLOCKED", f"API_{code}", f"السيرفر رفض الطلب ({msg}) — تحقق من مطابقة IP أو تحديث التوكن.", last_ping_ms)
+                state["connected"] = False
+                state["mode"] = "BLOCKED"
+                state["error"] = f"{code}: {msg}"
+                time.sleep(8)
+                continue
 
             current_no = int(data.get("currentNo", 0))
             bureau_ident = int(data.get("bureauNoIdent", current_no))
@@ -573,12 +545,7 @@ def poll_server_loop():
 
             state["start_second_num"] = sec
             state["is_open_draw"] = is_draw
-
-            if is_draw or sec <= 3:
-                state["phase_label"] = "🎰 جاري السحب وإعلان النتيجة..."
-            else:
-                state["phase_label"] = f"🔒 التوقع مقفول للجولة #{current_no} (ذاكرة {len(rolling_memory)}/100)"
-
+            state["phase_label"] = "🎰 جاري السحب وإعلان النتيجة..." if (is_draw or sec <= 3) else f"🔒 التوقع مقفول للجولة #{current_no} (ذاكرة {len(rolling_memory)}/100)"
             state["connected"] = True
             state["mode"] = "LIVE_SERVER"
             state["error"] = None
@@ -587,89 +554,13 @@ def poll_server_loop():
 
         except Exception as e:
             state["connected"] = False
-            state["mode"] = "DEMO_SIMULATION"
+            state["mode"] = "RECONNECTING"
             state["error"] = str(e)
             add_log("ERR", f"Net Glitch: {str(e)[:45]}")
-            run_simulation_tick()
-            sync_dashboard("ONLINE", ping=last_ping_ms)
 
         time.sleep(POLL_INTERVAL)
 
 
-# محاكاة احتياطية عند انقطاع الشبكة المؤقت
-_sim_round = 16
-_sim_start = 38
-_sim_sec = 38
-_sim_hist = [
-    {"round_id": 15, "fruit_id": 4, "name": "تفاح", "icon": "🍎", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 14, "fruit_id": 1, "name": "برتقال", "icon": "🍊", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 13, "fruit_id": 3, "name": "عنب", "icon": "🍇", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 12, "fruit_id": 3, "name": "عنب", "icon": "🍇", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 11, "fruit_id": 6, "name": "مانجو", "icon": "🥭", "mult": 15, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 10, "fruit_id": 1, "name": "برتقال", "icon": "🍊", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 9,  "fruit_id": 2, "name": "ليمون", "icon": "🍋", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 8,  "fruit_id": 3, "name": "عنب", "icon": "🍇", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 7,  "fruit_id": 3, "name": "عنب", "icon": "🍇", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-    {"round_id": 6,  "fruit_id": 3, "name": "عنب", "icon": "🍇", "mult": 5, "time": datetime.now().strftime("%H:%M:%S")},
-]
-
-
-def run_simulation_tick():
-    global _sim_round, _sim_sec, _sim_start, _sim_hist
-    if not rolling_memory:
-        merge_into_rolling_memory(_sim_hist)
-
-    if state["round_id"] == 0:
-        state["round_id"] = _sim_round
-        state["round_start_second"] = _sim_start
-        state["history"] = list(reversed(rolling_memory))
-        full_pred = analyze_and_predict(state["history"])
-        state["prediction"] = full_pred
-        state["ai_radar"] = full_pred["radar"]
-        state["prediction_locked"] = True
-        state["locked_for_round"] = _sim_round
-
-    _sim_sec -= 2
-    if _sim_sec < 0:
-        win_id = random.choices([1, 2, 3, 4, 5, 6, 7, 8], weights=[22, 22, 20, 20, 9, 4, 2, 1])[0]
-        if state["prediction"].get("primary"):
-            state["stats"]["total_tracked"] += 1
-            if win_id in (state["prediction"]["primary"]["id"], state["prediction"]["secondary"]["id"]):
-                state["stats"]["hits"] += 1
-            state["stats"]["accuracy"] = round((state["stats"]["hits"] / state["stats"]["total_tracked"]) * 100, 1)
-
-        new_entry = {
-            "round_id": _sim_round,
-            "fruit_id": win_id,
-            "name": FRUITS[win_id]["name"],
-            "icon": FRUITS[win_id]["icon"],
-            "mult": FRUITS[win_id]["mult"],
-            "time": datetime.now().strftime("%H:%M:%S")
-        }
-        merge_into_rolling_memory([new_entry])
-        add_log("WIN", f"#{_sim_round} -> [ID:{win_id}] {FRUITS[win_id]['en']} ({FRUITS[win_id]['mult']}x)")
-        _sim_round += 1
-        _sim_start = random.randint(33, 40)
-        _sim_sec = _sim_start
-
-        state["round_id"] = _sim_round
-        state["round_start_second"] = _sim_start
-        state["history"] = list(reversed(rolling_memory))
-        full_pred = analyze_and_predict(state["history"])
-        state["prediction"] = full_pred
-        state["ai_radar"] = full_pred["radar"]
-        state["prediction_locked"] = True
-        state["locked_for_round"] = _sim_round
-
-    state["start_second_num"] = _sim_sec
-    state["is_open_draw"] = (_sim_sec <= 4)
-    state["phase_label"] = "🎰 جاري السحب (وضع احتياطي)" if _sim_sec <= 4 else "🔒 التوقع مقفول للجولة (وضع احتياطي)"
-    state["updated_at"] = int(time.time())
-
-
-# ==========================================
-# 4. السيرفر المحلي للربط مع واجهة TrebEdit
-# ==========================================
 class LocalAPIHandler(BaseHTTPRequestHandler):
     def _send_json(self, obj, code=200):
         self.send_response(code)
@@ -728,14 +619,13 @@ class LocalAPIHandler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     print("==========================================")
-    print("✅ تم تشغيل fawakihAI بذاكرة 100 جولة + رادار الجحفلة!")
+    print("✅ تم تشغيل fawakihAI بذاكرة 100 جولة حقيقية + رادار الجحفلة!")
     print(f"🌐 السيرفر: {BASE_URL}")
     print(f"👤 الحساب: {USER_ID}")
     print(f"📡 رابط الواجهة المحلي: http://127.0.0.1:{LOCAL_PORT}")
     print("==========================================")
     load_existing_memory()
-    add_log("BOOT", f"100-Round Rolling Memory & Juhfala Radar active ({len(rolling_memory)} rounds loaded)")
-    sync_dashboard("ONLINE", ping=45)
+    add_log("BOOT", f"100-Round Real Memory & Juhfala Radar active ({len(rolling_memory)} rounds)")
     t = threading.Thread(target=poll_server_loop, daemon=True)
     t.start()
     server = ThreadingHTTPServer(("0.0.0.0", LOCAL_PORT), LocalAPIHandler)
